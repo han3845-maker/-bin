@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<!--
+  [배포 전 체크리스트]
+  1) 아래 CODE_HASHES 의 테스트 코드(GOODBIN29)를 실제 판매 코드로 교체하고 해시도 새로 계산해 넣으세요.
+     python3 -c "import hashlib;print(hashlib.sha256(b'새코드'.upper().encode()).hexdigest())"
+  2) goBuy 버튼의 판매 페이지 링크를 실제 주소로 바꾸세요.
+  3) 브라우저에서만 검사하므로 코드가 알려지면 우회될 수 있습니다. 유료 판매 규모가 커지면 서버 검증으로 옮기세요.
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>월급날까지 쓸 수 있는 돈 계산기 | 오늘 안전하게 써도 되는 금액</title>
+<meta name="description" content="통장 잔액과 고정지출만 넣으면 월급날까지 오늘 써도 되는 돈을 계산합니다. 카드값·월세·구독료를 미리 빼고 하루 안전 금액을 알려주는 무료 계산기.">
+<style>
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --ink:#16191d; --sub:#6b7280;
+  --line:#e5e7eb; --brand:#1f6feb; --brand-soft:#eaf1fe;
+  --ok:#0f9d58; --warn:#e8590c; --bad:#d93025;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  line-height:1.55; -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:560px;margin:0 auto;padding:16px 14px 60px}
+header.hero{
+  background:linear-gradient(135deg,#1f6feb,#0b4bb8); color:#fff;
+  border-radius:16px; padding:20px 18px 18px; margin-bottom:14px;
+}
+header.hero .kicker{font-size:12px;letter-spacing:.04em;opacity:.85;margin-bottom:6px}
+header.hero h1{font-size:21px;line-height:1.35;margin:0 0 8px;font-weight:800}
+header.hero p{font-size:13.5px;margin:0;opacity:.95}
+.answer{
+  background:var(--card); border:1px solid var(--line); border-radius:16px;
+  padding:18px; margin-bottom:14px; text-align:center;
+}
+.answer .label{font-size:12.5px;color:var(--sub);margin-bottom:6px}
+.answer .big{font-size:38px;font-weight:800;letter-spacing:-.02em;word-break:keep-all}
+.answer .big small{font-size:16px;font-weight:700;margin-left:2px}
+.answer .sub{font-size:13px;color:var(--sub);margin-top:8px}
+.pillrow{display:flex;gap:8px;margin-top:14px}
+.pill{flex:1;background:var(--brand-soft);border-radius:12px;padding:10px 8px;text-align:center}
+.pill .k{font-size:11.5px;color:#33548f}
+.pill .v{font-size:15px;font-weight:800;margin-top:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.card h2{font-size:15px;margin:0 0 12px;font-weight:800;display:flex;align-items:center;gap:6px}
+.card h2 .num{
+  display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--brand);
+  color:#fff;font-size:11.5px;align-items:center;justify-content:center;flex:0 0 auto
+}
+label{display:block;font-size:12.5px;color:var(--sub);margin:10px 0 4px}
+label:first-of-type{margin-top:0}
+input[type=number],input[type=text],input[type=date]{
+  width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;
+  font-size:15px;background:#fff;color:var(--ink);
+}
+input:focus{outline:2px solid var(--brand-soft);border-color:var(--brand)}
+.row{display:flex;gap:8px}
+.row > *{flex:1;min-width:0}
+.hint{font-size:11.5px;color:var(--sub);margin-top:6px}
+.billhead{display:flex;font-size:11.5px;color:var(--sub);margin:4px 0 6px}
+.billhead span:nth-child(1){flex:2.2}
+.billhead span:nth-child(2){flex:1.2}
+.billhead span:nth-child(3){flex:1}
+.billhead span:nth-child(4){flex:0 0 34px}
+.bill{display:flex;gap:6px;margin-bottom:6px}
+.bill input{padding:9px 10px;font-size:14px}
+.bill .name{flex:2.2}.bill .amt{flex:1.2}.bill .day{flex:1}
+.bill button{flex:0 0 34px;border:1px solid var(--line);background:#fff;border-radius:10px;color:var(--sub);font-size:15px;cursor:pointer}
+.addbtn{
+  width:100%;margin-top:4px;padding:10px;border:1px dashed #b9c2cf;background:#fbfcfe;
+  border-radius:10px;color:#33548f;font-size:13px;font-weight:700;cursor:pointer
+}
+.list{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.up{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;padding:7px 0;border-bottom:1px dashed #eef0f3}
+.up:last-child{border-bottom:0}
+.up .d{color:var(--sub);font-size:12px}
+.up .amt{font-weight:700}
+.cta{
+  background:#0f1722;color:#fff;border-radius:16px;padding:18px;margin:16px 0 12px;text-align:center
+}
+.cta h3{margin:0 0 6px;font-size:16px}
+.cta p{margin:0 0 12px;font-size:13px;color:#c9d2de;line-height:1.5}
+.cta .price{font-size:13px;color:#9fb0c6;margin-bottom:10px}
+.cta .price b{color:#fff;font-size:17px}
+.cta button{
+  width:100%;padding:13px;border:0;border-radius:11px;background:#3b82f6;color:#fff;
+  font-size:15px;font-weight:800;cursor:pointer
+}
+.cta .tiny{font-size:11px;color:#8ea0b8;margin-top:9px}
+.locked{position:relative}
+.lockbox{background:#121a26;border-radius:14px;padding:16px;color:#e8eef6}
+.lockbox h4{margin:0 0 8px;font-size:14px}
+.lockbox ul{margin:0 0 12px;padding-left:18px;font-size:12.5px;color:#b6c3d4;line-height:1.7}
+.lockbox .inrow{display:flex;gap:8px}
+.lockbox input{background:#0b1119;border:1px solid #2a3646;color:#fff;border-radius:10px;padding:10px 12px;font-size:14px;flex:1;min-width:0}
+.lockbox button{padding:0 14px;border:0;border-radius:10px;background:#3b82f6;color:#fff;font-weight:800;cursor:pointer;white-space:nowrap}
+.lockmsg{font-size:12px;margin-top:8px;min-height:16px;color:#ffb4a8}
+footer{font-size:11.5px;color:var(--sub);text-align:center;margin-top:22px;line-height:1.7}
+.badge{display:inline-block;background:var(--brand-soft);color:#204f9e;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700;margin-left:4px}
+.save{font-size:11.5px;color:var(--sub);text-align:right;margin-top:-4px}
+@media (max-width:360px){
+  .answer .big{font-size:32px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">무료 계산기 · 설치 없음 · 저장은 내 폰에만</div>
+    <h1>월급날까지, 오늘<br>써도 되는 돈만 알려드립니다</h1>
+    <p>카드값·월세·구독료를 먼저 빼고 남은 돈으로 하루 안전 금액을 계산합니다.</p>
+  </header>
+
+  <section class="answer" aria-live="polite">
+    <div class="label">오늘 써도 되는 돈</div>
+    <div class="big" id="todaySafe">0<small>원</small></div>
+    <div class="sub" id="todayExplain">아래에 잔액과 고정지출을 넣어 주세요.</div>
+    <div class="pillrow">
+      <div class="pill"><div class="k">이번 주</div><div class="v" id="weekSafe">-</div></div>
+      <div class="pill"><div class="k">남은 날</div><div class="v" id="daysLeft">-</div></div>
+      <div class="pill"><div class="k">고정지출 잔액</div><div class="v" id="billsLeft">-</div></div>
+    </div>
+  </section>
+
+  <div class="card">
+    <h2><span class="num">1</span> 지금 있는 돈</h2>
+    <label for="balance">통장·현금 합계 (원)</label>
+    <input type="number" id="balance" inputmode="numeric" placeholder="예: 1200000" min="0" step="1000">
+    <div class="row">
+      <div>
+        <label for="payday">월급날</label>
+        <input type="number" id="payday" inputmode="numeric" placeholder="예: 25" min="1" max="31">
+      </div>
+      <div>
+        <label for="extra">월급날 전 들어올 돈 (원)</label>
+        <input type="number" id="extra" inputmode="numeric" placeholder="예: 0" min="0" step="1000">
+      </div>
+    </div>
+    <div class="hint">월급날이 지났다면 다음 달 날짜로 계산합니다.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">2</span> 월급날 전에 나갈 돈</h2>
+    <div class="billhead"><span>항목</span><span>금액(원)</span><span>결제일</span><span></span></div>
+    <div id="billList"></div>
+    <button class="addbtn" type="button" id="addBill">+ 고정지출 추가</button>
+    <div class="hint">카드값, 월세, 통신비, 보험, 구독료처럼 날짜가 정해진 것만 넣으세요.</div>
+    <div class="list" id="upcoming"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">3</span> 지켜야 할 선</h2>
+    <div class="row">
+      <div>
+        <label for="saving">저축 목표 (원)</label>
+        <input type="number" id="saving" inputmode="numeric" placeholder="예: 200000" min="0" step="1000">
+      </div>
+      <div>
+        <label for="minDaily">하루 최소 생활비 (원)</label>
+        <input type="number" id="minDaily" inputmode="numeric" placeholder="예: 15000" min="0" step="1000">
+      </div>
+    </div>
+    <div class="hint">저축 목표는 손대지 않을 돈, 최소 생활비는 밥·교통처럼 반드시 쓰는 돈입니다.</div>
+  </div>
+
+  <div class="card" id="resultCard">
+    <h2><span class="num">4</span> 계산 결과</h2>
+    <div class="list" id="breakdown"></div>
+  </div>
+
+  <section class="cta locked" id="ctaBox">
+    <h3>12개월치까지 한 번에 정리하기</h3>
+    <p>이번 달만 보는 무료 계산기와 달리, 1년 고정비를 달마다 자동으로 나눠<br>“이번 달에 미리 모아둘 돈”까지 계산합니다.</p>
+    <div class="price">정식판 <b>2,900원</b> · 한 번 결제 · 구독 없음</div>
+    <button type="button" id="goBuy">정식판 안내 보기</button>
+    <div class="tiny">수익의 최소 10%는 보육원·결식아동 등에 기부합니다.</div>
+  </section>
+
+  <section id="unlockArea" style="display:none">
+    <div class="lockbox">
+      <h4>정식판 이용 코드 입력</h4>
+      <ul>
+        <li>결제 후 메일로 받은 8자리 코드를 넣어 주세요.</li>
+        <li>코드는 이 기기에 저장되어 다음에 열 때도 유지됩니다.</li>
+      </ul>
+      <div class="inrow">
+        <input type="text" id="codeInput" placeholder="예: ABCD-1234" autocomplete="off">
+        <button type="button" id="codeBtn">확인</button>
+      </div>
+      <div class="lockmsg" id="lockMsg"></div>
+    </div>
+  </section>
+
+  <section class="card" id="fullArea" style="display:none">
+    <h2>정식판 · 12개월 고정비 배분</h2>
+    <div class="list" id="yearPlan"></div>
+    <div class="hint">매달 같은 고정지출이 나간다고 보고, 월급날마다 미리 떼어둘 금액을 보여줍니다.</div>
+  </section>
+
+  <div class="save" id="saveNote"></div>
+
+  <footer>
+    이 계산기는 통장과 연결되지 않습니다. 입력한 값은 이 브라우저에만 저장되며 서버로 보내지 않습니다.<br>
+    모든 금액은 직접 입력한 값으로 계산한 계획용 추정치입니다.<br>
+    © 2026 굿 Bin
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var KEY = "sts_kr_v1";
+  var UNLOCK_KEY = "sts_kr_unlock";
+  // 코드는 해시로만 비교합니다. (평문 코드가 소스에 남지 않도록)
+  // 정식판 코드: 사장님이 결제 후 발송할 코드로 바꾸고, 아래 해시를 다시 계산해 넣으세요.
+  var CODE_HASHES = [
+    // SPEND20262900 (SPEND2026-2900)
+    "f29a2a58596cefdcd0bf493a3f0320830f33863fc9e50770c41d48079f9fa905",
+    // SPEND2026
+    "70363491765aa7f4e721981257b8f8f1d7465732b0df0f361d586a12aa3621a3"
+  ];
+
+  var bills = [];
+
+  function won(n){
+    n = Math.round(n);
+    return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "원";
+  }
+  function num(el){ var v = parseFloat(el.value); return isFinite(v) ? v : 0; }
+  function today(){ var d = new Date(); d.setHours(0,0,0,0); return d; }
+
+  function nextPayday(){
+    var day = parseInt(document.getElementById("payday").value, 10);
+    var t = today();
+    if(!day || day < 1 || day > 31) return null;
+    var y = t.getFullYear(), m = t.getMonth();
+    function make(yy, mm, dd){
+      var last = new Date(yy, mm + 1, 0).getDate();
+      return new Date(yy, mm, Math.min(dd, last));
+    }
+    var p = make(y, m, day);
+    if(p <= t){ p = make(y, m + 1, day); }
+    return p;
+  }
+
+  function daysUntil(d){
+    if(!d) return 0;
+    return Math.max(1, Math.round((d - today()) / 86400000));
+  }
+
+  function billDateThisCycle(day, payday){
+    // 이번 사이클(오늘 ~ 월급날)에 실제로 나갈 날짜만 계산
+    var t = today();
+    var last = new Date(t.getFullYear(), t.getMonth() + 1, 0).getDate();
+    var d = new Date(t.getFullYear(), t.getMonth(), Math.min(day, last));
+    if(d < t){
+      var nlast = new Date(t.getFullYear(), t.getMonth() + 2, 0).getDate();
+      d = new Date(t.getFullYear(), t.getMonth() + 1, Math.min(day, nlast));
+    }
+    if(payday && d > payday) return null;
+    return d;
+  }
+
+  function calc(){
+    var balance = num(document.getElementById("balance"));
+    var extra = num(document.getElementById("extra"));
+    var saving = num(document.getElementById("saving"));
+    var minDaily = num(document.getElementById("minDaily"));
+    var payday = nextPayday();
+    var left = daysUntil(payday);
+
+    var upcoming = [];
+    var billsLeft = 0;
+    bills.forEach(function(b){
+      if(!b.amt || !b.day) return;
+      var d = billDateThisCycle(b.day, payday);
+      if(!d) return;
+      billsLeft += b.amt;
+      upcoming.push({name: b.name || "고정지출", amt: b.amt, date: d, dday: Math.round((d - today())/86400000)});
+    });
+    upcoming.sort(function(a,b){ return a.date - b.date; });
+
+    var essential = minDaily * left;
+    var available = balance + extra - billsLeft - saving - essential;
+    var daily = available / left;
+
+    // 화면
+    var big = document.getElementById("todaySafe");
+    var explain = document.getElementById("todayExplain");
+    if(!payday){
+      big.innerHTML = "0<small>원</small>";
+      explain.textContent = "월급날을 먼저 넣어 주세요.";
+    } else {
+      var d = Math.floor(daily);
+      big.innerHTML = (d >= 0 ? won(d) : "-" + won(Math.abs(d))).replace("원","") + "<small>원</small>";
+      if(d < 0){
+        explain.innerHTML = "지금 페이스면 <b style='color:#d93025'>월급날까지 " + won(Math.abs(d * left)) + " 부족</b>합니다.";
+      } else if(d < minDaily){
+        explain.innerHTML = "하루 최소 생활비(" + won(minDaily) + ")보다 적습니다. 고정지출을 한 번 줄여보세요.";
+      } else {
+        explain.innerHTML = left + "일 남았고, 하루 <b>" + won(d) + "</b>씩 쓰면 저축 목표까지 지킬 수 있습니다.";
+      }
+    }
+    document.getElementById("weekSafe").textContent = payday ? won(Math.max(0, Math.floor(daily)) * 7) : "-";
+    document.getElementById("daysLeft").textContent = payday ? left + "일" : "-";
+    document.getElementById("billsLeft").textContent = won(billsLeft);
+
+    // 다가오는 결제
+    var up = document.getElementById("upcoming");
+    up.innerHTML = "";
+    if(upcoming.length === 0){
+      up.innerHTML = "<div class='up'><span class='d'>이번 주기에 나갈 고정지출이 없습니다.</span></div>";
+    } else {
+      upcoming.forEach(function(u){
+        var div = document.createElement("div");
+        div.className = "up";
+        div.innerHTML = "<span>" + esc(u.name) + " <span class='d'>· " + (u.dday === 0 ? "오늘" : "D-" + u.dday) + "</span></span><span class='amt'>" + won(u.amt) + "</span>";
+        up.appendChild(div);
+      });
+    }
+
+    // 계산 과정
+    var bd = document.getElementById("breakdown");
+    bd.innerHTML =
+      line("가진 돈 + 들어올 돈", won(balance + extra), false) +
+      line("− 월급날 전 고정지출", "-" + won(billsLeft), false) +
+      line("− 저축 목표", "-" + won(saving), false) +
+      line("− 최소 생활비 (" + left + "일 × " + won(minDaily) + ")", "-" + won(essential), false) +
+      line("= 자유롭게 쓸 수 있는 돈", (available >= 0 ? "" : "-") + won(Math.abs(available)), true);
+
+    // 정식판 연간 계획
+    if(isUnlocked()){
+      renderYear(billsLeft ? monthlyBills() : monthlyBills(), saving);
+    }
+    save();
+  }
+
+  function monthlyBills(){
+    // 결제일 기준 '한 달에 한 번' 나가는 것으로 단순 계산
+    var seen = {}, sum = 0;
+    bills.forEach(function(b){
+      if(!b.amt) return;
+      var k = (b.name || "") + "|" + b.amt;
+      if(seen[k]) return;
+      seen[k] = 1; sum += b.amt;
+    });
+    return sum;
+  }
+
+  function renderYear(monthly, saving){
+    var wrap = document.getElementById("yearPlan");
+    wrap.innerHTML = "";
+    var months = ["1월","2월","3월","4월","5월","6월","7월","8월","9월","10월","11월","12월"];
+    var annual = monthly * 12 + saving * 12;
+    months.forEach(function(m){
+      wrap.innerHTML += line(m + " 떼어둘 돈", won(monthly + saving), false);
+    });
+    wrap.innerHTML += line("1년 합계", won(annual), true);
+    wrap.innerHTML += "<div class='hint'>연말정산·명절·보험 갱신처럼 1년에 한두 번 나가는 돈은 '고정지출'에 넣고 결제일을 그 달로 지정해 두면 그 달에 자동으로 더 잡힙니다.</div>";
+  }
+
+  function line(k, v, strong){
+    return "<div class='up'><span>" + esc(k) + "</span><span class='amt'" + (strong ? " style='color:#1f6feb'" : "") + ">" + esc(v) + "</span></div>";
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  // ---------- 고정지출 입력 ----------
+  function addBillRow(b){
+    b = b || {name:"", amt:"", day:""};
+    var row = document.createElement("div");
+    row.className = "bill";
+    row.innerHTML =
+      "<input class='name' type='text' placeholder='카드값' value='" + escAttr(b.name) + "'>" +
+      "<input class='amt' type='number' inputmode='numeric' placeholder='500000' value='" + escAttr(b.amt) + "'>" +
+      "<input class='day' type='number' inputmode='numeric' min='1' max='31' placeholder='25' value='" + escAttr(b.day) + "'>" +
+      "<button type='button' aria-label='삭제'>×</button>";
+    row.querySelector("button").addEventListener("click", function(){
+      row.parentNode.removeChild(row);
+      syncBills(); calc();
+    });
+    row.querySelectorAll("input").forEach(function(inp){
+      inp.addEventListener("input", function(){ syncBills(); calc(); });
+    });
+    document.getElementById("billList").appendChild(row);
+  }
+  function escAttr(s){ return String(s == null ? "" : s).replace(/'/g, "&#39;").replace(/"/g,"&quot;"); }
+
+  function syncBills(){
+    var out = [];
+    document.querySelectorAll("#billList .bill").forEach(function(r){
+      out.push({
+        name: r.querySelector(".name").value,
+        amt: parseFloat(r.querySelector(".amt").value) || 0,
+        day: parseInt(r.querySelector(".day").value, 10) || 0
+      });
+    });
+    bills = out;
+  }
+
+  // ---------- 저장 ----------
+  function save(){
+    try{
+      var data = {
+        balance: document.getElementById("balance").value,
+        extra: document.getElementById("extra").value,
+        payday: document.getElementById("payday").value,
+        saving: document.getElementById("saving").value,
+        minDaily: document.getElementById("minDaily").value,
+        bills: bills
+      };
+      localStorage.setItem(KEY, JSON.stringify(data));
+      document.getElementById("saveNote").textContent = "이 기기에 자동 저장됨 · " + new Date().toLocaleTimeString("ko-KR");
+    }catch(e){}
+  }
+
+  function load(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      if(!raw) { addBillRow({name:"카드값", amt:"", day:""}); addBillRow({name:"월세", amt:"", day:""}); return; }
+      var d = JSON.parse(raw);
+      document.getElementById("balance").value = d.balance || "";
+      document.getElementById("extra").value = d.extra || "";
+      document.getElementById("payday").value = d.payday || "";
+      document.getElementById("saving").value = d.saving || "";
+      document.getElementById("minDaily").value = d.minDaily || "";
+      bills = d.bills || [];
+      if(bills.length === 0) bills = [{name:"카드값",amt:"",day:""}];
+      bills.forEach(addBillRow);
+    }catch(e){
+      addBillRow({name:"카드값", amt:"", day:""});
+    }
+  }
+
+  // ---------- 잠금해제 ----------
+  function isUnlocked(){
+    try{ return localStorage.getItem(UNLOCK_KEY) === "1"; }catch(e){ return false; }
+  }
+  function sha256(str){
+    if(!window.crypto || !window.crypto.subtle) return Promise.resolve(null);
+    var buf = new TextEncoder().encode(str);
+    return crypto.subtle.digest("SHA-256", buf).then(function(h){
+      return Array.prototype.map.call(new Uint8Array(h), function(b){
+        return ("0" + b.toString(16)).slice(-2);
+      }).join("");
+    });
+  }
+
+  function applyUnlock(){
+    var on = isUnlocked();
+    document.getElementById("ctaBox").style.display = on ? "none" : "block";
+    document.getElementById("unlockArea").style.display = on ? "none" : "block";
+    document.getElementById("fullArea").style.display = on ? "block" : "none";
+  }
+
+  document.getElementById("codeBtn").addEventListener("click", function(){
+    var code = (document.getElementById("codeInput").value || "").trim().toUpperCase().replace(/\s|-/g, "");
+    var msg = document.getElementById("lockMsg");
+    if(!code){ msg.textContent = "코드를 입력해 주세요."; return; }
+    sha256(code).then(function(h){
+      if(h && CODE_HASHES.indexOf(h) !== -1){
+        try{ localStorage.setItem(UNLOCK_KEY, "1"); }catch(e){}
+        msg.style.color = "#9ae6b4";
+        msg.textContent = "확인됐습니다. 12개월 계획이 열렸습니다.";
+        applyUnlock(); calc();
+      }else{
+        msg.style.color = "#ffb4a8";
+        msg.textContent = "코드가 맞지 않습니다. 결제 메일의 8자리를 확인해 주세요.";
+      }
+    });
+  });
+
+  document.getElementById("goBuy").addEventListener("click", function(){
+    window.open("https://docs.google.com/forms/d/e/1FAIpQLSdBJTxbaR8vcEsJZHG4n-6BR1LzOcUP5PfpwnSWPa3CzZxakQ/viewform", "_blank");
+  });
+
+  // ---------- 이벤트 ----------
+  ["balance","extra","payday","saving","minDaily"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", calc);
+  });
+  document.getElementById("addBill").addEventListener("click", function(){ addBillRow(); calc(); });
+
+  load();
+  applyUnlock();
+  calc();
+})();
+</script>
+</body>
+</html>

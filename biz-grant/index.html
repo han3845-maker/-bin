@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="사업자 형태·지역·업력·매출·직원 수 다섯 가지만 고르면 2026년 소상공인·1인사업자 지원금과 바우처를 10초 만에 매칭해 드립니다.">
+<title>소상공인 지원금 10초 매칭기</title>
+<style>
+  #bizGrantApp, #bizGrantApp * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  #bizGrantApp {
+    --navy: #1b3350; --navy-2: #24425f; --ink: #1c2430; --muted: #63707f;
+    --line: #e3e8ee; --bg: #f4f6f9; --card: #ffffff; --accent: #0f7a5a;
+    --accent-soft: #e7f5ef; --amber: #b06a00; --amber-soft: #fff4e0;
+    --red: #c0392b; --red-soft: #fdecea; --blue-soft: #eaf1fb; --blue: #1f5fa8;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+    color: var(--ink); background: var(--bg); line-height: 1.52;
+    -webkit-text-size-adjust: 100%; word-break: keep-all; overflow-wrap: anywhere;
+    margin: 0; padding: 0; min-height: 100vh;
+  }
+  #bizGrantApp p, #bizGrantApp h1, #bizGrantApp h2, #bizGrantApp h3, #bizGrantApp h4 { margin: 0; }
+  #bizGrantApp ul, #bizGrantApp ol { margin: 0; padding-left: 18px; }
+  #bizGrantApp li { margin: 3px 0; }
+  #bizGrantApp a { color: var(--blue); }
+  #bizGrantApp button { font-family: inherit; font-size: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+  #bizGrantApp .wrap { max-width: 560px; margin: 0 auto; padding: 0 16px 40px; }
+
+  /* header */
+  #bizGrantApp .hd { position: sticky; top: 0; z-index: 30; background: rgba(27,51,80,.97); color: #fff; backdrop-filter: blur(6px); }
+  #bizGrantApp .hd-in { max-width: 560px; margin: 0 auto; padding: 11px 16px; display: flex; align-items: center; gap: 10px; }
+  #bizGrantApp .hd-t { font-size: 15px; font-weight: 700; letter-spacing: -.2px; flex: 1; }
+  #bizGrantApp .hd-t small { display: block; font-size: 10.5px; font-weight: 500; opacity: .72; letter-spacing: 0; }
+  #bizGrantApp .tt { display: inline-flex; align-items: center; gap: 5px; border: 1px solid rgba(255,255,255,.34); border-radius: 999px; padding: 6px 10px; font-size: 11.5px; color: #fff; background: rgba(255,255,255,.08); white-space: nowrap; }
+  #bizGrantApp .tt[aria-pressed="true"] { background: #fff; color: var(--navy); border-color: #fff; font-weight: 700; }
+  #bizGrantApp .tt .dot { width: 7px; height: 7px; border-radius: 50%; background: #7fdcb4; }
+  #bizGrantApp .tt[aria-pressed="false"] .dot { background: #b5bcc6; }
+
+  /* hero */
+  #bizGrantApp .hero { padding: 22px 0 6px; }
+  #bizGrantApp .kicker { display: inline-block; font-size: 11px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 4px 10px; margin-bottom: 10px; }
+  #bizGrantApp .hero h1 { font-size: 25px; line-height: 1.32; letter-spacing: -1px; font-weight: 800; color: var(--navy); }
+  #bizGrantApp .hero h1 em { font-style: normal; color: var(--accent); }
+  #bizGrantApp .hero p.lead { margin-top: 10px; font-size: 13.5px; color: var(--muted); }
+  #bizGrantApp .hero-card { margin-top: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; box-shadow: 0 6px 20px rgba(24,44,70,.06); }
+  #bizGrantApp .hero-card ul { list-style: none; padding: 0; }
+  #bizGrantApp .hero-card li { display: flex; gap: 9px; font-size: 13px; padding: 5px 0; color: #2b3644; }
+  #bizGrantApp .hero-card li b { color: var(--navy); }
+  #bizGrantApp .hero-card li i { font-style: normal; font-size: 14px; }
+  #bizGrantApp .cta { display: block; width: 100%; margin-top: 14px; background: var(--accent); color: #fff; font-weight: 800; font-size: 15.5px; border-radius: 14px; padding: 15px; text-align: center; box-shadow: 0 6px 16px rgba(15,122,90,.28); }
+  #bizGrantApp .cta:active { transform: translateY(1px); }
+  #bizGrantApp .under { display: flex; gap: 6px; justify-content: center; margin-top: 9px; font-size: 11px; color: var(--muted); flex-wrap: wrap; }
+  #bizGrantApp .under span { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; }
+
+  /* survey */
+  #bizGrantApp .qstep { margin-top: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 14px 10px; }
+  #bizGrantApp .qstep .qno { font-size: 10.5px; font-weight: 800; color: #8b97a5; letter-spacing: .6px; }
+  #bizGrantApp .qstep h2 { font-size: 15.5px; font-weight: 800; margin: 2px 0 2px; color: var(--navy); letter-spacing: -.3px; }
+  #bizGrantApp .qstep .hint { font-size: 11.5px; color: var(--muted); margin-bottom: 9px; }
+  #bizGrantApp .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  #bizGrantApp .chip { border: 1px solid var(--line); background: #fbfcfd; border-radius: 11px; padding: 9px 11px; font-size: 13px; font-weight: 600; color: #35404e; }
+  #bizGrantApp .chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; box-shadow: 0 3px 10px rgba(27,51,80,.2); }
+  #bizGrantApp .chip.wide { flex: 1 1 46%; text-align: left; }
+  #bizGrantApp .go-row { margin-top: 16px; }
+  #bizGrantApp .go-row button { width: 100%; border-radius: 14px; padding: 15px; font-weight: 800; font-size: 15px; color: #fff; background: var(--navy); }
+  #bizGrantApp .go-row button[disabled] { background: #c4ccd6; box-shadow: none; }
+  #bizGrantApp .go-row .note { text-align: center; font-size: 11px; color: var(--muted); margin-top: 8px; }
+
+  /* summary */
+  #bizGrantApp .sum { margin-top: 16px; background: linear-gradient(160deg, #1b3350, #2b5279); border-radius: 18px; padding: 18px 16px; color: #fff; }
+  #bizGrantApp .sum .who { font-size: 11.5px; opacity: .78; }
+  #bizGrantApp .sum h2 { font-size: 19px; font-weight: 800; letter-spacing: -.5px; margin: 3px 0 2px; }
+  #bizGrantApp .sum h2 em { font-style: normal; color: #8ff0c8; }
+  #bizGrantApp .sum .who-line { font-size: 12px; opacity: .85; line-height: 1.5; }
+  #bizGrantApp .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 13px; }
+  #bizGrantApp .tile { background: rgba(255,255,255,.11); border: 1px solid rgba(255,255,255,.16); border-radius: 12px; padding: 9px 8px; }
+  #bizGrantApp .tile .lb { font-size: 10px; opacity: .8; line-height: 1.3; }
+  #bizGrantApp .tile .vl { font-size: 14px; font-weight: 800; margin-top: 3px; letter-spacing: -.4px; }
+  #bizGrantApp .tile .vl small { font-size: 10px; font-weight: 600; opacity: .85; }
+  #bizGrantApp .sum .fine { font-size: 10.5px; opacity: .7; margin-top: 9px; line-height: 1.45; }
+
+  /* section title */
+  #bizGrantApp .sec { margin-top: 22px; }
+  #bizGrantApp .sec-h { display: flex; align-items: baseline; gap: 8px; margin-bottom: 9px; }
+  #bizGrantApp .sec-h h2 { font-size: 15px; font-weight: 800; color: var(--navy); letter-spacing: -.3px; }
+  #bizGrantApp .sec-h span { font-size: 11px; color: var(--muted); }
+
+  /* roadmap */
+  #bizGrantApp .road { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; }
+  #bizGrantApp .road ol { list-style: none; padding: 0; }
+  #bizGrantApp .road li { display: flex; gap: 10px; padding: 8px 0; border-top: 1px dashed var(--line); }
+  #bizGrantApp .road li:first-child { border-top: 0; padding-top: 2px; }
+  #bizGrantApp .road .n { flex: 0 0 21px; height: 21px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+  #bizGrantApp .road .tx { font-size: 12.5px; }
+  #bizGrantApp .road .tx b { display: block; font-size: 13.5px; font-weight: 800; color: var(--navy); }
+  #bizGrantApp .road .tx span { color: var(--muted); }
+
+  /* cards */
+  #bizGrantApp .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin-bottom: 10px; box-shadow: 0 3px 12px rgba(24,44,70,.04); }
+  #bizGrantApp .card-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 7px; }
+  #bizGrantApp .badge { font-size: 10.5px; font-weight: 800; border-radius: 7px; padding: 3px 7px; letter-spacing: -.1px; }
+  #bizGrantApp .badge.cash { background: var(--accent-soft); color: #0b6b4e; }
+  #bizGrantApp .badge.voucher { background: #e8f3ec; color: #146c46; }
+  #bizGrantApp .badge.insurance { background: var(--blue-soft); color: #1d4f8c; }
+  #bizGrantApp .badge.loan { background: #f1edfb; color: #4b3b8f; }
+  #bizGrantApp .badge.tax { background: #fff3e6; color: #9a5a00; }
+  #bizGrantApp .badge.inkind { background: #eef4ff; color: #24518c; }
+  #bizGrantApp .badge.benefit { background: #f0f3f6; color: #3c4a5a; }
+  #bizGrantApp .badge.guide { background: #f0f3f6; color: #3c4a5a; }
+  #bizGrantApp .dday { margin-left: auto; font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: #f1f3f6; color: #5b6877; white-space: nowrap; }
+  #bizGrantApp .dday.hot { background: var(--red-soft); color: var(--red); }
+  #bizGrantApp .dday.soon { background: var(--amber-soft); color: var(--amber); }
+  #bizGrantApp .card h3 { font-size: 15px; font-weight: 800; color: var(--navy); letter-spacing: -.3px; line-height: 1.35; }
+  #bizGrantApp .org { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  #bizGrantApp .amount { margin-top: 9px; font-size: 20px; font-weight: 800; color: #0e6b4e; letter-spacing: -.6px; line-height: 1.3; }
+  #bizGrantApp .amount.mid { font-size: 16px; }
+  #bizGrantApp .amount .unit { font-size: 12px; font-weight: 700; }
+  #bizGrantApp .summary { margin-top: 7px; font-size: 12.5px; color: #2f3a48; }
+  #bizGrantApp .meta { margin: 10px 0 0; border-top: 1px solid var(--line); padding-top: 9px; }
+  #bizGrantApp .meta div { display: flex; gap: 8px; font-size: 11.5px; padding: 2px 0; }
+  #bizGrantApp .meta dt { flex: 0 0 34px; color: #8b97a5; font-weight: 700; }
+  #bizGrantApp .meta dd { margin: 0; color: #3a4654; flex: 1; }
+  #bizGrantApp .notes { margin-top: 9px; background: #fafbfc; border: 1px solid #eef1f5; border-radius: 10px; padding: 9px 10px 9px 8px; }
+  #bizGrantApp .notes ul { padding-left: 14px; }
+  #bizGrantApp .notes li { font-size: 11.5px; color: #4a5666; }
+  #bizGrantApp .actions { display: flex; gap: 7px; margin-top: 11px; }
+  #bizGrantApp .actions a { flex: 1; text-align: center; text-decoration: none; font-size: 12.5px; font-weight: 800; border-radius: 11px; padding: 11px 8px; border: 1px solid var(--line); background: #fff; color: var(--navy); }
+  #bizGrantApp .actions a.primary { background: var(--navy); border-color: var(--navy); color: #fff; }
+  #bizGrantApp .actions a.call { flex: 0 0 96px; }
+
+  /* near list */
+  #bizGrantApp details.near { margin-top: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 11px 13px; }
+  #bizGrantApp details.near summary { font-size: 13px; font-weight: 700; color: #46525f; cursor: pointer; list-style: none; }
+  #bizGrantApp details.near summary::-webkit-details-marker { display: none; }
+  #bizGrantApp details.near summary::before { content: "＋ "; color: #8b97a5; }
+  #bizGrantApp details.near[open] summary::before { content: "－ "; }
+  #bizGrantApp details.near .row { border-top: 1px dashed var(--line); margin-top: 8px; padding-top: 8px; }
+  #bizGrantApp details.near .row b { font-size: 12.5px; color: #2f3a48; }
+  #bizGrantApp details.near .row p { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+  /* premium */
+  #bizGrantApp .premium { margin-top: 20px; border-radius: 18px; padding: 15px; border: 1px solid #e6d9b8; background: linear-gradient(165deg, #fffdf6, #fdf6e6); }
+  #bizGrantApp .premium.locked .pv-head { display: flex; gap: 11px; align-items: flex-start; }
+  #bizGrantApp .premium .lk { flex: 0 0 38px; height: 38px; border-radius: 12px; background: #fff; border: 1px solid #ecd9a8; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  #bizGrantApp .premium h3 { font-size: 14.5px; font-weight: 800; color: #5b4413; letter-spacing: -.3px; }
+  #bizGrantApp .premium .pv-sub { font-size: 11.5px; color: #8a7440; margin-top: 2px; }
+  #bizGrantApp .pv { position: relative; margin-top: 11px; border-radius: 12px; overflow: hidden; background: #fff; border: 1px solid #efe3c6; }
+  #bizGrantApp .pv ul { list-style: none; padding: 12px 13px; }
+  #bizGrantApp .pv li { font-size: 12px; color: #6b5a33; padding: 4px 0; filter: blur(2.1px); user-select: none; }
+  #bizGrantApp .pv .veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,.15), rgba(255,253,246,.92)); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 10px; }
+  #bizGrantApp .pv .veil span { font-size: 11.5px; font-weight: 800; color: #8a7440; }
+  #bizGrantApp .btn-buy { display: block; width: 100%; margin-top: 11px; background: #8a6a1c; color: #fff; font-weight: 800; font-size: 14.5px; border-radius: 13px; padding: 14px; text-align: center; box-shadow: 0 5px 14px rgba(138,106,28,.24); }
+  #bizGrantApp .btn-code { display: block; width: 100%; margin-top: 7px; font-size: 12.5px; font-weight: 700; color: #7a6427; text-decoration: underline; padding: 8px; background: none; }
+  #bizGrantApp .pv-note { font-size: 10.5px; color: #96814b; margin-top: 7px; line-height: 1.45; }
+
+  /* premium unlocked */
+  #bizGrantApp .px { margin-top: 20px; }
+  #bizGrantApp .px-h { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+  #bizGrantApp .px-h .ok { font-size: 10.5px; font-weight: 800; color: #0b6b4e; background: var(--accent-soft); border-radius: 999px; padding: 3px 8px; }
+  #bizGrantApp .px-h h2 { font-size: 15px; font-weight: 800; color: var(--navy); }
+  #bizGrantApp .px-sub { font-size: 11.5px; color: var(--muted); margin-bottom: 10px; }
+  #bizGrantApp .pcard { background: var(--card); border: 1px solid var(--line); border-radius: 15px; padding: 13px 14px; margin-bottom: 10px; }
+  #bizGrantApp .pcard h3 { font-size: 13.5px; font-weight: 800; color: var(--navy); display: flex; align-items: center; gap: 6px; }
+  #bizGrantApp .pcard h3 .num { font-size: 10px; font-weight: 800; color: #fff; background: var(--navy); border-radius: 5px; padding: 2px 5px; }
+  #bizGrantApp .pcard .why { font-size: 11.5px; color: var(--muted); margin: 3px 0 7px; }
+  #bizGrantApp .chk { display: flex; gap: 9px; align-items: flex-start; padding: 8px 0; border-top: 1px dashed var(--line); }
+  #bizGrantApp .chk:first-of-type { border-top: 0; }
+  #bizGrantApp .chk input { appearance: none; -webkit-appearance: none; flex: 0 0 19px; width: 19px; height: 19px; margin: 1px 0 0; border: 1.5px solid #c3ccd7; border-radius: 6px; background: #fff; position: relative; }
+  #bizGrantApp .chk input:checked { background: var(--accent); border-color: var(--accent); }
+  #bizGrantApp .chk input:checked::after { content: "✓"; position: absolute; inset: 0; color: #fff; font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+  #bizGrantApp .chk label { font-size: 12px; color: #35404e; flex: 1; }
+  #bizGrantApp .chk label b { display: block; font-size: 12.5px; color: #1f2a37; }
+  #bizGrantApp .chk label span { color: var(--muted); font-size: 11px; }
+  #bizGrantApp .ptext { font-size: 12px; color: #38434f; }
+  #bizGrantApp .ptext li { margin: 5px 0; }
+  #bizGrantApp .ptext b { color: #1f2a37; }
+  #bizGrantApp .mini { width: 100%; border-collapse: collapse; margin-top: 4px; font-size: 11.5px; }
+  #bizGrantApp .mini th, #bizGrantApp .mini td { border-bottom: 1px solid var(--line); padding: 6px 5px; text-align: left; vertical-align: top; }
+  #bizGrantApp .pgrid { display: grid; grid-template-columns: 1fr; gap: 7px; }
+
+  /* sheet */
+  #bizGrantApp .ov { position: fixed; inset: 0; background: rgba(16,24,34,.5); opacity: 0; pointer-events: none; transition: opacity .22s; z-index: 60; }
+  #bizGrantApp .ov.on { opacity: 1; pointer-events: auto; }
+  #bizGrantApp .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 61; background: #fff; border-radius: 20px 20px 0 0; padding: 8px 16px calc(20px + env(safe-area-inset-bottom)); transform: translateY(101%); transition: transform .26s ease; max-height: 88vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  #bizGrantApp .sheet.on { transform: translateY(0); }
+  #bizGrantApp .sheet .grab { width: 38px; height: 4px; border-radius: 99px; background: #dbe1e8; margin: 4px auto 12px; }
+  #bizGrantApp .sheet h3 { font-size: 16px; font-weight: 800; color: var(--navy); letter-spacing: -.3px; }
+  #bizGrantApp .sheet .sh-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+  #bizGrantApp .sheet .close { position: absolute; top: 12px; right: 14px; font-size: 20px; color: #97a3b1; line-height: 1; padding: 4px; }
+  #bizGrantApp .pay { margin-top: 13px; border: 1px solid var(--line); border-radius: 13px; padding: 12px; background: #fbfcfd; }
+  #bizGrantApp .pay .row1 { display: flex; align-items: baseline; justify-content: space-between; }
+  #bizGrantApp .pay .price { font-size: 21px; font-weight: 800; color: var(--navy); letter-spacing: -.6px; }
+  #bizGrantApp .pay .once { font-size: 11px; color: var(--muted); }
+  #bizGrantApp .acct { margin-top: 9px; font-size: 12.5px; }
+  #bizGrantApp .acct .bank { font-weight: 800; color: #1f2a37; }
+  #bizGrantApp .acct .no { font-size: 15px; font-weight: 800; letter-spacing: .2px; color: var(--navy); margin-top: 2px; }
+  #bizGrantApp .acct .ho { font-size: 11.5px; color: var(--muted); }
+  #bizGrantApp .copy { margin-top: 8px; width: 100%; border: 1px dashed #c8d2de; border-radius: 9px; padding: 9px; font-size: 12px; font-weight: 700; color: var(--navy); background: #fff; }
+  #bizGrantApp .steps { margin-top: 13px; counter-reset: s; }
+  #bizGrantApp .steps li { list-style: none; display: flex; gap: 9px; padding: 7px 0; font-size: 12px; color: #35404e; }
+  #bizGrantApp .steps li::before { counter-increment: s; content: counter(s); flex: 0 0 20px; height: 20px; border-radius: 50%; background: #eef1f5; color: var(--navy); font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+  #bizGrantApp .btn-form { display: block; text-align: center; text-decoration: none; margin-top: 11px; background: var(--navy); color: #fff; font-weight: 800; font-size: 14px; border-radius: 12px; padding: 13px; }
+  #bizGrantApp .code-box { margin-top: 13px; border-top: 1px solid var(--line); padding-top: 12px; }
+  #bizGrantApp .code-box label { font-size: 12px; font-weight: 800; color: #2f3a48; }
+  #bizGrantApp .code-in { display: flex; gap: 7px; margin-top: 6px; }
+  #bizGrantApp .code-in input { flex: 1; min-width: 0; border: 1px solid #ccd5e0; border-radius: 11px; padding: 12px; font-size: 15px; font-weight: 700; letter-spacing: .5px; }
+  #bizGrantApp .code-in button { flex: 0 0 74px; background: var(--accent); color: #fff; font-weight: 800; border-radius: 11px; font-size: 13.5px; }
+  #bizGrantApp .code-msg { font-size: 11.5px; margin-top: 7px; min-height: 16px; color: var(--red); }
+  #bizGrantApp .code-msg.ok { color: #0b6b4e; }
+  #bizGrantApp .finep { font-size: 10.5px; color: var(--muted); margin-top: 11px; line-height: 1.5; }
+
+  /* term sheet */
+  #bizGrantApp .term-h { font-size: 19px; font-weight: 800; color: var(--navy); letter-spacing: -.4px; }
+  #bizGrantApp .term-d { margin-top: 9px; font-size: 13.5px; color: #2f3a48; }
+  #bizGrantApp .term-e { margin-top: 10px; background: #f5f8fa; border-radius: 11px; padding: 10px 12px; font-size: 12px; color: #4a5666; }
+  #bizGrantApp .term-e b { display: block; font-size: 10.5px; color: #8b97a5; letter-spacing: .4px; margin-bottom: 3px; }
+
+  /* terms underline */
+  #bizGrantApp .term { border-bottom: 1px dashed #9aa7b6; cursor: pointer; }
+  #bizGrantApp.terms-off .term { border-bottom: 0; cursor: inherit; }
+  #bizGrantApp.terms-off .term:active { background: none; }
+  #bizGrantApp .term:active { background: #fff7dd; }
+
+  /* toast */
+  #bizGrantApp .toast { position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 20px); background: #1c2430; color: #fff; font-size: 12.5px; font-weight: 600; padding: 11px 16px; border-radius: 999px; opacity: 0; pointer-events: none; transition: all .22s; z-index: 80; max-width: 88vw; text-align: center; }
+  #bizGrantApp .toast.show { opacity: .96; transform: translate(-50%, 0); }
+
+  /* footer */
+  #bizGrantApp .foot { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 14px; font-size: 10.5px; color: #8b97a5; line-height: 1.6; }
+  #bizGrantApp .foot b { color: #6c7887; }
+  #bizGrantApp .foot .links { margin-top: 7px; display: flex; gap: 10px; flex-wrap: wrap; }
+  #bizGrantApp .foot a { font-size: 10.5px; }
+
+  #bizGrantApp .hidden { display: none !important; }
+  @media (max-width: 359px) {
+    #bizGrantApp .hero h1 { font-size: 22px; }
+    #bizGrantApp .tiles { grid-template-columns: 1fr; }
+    #bizGrantApp .amount { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+<div id="bizGrantApp">
+
+  <div class="hd">
+    <div class="hd-in">
+      <div class="hd-t">지원금 10초 매칭기<small>소상공인 · 1인사업자 · 프리랜서</small></div>
+      <button class="tt" id="termToggle" aria-pressed="true" aria-label="용어풀이 켜기 끄기"><span class="dot"></span>용어풀이 ON</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <!-- ============ 인트로 ============ -->
+    <section id="screenIntro">
+      <div class="hero">
+        <span class="kicker">2026년 12월 공고 기준</span>
+        <h1>다섯 가지만 고르면<br><em>받을 수 있는 지원금</em>이 나옵니다</h1>
+        <p class="lead">사업자 형태 · 지역 · 업력 · 연매출 · 직원 수. 10초면 내 조건에 맞는 지원금과 신청처, 마감일까지 한 번에 정리됩니다.</p>
+
+        <div class="hero-card">
+          <ul>
+            <li><i>💰</i><span><b>현금·바우처</b>와 <b>빌리는 돈(융자)</b>를 구분해서 보여 드립니다.</span></li>
+            <li><i>📅</i><span>마감이 가까운 것부터 <b>신청 순서</b>를 정해 드립니다.</span></li>
+            <li><i>📄</i><span>어려운 말은 <b>점선 밑줄</b>을 누르면 바로 풀어 드립니다.</span></li>
+          </ul>
+          <button class="cta" id="btnStart">10초 만에 확인하기 →</button>
+          <div class="under"><span>회원가입 없음</span><span>서버 전송 없음</span><span>무료</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 설문 ============ -->
+    <section id="screenForm" class="hidden">
+      <div class="qstep" data-q="type">
+        <div class="qno">Q1 / 5</div>
+        <h2>사업자 형태가 어떻게 되나요?</h2>
+        <div class="hint">폐업을 앞두고 있다면 '폐업 예정'을 골라 주세요.</div>
+        <div class="chips" id="chipsType"></div>
+      </div>
+
+      <div class="qstep" data-q="region">
+        <div class="qno">Q2 / 5</div>
+        <h2>사업장은 어느 지역인가요?</h2>
+        <div class="hint">지자체 지원사업과 지역화폐 혜택이 달라집니다.</div>
+        <div class="chips" id="chipsRegion"></div>
+      </div>
+
+      <div class="qstep" data-q="years">
+        <div class="qno">Q3 / 5</div>
+        <h2>사업한 지 얼마나 됐나요?</h2>
+        <div class="hint">사업자등록증의 개업연월일 기준입니다.</div>
+        <div class="chips" id="chipsYears"></div>
+      </div>
+
+      <div class="qstep" data-q="rev">
+        <div class="qno">Q4 / 5</div>
+        <h2>연매출은 어느 정도인가요?</h2>
+        <div class="hint">2025년 신고 매출(없으면 올해 예상) 기준입니다. 부가세를 뺀 금액이에요.</div>
+        <div class="chips" id="chipsRev"></div>
+      </div>
+
+      <div class="qstep" data-q="staff">
+        <div class="qno">Q5 / 5</div>
+        <h2>직원은 몇 명인가요?</h2>
+        <div class="hint">대표자는 빼고, 4대보험에 든 직원 수로 골라 주세요.</div>
+        <div class="chips" id="chipsStaff"></div>
+      </div>
+
+      <div class="go-row">
+        <button id="btnMatch" disabled>내 지원금 찾기</button>
+        <div class="note">다섯 개를 모두 고르면 버튼이 켜집니다.</div>
+      </div>
+    </section>
+
+    <!-- ============ 결과 ============ -->
+    <section id="screenResult" class="hidden"></section>
+
+    <div class="foot">
+      <b>정보 기준</b> · 2026년 12월 2일 확인한 중소벤처기업부·소상공인시장진흥공단·고용노동부 공고와 안내를 정리했습니다. 금액과 요건은 공고마다 달라지고, 실제 선정·지급은 담당 기관의 심사로 정해집니다. 이 앱은 정보 제공 도구이며 지원금 수령을 보장하지 않습니다.<br><b>개인정보</b> · 선택한 조건·체크 상태·잠금 해제 여부는 이 브라우저(localStorage)에만 저장되고 서버로 보내지 않습니다. 브라우저 기록을 지우면 함께 사라집니다.
+      <div class="links">
+        <a href="https://www.sbiz24.kr" target="_blank" rel="noopener">소상공인24</a>
+        <a href="https://hope.sbiz.or.kr" target="_blank" rel="noopener">희망리턴패키지</a>
+        <a href="https://www.work24.go.kr" target="_blank" rel="noopener">고용24</a>
+        <a href="https://www.bizinfo.go.kr" target="_blank" rel="noopener">기업마당</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 용어 시트 -->
+  <div class="ov" id="ovTerm"></div>
+  <div class="sheet" id="sheetTerm" role="dialog" aria-modal="true" aria-label="용어 풀이">
+    <div class="grab"></div>
+    <button class="close" id="closeTerm" aria-label="닫기">×</button>
+    <div class="term-h" id="termTitle"></div>
+    <div class="term-d" id="termDesc"></div>
+    <div class="term-e" id="termEx"></div>
+  </div>
+
+  <!-- 결제 시트 -->
+  <div class="ov" id="ovPay"></div>
+  <div class="sheet" id="sheetPay" role="dialog" aria-modal="true" aria-label="이용권 결제">
+    <div class="grab"></div>
+    <button class="close" id="closePay" aria-label="닫기">×</button>
+    <h3>탈락 방지 서류 체크리스트 · 심사 가점 팁</h3>
+    <div class="sh-sub">지금 매칭된 지원금에 맞춰 준비물을 하나씩 체크하세요.</div>
+
+    <div class="pay">
+      <div class="row1"><span class="price">2,900원</span><span class="once">1회 결제 · 정기결제 아님</span></div>
+      <div class="acct">
+        <div class="bank">우리은행</div>
+        <div class="no" id="acctNo">1005-504-942325</div>
+        <div class="ho">예금주: 굿 Bin</div>
+      </div>
+      <button class="copy" id="btnCopyAcct">계좌번호 복사하기</button>
+    </div>
+
+    <ol class="steps">
+      <li>위 계좌로 2,900원을 입금합니다.</li>
+      <li>아래 버튼으로 입금 확인서(구글폼)를 작성합니다.</li>
+      <li>입금이 확인되면 해제 코드를 문자·메일로 받습니다.</li>
+      <li>아래 칸에 코드를 넣으면 잠금이 바로 열립니다.</li>
+    </ol>
+
+    <a class="btn-form" id="btnForm" href="#" target="_blank" rel="noopener">입금 확인서 작성하기</a>
+
+    <div class="code-box">
+      <label for="codeInput">이미 결제했어요 · 해제 코드 입력</label>
+      <div class="code-in">
+        <input id="codeInput" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" placeholder="예: GRANT-0000-0000" aria-label="해제 코드">
+        <button id="btnUnlock">열기</button>
+      </div>
+      <div class="code-msg" id="codeMsg"></div>
+    </div>
+
+    <div class="finep">입금자명이 다르면 확인이 늦어질 수 있습니다. 코드는 결제 1건당 1대의 기기에서 사용하도록 안내드립니다. 결제·환불 문의는 입금 확인서에 남긴 연락처로 회신드립니다.</div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ================= 설정 ================= */
+  var CONFIG = {
+    APP_NAME: "지원금 10초 매칭기",
+    PRICE: 2900,
+    FORM_URL: "https://docs.google.com/forms/d/e/1FAIpQLSd9gqxN3bMDAgxdw-czJxIEVAk3G1xktPxtqXp7aU_EdfgpLQ/viewform",
+    BANK: "우리은행",
+    ACCOUNT: "1005-504-942325",
+    HOLDER: "굿 Bin",
+    UNLOCK_HASH: 3790581123,      /* 해제 코드 검증용 해시 (코드 원문은 결제 확인 후 발급) */
+    K_UNLOCK: "bizGrant.unlocked.v1",
+    K_TERMS: "bizGrant.terms.v1",
+    K_CHK: "bizGrant.checklist.v1",
+    K_LAST: "bizGrant.last.v1"
+  };
+  var TODAY = new Date();
+
+  /* ================= 저장소 ================= */
+  var mem = {};
+  var LS = {
+    get: function (k) { try { var v = window.localStorage.getItem(k); return v === null ? (mem[k] || null) : v; } catch (e) { return mem[k] || null; } },
+    set: function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} mem[k] = v; },
+    del: function (k) { try { window.localStorage.removeItem(k); } catch (e) {} delete mem[k]; }
+  };
+  function codeHash(str) {
+    var h = 5381, i;
+    for (i = 0; i < str.length; i++) { h = ((h << 5) + h + str.charCodeAt(i)) | 0; }
+    return h >>> 0;
+  }
+
+  /* ================= 상태 ================= */
+  var state = {
+    termsOn: true,
+    unlocked: false,
+    step: 0,
+    q: { type: null, region: null, years: null, rev: null, staff: null },
+    last: null
+  };
+
+  /* ================= DOM 헬퍼 ================= */
+  function $(s, r) { return (r || document).querySelector(s); }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) { n.className = cls; }
+    if (text !== undefined && text !== null) { n.appendChild(document.createTextNode(String(text))); }
+    return n;
+  }
+  function esc(s) {
+    return String(s === undefined || s === null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $("#toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { t.classList.remove("show"); }, 2400);
+  }
+
+  /* ================= 용어 풀이 ================= */
+  var TERMS = {
+    "간이과세자": { d: "연매출이 1억 400만 원 미만인 사업자가 주로 쓰는 과세 방식이에요. 부가세를 1년에 한 번 신고하고, 세금계산서 발급에 제한이 있어요.", e: "연매출 8,000만 원인 동네 미용실" },
+    "일반과세자": { d: "매출이 일정 규모를 넘거나 스스로 선택한 사업자의 과세 방식이에요. 부가세를 6개월마다 신고하고 세금계산서를 자유롭게 발급할 수 있어 거래처와 일할 때 유리해요.", e: "직원 3명인 인쇄소, 도매 거래가 있는 온라인몰" },
+    "과세표준": { d: "세금을 매기는 기준이 되는 금액이에요. 부가세 과세표준증명의 매출은 부가세를 뺀 금액이라 통장에 들어온 돈과 조금 달라요.", e: "카드 매출 1,100만 원 → 과세표준 1,000만 원" },
+    "업력": { d: "사업을 시작한 뒤 지난 기간이에요. 사업자등록증의 개업연월일부터 셉니다.", e: "2024년 3월 개업 → 2026년 12월이면 업력 2년 9개월" },
+    "상시근로자": { d: "늘 고용된 직원 수예요. 대표자·무급 가족·3개월 미만 단기 근로자·월 60시간 미만 근로자는 보통 빼고 셉니다.", e: "알바 2명을 3개월씩 번갈아 썼다면 상시근로자는 0명으로 볼 수 있어요" },
+    "소상공인": { d: "상시근로자 5명 미만(제조·건설·운수·광업은 10명 미만)이고 업종별 매출 기준을 넘지 않는 작은 사업자예요.", e: "직원 2명인 식당, 혼자 하는 온라인 쇼핑몰" },
+    "정책자금": { d: "정부가 시중은행보다 낮은 금리로 빌려주는 자금이에요. 지원금과 달리 이자와 원금을 갚아야 합니다.", e: "연 4.72%로 7,000만 원을 빌리는 일반경영안정자금" },
+    "융자": { d: "빌리는 돈이에요. 통장에 들어와도 내 돈이 아니라 갚아야 하는 돈입니다.", e: "대출 한도 7,000만 원" },
+    "대리대출": { d: "소상공인시장진흥공단이 '지원 대상'인지 확인해 주고, 실제 돈은 은행이 빌려주는 방식이에요. 보증서가 필요합니다.", e: "확인서 → 보증서 → 은행 대출 순서" },
+    "신용보증": { d: "담보가 부족할 때 지역신용보증재단 같은 기관이 '이 사람이 갚을 것'이라고 보증해 주는 것이에요. 보증료를 냅니다.", e: "담보 없이 지역신용보증재단 보증서로 대출" },
+    "이행보증": { d: "맡은 일을 끝까지 해내지 못할 때를 대비해 보증기관이 대신 책임져 주는 보증이에요. 지원사업 협약에서 요구하는 경우가 있습니다.", e: "협약형 창업지원 사업에서 협약이행보증보험을 요구하는 경우" },
+    "기준중위소득": { d: "모든 가구의 소득을 줄 세웠을 때 한가운데 값이에요. 지원사업의 소득 기준을 정할 때 이 값을 기준으로 삼습니다.", e: "2026년 1인 가구 100% = 월 256만 원, 60% = 월 153만 8,543원" },
+    "구직촉진수당": { d: "국민취업지원제도 1유형에서 구직활동을 하면 매달 받는 생계 지원금이에요. 2026년에는 월 60만 원입니다.", e: "6개월 동안 매달 60만 원, 합계 360만 원" },
+    "취업활동계획": { d: "상담사와 함께 '이번 달에 무엇을 해서 취업할지' 정한 계획이에요. 이 계획대로 활동하고 신고해야 수당이 나옵니다.", e: "이번 달 이력서 3곳 지원, 면접 1회" },
+    "고용보험": { d: "직장을 잃었을 때 실업급여를 받을 수 있게 하는 사회보험이에요. 직원 것은 사업주가 신고하고, 사장님 본인은 자영업자 고용보험에 따로 가입합니다.", e: "직원 1명 채용 시 사업주가 취득신고" },
+    "자영업자 고용보험": { d: "사장님 본인이 가입하는 고용보험이에요. 매출 감소 같은 비자발적 사유로 폐업하면 120~210일 동안 구직급여를 받습니다.", e: "월 40,950원(1등급) 내고 폐업 시 하루 약 3만 6천 원" },
+    "두루누리": { d: "직원 10명 미만 사업장의 국민연금·고용보험료를 80%까지 깎아 주는 제도예요.", e: "월 보수 200만 원 직원 → 사업주 몫 9만 원대 지원" },
+    "고용장려금": { d: "취업이 어려운 사람을 정규직으로 뽑아 계속 고용하면 사업주에게 주는 지원금이에요.", e: "국민취업지원제도 이수자를 채용하고 6개월 고용 유지" },
+    "바우처": { d: "현금 대신 정해진 곳에서만 쓸 수 있는 충전금이에요. 공과금·보험료처럼 정해진 항목에만 씁니다.", e: "전기·가스요금 결제 때 바우처에서 먼저 차감" },
+    "재기지원": { d: "폐업한 사장님이 다시 일어서도록 컨설팅·교육·자금을 묶어 주는 지원이에요.", e: "희망리턴패키지 재기사업화 지원" },
+    "폐업사실증명": { d: "세무서에서 떼는 '이 사업은 폐업했다'는 증명서예요. 홈택스에서 무료로 발급됩니다.", e: "철거비 정산서류로 제출" },
+    "점포철거비": { d: "가게를 원래대로 비우는 데 든 비용을 정산해 주는 지원이에요. 세금계산서의 공급가액만 인정됩니다.", e: "18평 가게 → 18 × 20만 원 = 360만 원" },
+    "소득공제": { d: "세금을 매기기 전에 소득에서 빼 주는 것이에요. 공제액만큼 세금이 줄어드는 것은 아니고, 세율만큼 줄어듭니다.", e: "600만 원 공제, 세율 15% → 세금 90만 원 감소" },
+    "압류금지": { d: "돈을 못 받은 사람이 법적으로 가져갈 수 없게 보호하는 것이에요. 노란우산 공제금이 대표적입니다.", e: "빚이 있어도 노란우산 공제금은 압류할 수 없음" },
+    "마이데이터": { d: "정부·공공기관이 가진 내 서류(사업자등록·소득·건강보험)를 동의만 하면 기관이 직접 확인하는 방식이에요. 동의하면 서류를 안 내도 됩니다.", e: "소상공인24에서 동의 → 사업자등록증명 제출 생략" },
+    "공급가액": { d: "부가세를 뺀 실제 물건·서비스 값이에요. 철거비 지원은 공급가액만 계산합니다.", e: "철거비 330만 원(공급가액 300만 원 + 부가세 30만 원) → 300만 원 기준" }
+  };
+  var TERM_KEYS = Object.keys(TERMS).sort(function (a, b) { return b.length - a.length; });
+  var TERM_RE = new RegExp("(" + TERM_KEYS.map(function (k) {
+    return k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }).join("|") + ")", "g");
+
+  function applyTerms(root) {
+    if (!root) { return; }
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var nodes = [], n;
+    while ((n = walker.nextNode())) {
+      if (!n.nodeValue || !n.nodeValue.trim()) { continue; }
+      var p = n.parentNode;
+      if (p && p.closest && p.closest(".term, a, button, script, style, textarea, input, select, .no-term")) { continue; }
+      TERM_RE.lastIndex = 0;
+      if (TERM_RE.test(n.nodeValue)) { nodes.push(n); }
+    }
+    for (var i = 0; i < nodes.length; i++) {
+      splitTerms(nodes[i]);
+    }
+  }
+  function splitTerms(node) {
+    var text = node.nodeValue;
+    var frag = document.createDocumentFragment();
+    var last = 0, m;
+    TERM_RE.lastIndex = 0;
+    while ((m = TERM_RE.exec(text)) !== null) {
+      if (m[1] === "") { TERM_RE.lastIndex++; continue; }
+      if (m.index > last) { frag.appendChild(document.createTextNode(text.slice(last, m.index))); }
+      var sp = document.createElement("span");
+      sp.className = "term";
+      sp.setAttribute("data-t", m[1]);
+      sp.setAttribute("role", "button");
+      sp.setAttribute("tabindex", "0");
+      sp.textContent = m[1];
+      frag.appendChild(sp);
+      last = m.index + m[1].length;
+    }
+    if (last === 0) { return; }
+    if (last < text.length) { frag.appendChild(document.createTextNode(text.slice(last))); }
+    node.parentNode.replaceChild(frag, node);
+  }
+  function openTerm(key) {
+    var t = TERMS[key];
+    if (!t) { return; }
+    $("#termTitle").textContent = key;
+    $("#termDesc").textContent = t.d;
+    $("#termEx").innerHTML = "";
+    var b = el("b", null, "이런 경우");
+    $("#termEx").appendChild(b);
+    $("#termEx").appendChild(document.createTextNode(t.e));
+    openSheet("term");
+  }
+  function toggleTerms(force) {
+    var on = (typeof force === "boolean") ? force : !state.termsOn;
+    state.termsOn = on;
+    var root = $("#bizGrantApp");
+    if (on) { root.classList.remove("terms-off"); } else { root.classList.add("terms-off"); }
+    var btn = $("#termToggle");
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.innerHTML = '<span class="dot"></span>용어풀이 ' + (on ? "ON" : "OFF");
+    LS.set(CONFIG.K_TERMS, on ? "1" : "0");
+    if (!on) { closeSheets(); }
+  }
+
+  /* ================= 시트 ================= */
+  function openSheet(which) {
+    closeSheets();
+    var ov = $(which === "pay" ? "#ovPay" : "#ovTerm");
+    var sh = $(which === "pay" ? "#sheetPay" : "#sheetTerm");
+    ov.classList.add("on");
+    sh.classList.add("on");
+    document.body.style.overflow = "hidden";
+  }
+  function closeSheets() {
+    $("#ovPay").classList.remove("on");
+    $("#ovTerm").classList.remove("on");
+    $("#sheetPay").classList.remove("on");
+    $("#sheetTerm").classList.remove("on");
+    document.body.style.overflow = "";
+  }
+
+  /* ================= 설문 데이터 ================= */
+  var Q = {
+    type: [
+      { v: "simple", l: "간이과세자" },
+      { v: "general", l: "일반과세자" },
+      { v: "freelancer", l: "프리랜서(사업자 없음)" },
+      { v: "prep", l: "예비창업(사업자 전)" },
+      { v: "closing", l: "폐업 예정·폐업" }
+    ],
+    region: [
+      { v: "seoul", l: "서울" },
+      { v: "gyeonggi", l: "경기·인천" },
+      { v: "busan", l: "부산·울산·경남" },
+      { v: "daegu", l: "대구·경북" },
+      { v: "gwangju", l: "광주·전라" },
+      { v: "daejeon", l: "대전·충청·세종" },
+      { v: "gangwon", l: "강원" },
+      { v: "jeju", l: "제주" }
+    ],
+    years: [
+      { v: "lt1", l: "1년 미만" },
+      { v: "1to3", l: "1~3년" },
+      { v: "3to7", l: "3~7년" },
+      { v: "gt7", l: "7년 이상" }
+    ],
+    rev: [
+      { v: "none", l: "아직 없음" },
+      { v: "lt104", l: "1억 400만 원 미만" },
+      { v: "104to300", l: "1억 400만~3억 원" },
+      { v: "300to1000", l: "3억~10억 원" },
+      { v: "gt1000", l: "10억 원 이상" }
+    ],
+    staff: [
+      { v: "none", l: "없음(1인)" },
+      { v: "1to4", l: "1~4명" },
+      { v: "5to9", l: "5~9명" },
+      { v: "ge10", l: "10명 이상" }
+    ]
+  };
+  function labelOf(qk, v) {
+    var arr = Q[qk], i;
+    for (i = 0; i < arr.length; i++) { if (arr[i].v === v) { return arr[i].l; } }
+    return "";
+  }
+
+  /* ================= 지원사업 데이터 ================= */
+  function S() { return state.q; }
+  function isBiz() { var t = S().type; return t === "simple" || t === "general" || t === "closing"; }
+  function isOpen() { var t = S().type; return t === "simple" || t === "general"; }
+  function isClosing() { return S().type === "closing"; }
+  function staffN() {
+    var m = { none: 0, "1to4": 2, "5to9": 6, ge10: 12 };
+    return m[S().staff];
+  }
+
+  var PROGRAMS = [
+    {
+      id: "voucher",
+      name: "소상공인 경영안정 바우처",
+      org: "중소벤처기업부 · 소상공인시장진흥공단",
+      kind: "voucher", kindLabel: "바우처(25만 원)",
+      amount: "25만 원",
+      amountNote: "공과금·4대보험료·차량연료비·전통시장 화재공제료",
+      sum: { cash: 25, save: 0, loan: 0, inkind: 0 },
+      deadline: "2026-12-18", deadlineText: "2026-12-18 18:00 (사용은 12-31까지)",
+      apply: "소상공인24(sbiz24.kr) 또는 소상공인경영안정바우처.kr",
+      phone: "1533-0600",
+      url: "https://www.sbiz24.kr",
+      one: "2025년 매출이 1억 400만 원 미만이고 영업 중이면, 전기·가스·보험료로 쓸 수 있는 25만 원이 나옵니다. 서류 없이 온라인으로 신청합니다.",
+      notes: [
+        "2025-12-31 이전 개업 + 2025년 연매출 0원 초과 1억 400만 원 미만 + 신청일 기준 영업 중",
+        "2025년에 개업했다면 (개업 후 매출 ÷ 사업 개월 수) × 12로 환산하고, 1개월 미만은 1개월로 계산합니다",
+        "카드사를 고른 뒤에는 카드사·카드 종류를 바꿀 수 없고, 법인카드·가족카드는 쓸 수 없습니다",
+        "통신비는 사용 불가. 12-31 이후 남은 금액은 국고로 돌아갑니다",
+        "이미 신청해 탈락했다면 매출·업종·휴폐업 중 무엇 때문인지 1533-0600에 확인하세요"
+      ],
+      test: function () {
+        var q = S();
+        return isOpen() && q.years !== "lt1" && q.rev === "lt104";
+      },
+      near: function () {
+        var q = S();
+        if (isClosing()) { return "폐업·휴업 상태면 대상이 아닙니다. 폐업 예정이면 희망리턴패키지를 보세요."; }
+        if (!isOpen()) { return "사업자등록이 없으면 신청할 수 없습니다(프리랜서·예비창업 제외)."; }
+        if (q.years === "lt1") { return "2025-12-31 이전에 개업해야 합니다. 2026년 개업은 이번 사업 대상이 아닙니다."; }
+        if (q.rev === "none") { return "2025년 매출이 0원이면 '0원 초과' 요건에 걸립니다. 매출이 잡힌 뒤 신청하세요."; }
+        return "2025년 매출이 1억 400만 원을 넘어 대상이 아닙니다. 매출 3억 원 이하라면 지자체 바우처·수수료 지원을 확인하세요.";
+      }
+    },
+    {
+      id: "online-promo",
+      name: "소상공인 온라인 홍보 지원 (4차)",
+      org: "중소벤처기업부 · 한국중소벤처기업유통원",
+      kind: "inkind", kindLabel: "광고 지원",
+      amount: "정부지원 247만 5,000원",
+      amountNote: "자부담 27만 5,000원 + 부가세 27만 5,000원 = 55만 원",
+      sum: { cash: 0, save: 0, loan: 0, inkind: 248 },
+      deadline: "2026-12-10", deadlineText: "2026-12-10 18:00 (40개사 내외)",
+      apply: "판판대로(fanfandaero.kr) → 2026 소상공인 온라인 홍보 지원사업 4차",
+      phone: "1899-0309",
+      url: "https://www.fanfandaero.kr",
+      one: "네이버·카카오 검색·배너·플레이스 광고를 55만 원만 내고 275만 원어치 집행합니다. 컨설팅·코칭·결과 보고서까지 붙습니다.",
+      notes: [
+        "소상공인확인서(중소기업확인서)가 있어야 하고, 마감일 기준 휴·폐업·체납이면 신청할 수 없습니다",
+        "지원 광고비는 2027-01-24까지 다 써야 합니다",
+        "자부담은 선정 안내일부터 영업일 14일 안에 내야 하고, 넘기면 재지원이 안 됩니다",
+        "같은 기업이 3년 연속 참여하면 다음 해부터 제외됩니다",
+        "희망리턴패키지에 선정된 기업은 중복 지원이 제한될 수 있습니다"
+      ],
+      test: function () { return isOpen(); },
+      near: function () {
+        if (isClosing()) { return "마감일 기준 휴·폐업 상태면 신청할 수 없습니다."; }
+        return "사업자등록이 있어야 신청할 수 있습니다.";
+      }
+    },
+    {
+      id: "busan-card",
+      name: "동백전 카드수수료 지원",
+      org: "부산광역시",
+      kind: "cash", kindLabel: "현금성(동백전)",
+      amount: "최대 45만 원",
+      amountNote: "동백전으로 지급 · 유효기간 5년",
+      sum: { cash: 45, save: 0, loan: 0, inkind: 0 },
+      deadline: "2026-12-13", deadlineText: "2026-12-13 18:00",
+      apply: "동백전 앱 → 정책자금 신청 → 동백전 카드수수료 지원",
+      phone: "1577-1432",
+      url: "https://www.busan.go.kr",
+      one: "부산 동백전 가맹점이면 10~11월 카드결제 실적으로 수수료 12개월분을 돌려받습니다. 현금이 아니라 동백전으로 들어옵니다.",
+      notes: [
+        "연매출 10억 원 이하 동백전 가맹점(캐시백 10% 적용 매장)",
+        "앱 회원정보와 가맹점에 등록된 휴대폰 번호가 같아야 신청됩니다",
+        "수수료율: 3억 원 이하 0.15%, 3~5억 원 0.75%, 5~10억 원 0.9%",
+        "11월 이후 신규 가맹점은 12배 기준을 적용합니다",
+        "QR·관광상품권 결제, 충전금은 계산에서 빠집니다"
+      ],
+      test: function () { return S().region === "busan" && isOpen() && S().rev !== "gt1000"; },
+      near: function () {
+        if (S().region !== "busan") { return "부산 소재 동백전 가맹점만 해당됩니다. 다른 지역도 카드수수료 지원 공고가 있으니 지자체에 확인하세요."; }
+        if (isClosing()) { return "영업 중인 가맹점만 신청할 수 있습니다."; }
+        return "연매출 10억 원을 넘으면 대상이 아닙니다.";
+      }
+    },
+    {
+      id: "hope-close",
+      name: "희망리턴패키지 원스톱폐업지원",
+      org: "소상공인시장진흥공단",
+      kind: "cash", kindLabel: "현금(정산) + 무료 서비스",
+      amount: "점포철거비 최대 600만 원",
+      amountNote: "사업정리컨설팅·법률자문·채무조정은 무료",
+      sum: { cash: 600, save: 0, loan: 0, inkind: 0 },
+      deadline: "2026-10-21", deadlineText: "2026년 점포철거비·컨설팅 접수 10-21 마감 / 법률자문·채무조정은 예산 소진 시까지",
+      apply: "점포철거비는 소상공인24, 컨설팅·법률자문·채무조정은 희망리턴패키지(hope.sbiz.or.kr)",
+      phone: "1533-0100",
+      url: "https://hope.sbiz.or.kr",
+      one: "폐업(예정)이고 돈을 내고 빌린 점포라면 철거비를 최대 600만 원까지 정산받고, 세무·부동산·심리 컨설팅과 법률자문·채무조정을 함께 신청할 수 있습니다.",
+      notes: [
+        "폐업일이 2023-01-01 이후, 사업 운영 60일 이상, 유상 임대차계약, 지원제외 업종 아님",
+        "2025-07-11 이후 폐업은 최대 600만 원(3.3㎡당 20만 원), 그 이전 폐업은 400만 원",
+        "자가건물·무상임차·주거용 건물·자력철거는 지원 불가",
+        "전자세금계산서 공급가액만 지원하고, 부가세 포함 전액을 업체 계좌로 이체한 증빙이 필요합니다",
+        "생애 1회. 폐업 후 같은 자리에서 3년 안에 다시 영업하면 환수됩니다",
+        "2026년 철거비 접수는 끝났습니다. 2027년 공고를 기다리거나 법률자문·채무조정 접수 여부를 확인하세요"
+      ],
+      test: function () { return isClosing(); },
+      near: function () { return "폐업(예정) 사업자만 신청할 수 있습니다."; }
+    },
+    {
+      id: "hope-job",
+      name: "희망리턴패키지 특화취업지원",
+      org: "소상공인시장진흥공단 · 고용노동부 연계",
+      kind: "cash", kindLabel: "현금(수당)",
+      amount: "최대 220만 원",
+      amountNote: "전직장려수당 100만 원 + 국민취업지원제도 연계 최대 120만 원",
+      sum: { cash: 220, save: 0, loan: 0, inkind: 0 },
+      deadline: "2026-12-10", deadlineText: "2026-12-10 (기초교육 모집) · 예산 소진 시 조기 마감",
+      apply: "소상공인24 → 소진공 공고 → 특화취업지원 기초교육 신청",
+      phone: "1533-0100",
+      url: "https://www.sbiz24.kr",
+      one: "폐업(예정)이고 취업할 생각이면 온라인 교육 10시간을 듣고 60만 원, 현장교육 30시간까지 마치면 100만 원, 국민취업지원제도에 참여하면 월 20만 원을 6개월 더 받습니다.",
+      notes: [
+        "만 15~69세, 취업 의사가 있는 폐업(예정) 소상공인 (배우자는 교육만 가능)",
+        "전직장려수당: 심화교육 수료 시 60만 원 + 취업 후 60일 이상 근속 시 40만 원",
+        "연계수당 120만 원은 폐업신고가 끝나고 국민취업지원제도 참여 상태여야 지급됩니다",
+        "최근 3년 안에 전직장려수당을 받았다면 1차 신규 신청은 안 됩니다",
+        "심리회복 프로그램은 연 3회까지 참여할 수 있습니다"
+      ],
+      test: function () { return isClosing(); },
+      near: function () { return "폐업(예정) 사업자만 신청할 수 있습니다."; }
+    },
+    {
+      id: "kuep1",
+      name: "국민취업지원제도 1유형",
+      org: "고용노동부 · 고용센터",
+      kind: "cash", kindLabel: "현금(수당)",
+      amount: "월 60만 원 × 6개월",
+      amountNote: "부양가족 있으면 월 10만 원씩 최대 40만 원 추가 · 취업성공수당 최대 150만 원",
+      sum: { cash: 360, save: 0, loan: 0, inkind: 0 },
+      deadline: null, deadlineText: "상시 모집 (2026-01-01 ~ 12-31)",
+      apply: "고용24(work24.go.kr) 또는 거주지 고용센터",
+      phone: "1350",
+      url: "https://www.work24.go.kr",
+      one: "폐업·프리랜서로 소득이 적으면 구직촉진수당 월 60만 원을 6개월 받습니다. 2026년부터 월 50만 원에서 60만 원으로 올랐습니다.",
+      notes: [
+        "가구·본인 소득이 기준중위소득 60% 이하, 재산 4억 원(청년 5억 원) 이하, 최근 2년 취업 100일(또는 800시간) 이상이면 요건심사형",
+        "취업 경험이 모자라면 선발형으로 신청합니다(예산 범위에서 선발, 탈락 가능)",
+        "실업급여를 받는 중이거나 마지막 수급 후 6개월이 안 됐으면 참여할 수 없습니다",
+        "1회차는 취업활동계획을 세우면 지급되고, 2회차부터는 지정일에 구직활동 이행을 신고해야 나옵니다",
+        "알바 소득이 월 93만 8,543원을 넘으면 그만큼 깎이고, 153만 8,543원을 넘으면 그달은 지급 정지입니다",
+        "이 수당은 압류할 수 없고 세금도 매기지 않습니다"
+      ],
+      test: function () {
+        var t = S().type;
+        return (t === "freelancer" || t === "closing" || t === "prep");
+      },
+      near: function () {
+        return "사업을 계속하는 분은 월 소득 250만 원 이상이면 참여할 수 없습니다. 매출이 아니라 소득(필요경비를 뺀 금액) 기준이라 매출만으로는 판단할 수 없으니 고용센터(1350)에 확인하세요.";
+      }
+    },
+    {
+      id: "kuep2",
+      name: "국민취업지원제도 2유형",
+      org: "고용노동부 · 고용센터",
+      kind: "cash", kindLabel: "현금(비용 지원)",
+      amount: "참여수당 15~25만 원",
+      amountNote: "참여장려수당 최대 10만 원 · 취업성공수당 최대 150만 원",
+      sum: { cash: 35, save: 0, loan: 0, inkind: 0 },
+      deadline: null, deadlineText: "상시 모집",
+      apply: "고용24 또는 거주지 고용센터",
+      phone: "1350",
+      url: "https://www.work24.go.kr",
+      one: "당장 나오는 현금은 적지만 취업지원(상담·훈련·일경험)은 1년 똑같이 받습니다. 1유형에서 떨어져도 2유형으로 다시 신청할 수 있습니다.",
+      notes: [
+        "청년(15~34세)은 소득·재산과 상관없이 참여할 수 있습니다",
+        "중장년(35~69세)은 가구 기준중위소득 100% 이하",
+        "기초생활수급자·영세 자영업자 같은 특정계층은 소득 기준을 보지 않습니다",
+        "참여수당은 취업활동계획을 세우면 1회, 참여장려수당은 상담받은 달에 2만 원씩 최대 5회",
+        "1유형과 동시에 받을 수는 없습니다(한 제도만 선택)"
+      ],
+      test: function () {
+        var t = S().type;
+        return (t === "freelancer" || t === "closing" || t === "prep");
+      },
+      near: function () { return "사업을 계속하는 분은 1유형과 같은 참여 제한이 있습니다."; }
+    },
+    {
+      id: "self-ins",
+      name: "자영업자 고용보험 + 보험료 지원",
+      org: "근로복지공단 · 중소벤처기업부",
+      kind: "insurance", kindLabel: "보험료 지원 + 실업급여",
+      amount: "보험료 월 최대 38,025원 지원",
+      amountNote: "1·2등급은 80%, 3~4등급 60%, 5~7등급 50% · 최대 5년(약 228만 원)",
+      sum: { cash: 0, save: 228, loan: 0, inkind: 0 },
+      deadline: "2026-12-31", deadlineText: "보험료 지원 2026-01-01 ~ 12-31 (신규 가입자는 가입과 함께 신청)",
+      apply: "신규 가입은 근로복지공단 토탈서비스, 기존 가입자는 소상공인24",
+      phone: "1588-0075",
+      url: "https://www.sbiz24.kr",
+      one: "사장님 본인도 고용보험에 가입할 수 있습니다. 폐업할 때 실업급여를 받을 수 있고, 소상공인은 보험료의 50~80%를 5년간 돌려받습니다.",
+      notes: [
+        "월 보험료는 고른 등급에 따라 40,950~76,050원이고 전액 본인 부담입니다",
+        "폐업 전 24개월 중 1년 이상 보험료를 내야 구직급여를 받습니다(120~210일)",
+        "6개월 연속 적자, 직전 3개월 매출 20% 이상 감소 같은 비자발적 폐업 사유를 입증해야 합니다",
+        "보험료 지원은 먼저 내고 2개월쯤 뒤 계좌로 돌려받는 방식입니다",
+        "등급 변경은 매년 12-20까지 신청하면 다음 해 1월부터 적용됩니다",
+        "만 65세 이후 신규 가입은 제한될 수 있습니다"
+      ],
+      test: function () { return isOpen(); },
+      near: function () {
+        if (isClosing()) { return "가입 이력이 없으면 지금 가입해도 1년을 채우기 전에 폐업하면 실업급여가 나오지 않습니다. 다음 사업을 준비할 때 가입해 두세요."; }
+        return "사업자등록이 있어야 가입할 수 있습니다.";
+      }
+    },
+    {
+      id: "durunuri",
+      name: "두루누리 사회보험료 지원",
+      org: "근로복지공단 · 국민연금공단",
+      kind: "insurance", kindLabel: "보험료 지원",
+      amount: "사업주 월 최대 108,560원",
+      amountNote: "근로자 월 최대 103,960원 · 두 보험 합쳐 최대 36개월",
+      sum: { cash: 0, save: 391, loan: 0, inkind: 0 },
+      deadline: null, deadlineText: "상시 신청 (보험료 완납 필요)",
+      apply: "4대사회보험 정보연계센터 → 사업장 로그인 → 두루누리 신청",
+      phone: "1588-0075",
+      url: "https://www.4insure.or.kr",
+      one: "직원이 10명 미만이고 월 보수 270만 원 미만인 새 직원을 뽑으면 국민연금·고용보험료의 80%를 36개월 동안 지원합니다.",
+      notes: [
+        "사장님 본인 보험료는 지원 대상이 아닙니다(직원 몫만)",
+        "지원 신청일 직전 1년 동안 국민연금·고용보험 가입 이력이 없는 '신규가입자'만 해당",
+        "월 보수가 230만 원 이상이면 230만 원을 기준으로 계산해 실제 80%보다 적게 줄어듭니다",
+        "사업주 종합소득 4,300만 원 이상, 재산세 과세표준 6억 원 이상이면 제외",
+        "당월 보험료를 완납해야 다음 달 보험료에서 차감됩니다",
+        "산재·건강보험료는 지원 대상이 아닙니다"
+      ],
+      test: function () {
+        var n = staffN();
+        return isOpen() && n >= 1 && n < 10;
+      },
+      near: function () {
+        if (S().staff === "none") { return "직원이 없으면 지원 대상이 아닙니다. 사장님 본인은 자영업자 고용보험으로 보세요."; }
+        if (S().staff === "ge10") { return "직원이 10명 이상이면 대상이 아닙니다."; }
+        return "사업자등록이 있어야 신청할 수 있습니다.";
+      }
+    },
+    {
+      id: "hire",
+      name: "고용촉진장려금",
+      org: "고용노동부 · 고용센터",
+      kind: "cash", kindLabel: "현금(사업주) · 채용 시",
+      amount: "월 30~60만 원",
+      amountNote: "최대 1년(720만 원) · 일부 대상은 최대 2년",
+      sum: { cash: 720, save: 0, loan: 0, inkind: 0 },
+      countIn: false,
+      deadline: null, deadlineText: "채용일부터 12개월 안(2026-07-01 이후 채용은 1년 6개월)",
+      apply: "고용24 기업지원금 또는 사업장 관할 고용센터 기업지원부서",
+      phone: "1350",
+      url: "https://www.work24.go.kr",
+      one: "국민취업지원제도 이수자·중증장애인·여성가장을 정규직으로 채용하고 6개월 이상 고용하면 사업주에게 월 30~60만 원이 나옵니다.",
+      notes: [
+        "채용 전에 관할 고용센터에 대상자 여부를 먼저 확인(의뢰)하는 것이 순서입니다",
+        "기간을 정한 계약직, 월 보수 124만 원 미만, 대표의 배우자·직계존비속, 외국인은 제외",
+        "6개월 단위로 신청하고, 6개월을 못 채우면 지급되지 않습니다",
+        "지원금은 그 근로자에게 준 보수를 넘을 수 없습니다",
+        "고용 전 3개월~고용 후 1년 사이에 고용조정으로 직원을 줄였다면 받을 수 없습니다"
+      ],
+      test: function () {
+        var n = staffN();
+        return isOpen() && n < 10;
+      },
+      near: function () {
+        if (isClosing()) { return "폐업 예정이면 채용 장려금보다 특화취업지원(전직장려수당)을 보세요."; }
+        return "직원 10명 이상이면 지원 인원 한도(30명)가 따로 적용됩니다. 관할 고용센터에 확인하세요.";
+      }
+    },
+    {
+      id: "policy-loan",
+      name: "소상공인 정책자금 (일반경영안정자금)",
+      org: "소상공인시장진흥공단",
+      kind: "loan", kindLabel: "융자(갚아야 함)",
+      amount: "연 7,000만 원 한도",
+      amountNote: "2026년 4분기 금리 연 4.72% · 5년(거치 2년 포함)",
+      sum: { cash: 0, save: 0, loan: 7000, inkind: 0 },
+      deadline: "2026-10-06", deadlineText: "2026년 4분기 접수 마감(예산 소진) → 2027년 1월 공고 확인",
+      apply: "소상공인정책자금(ols.semas.or.kr) → 지원대상 확인서 → 보증서 → 은행",
+      phone: "1533-0100",
+      url: "https://ols.semas.or.kr",
+      one: "갚을 계획이 있으면 가장 먼저 보는 자금입니다. 업력과 상관없이 소상공인이면 신청되고, 4분기는 예산이 다 떨어져 2027년 1월 공고를 기다려야 합니다.",
+      notes: [
+        "2026년 4분기 기준금리 4.12% + 0.6%p = 연 4.72%, 거치 2년 포함 5년 상환",
+        "노란우산·자영업자 고용보험·전통시장 화재공제 가입, 컨설팅 이수로 금리를 최대 0.8%p 낮출 수 있습니다",
+        "세금 체납, 연체·채무불이행 등재, 휴·폐업이면 신청할 수 없습니다",
+        "최근 5년에 정책자금을 3번 이상 받았으면 제한됩니다",
+        "최근 매출이 전년보다 15% 이상 줄었다면 금리가 더 낮은 '일시적경영애로자금'을 먼저 확인하세요",
+        "2026년에 받은 지원대상 확인서는 12-23까지 유효합니다"
+      ],
+      test: function () { return isOpen(); },
+      near: function () {
+        if (isClosing()) { return "휴·폐업 상태면 신청할 수 없습니다. 폐업 예정이면 채무조정·재기지원을 보세요."; }
+        return "사업자등록이 있어야 신청할 수 있습니다.";
+      }
+    },
+    {
+      id: "yellow",
+      name: "노란우산공제",
+      org: "중소기업중앙회",
+      kind: "tax", kindLabel: "세금 공제 + 목돈",
+      amount: "소득공제 연 최대 600만 원",
+      amountNote: "2026년 7월부터 월 최대 150만 원(연 1,800만 원) 납입 · 공제금 압류 금지",
+      sum: { cash: 0, save: 0, loan: 0, inkind: 0 },
+      deadline: null, deadlineText: "상시 가입",
+      apply: "노란우산 홈페이지·은행 앱·중소기업중앙회 (1666-9988)",
+      phone: "1666-9988",
+      url: "https://www.8899.or.kr",
+      one: "사장님 퇴직금 통장입니다. 폐업하면 공제금을 찾을 수 있고, 넣은 돈은 소득에서 빼 주며, 법으로 압류되지 않습니다.",
+      notes: [
+        "소득 4,000만 원 이하 600만 원, 6,000만 원 이하 500만 원, 1억 원 이하 400만 원, 초과 200만 원 공제",
+        "프리랜서도 사업 사실을 확인하면 '무등록 소상공인'으로 가입할 수 있습니다(폐업·재난 사유는 제외)",
+        "공제금은 퇴직소득으로 과세됩니다",
+        "부금을 24개월 이상 연체하면 계약이 강제 종료될 수 있습니다",
+        "납입한 부금 범위에서 공제계약대출을 받을 수 있습니다"
+      ],
+      test: function () { return isBiz() || S().type === "freelancer"; },
+      near: function () { return "사업을 시작한 뒤(사업자등록 또는 사업소득 확인) 가입할 수 있습니다."; }
+    },
+    {
+      id: "local-currency",
+      name: "지역사랑상품권 가맹점",
+      org: "행정안전부 · 지방자치단체",
+      kind: "benefit", kindLabel: "수수료 절감 + 매출",
+      amount: "결제 수수료 0~0.5%",
+      amountNote: "카드 수수료(0.5~1.5%)보다 낮음 · 정산은 보통 2영업일",
+      sum: { cash: 0, save: 0, loan: 0, inkind: 0 },
+      deadline: null, deadlineText: "상시 (지자체별)",
+      apply: "지자체 상품권 앱 또는 가맹점 등록 홈페이지",
+      phone: "지자체 소상공인 부서",
+      url: "https://www.sbiz24.kr",
+      one: "가맹점으로 등록하면 손님 매출이 늘고 결제 수수료를 아낄 수 있습니다. 앱으로 신청하고 보통 7일 안에 결과가 나옵니다.",
+      notes: [
+        "연매출 기준은 지자체마다 다릅니다(보통 12억~30억 원)",
+        "유흥·사행업, 대규모 점포, 대기업 직영점은 등록할 수 없습니다",
+        "지역별 수수료가 다릅니다. 서울은 0%, 카드형은 체크카드 수수료율을 적용하는 곳도 있습니다",
+        "결제 대금은 보통 2영업일 뒤 정산되며, 지류 상품권은 은행에서 환전해야 합니다",
+        "가맹점 등록만으로 지원금이 나오지는 않습니다(수수료·매출 혜택)"
+      ],
+      test: function () { return isOpen(); },
+      near: function () {
+        if (isClosing()) { return "영업 중인 사업장만 가맹점 등록을 할 수 있습니다."; }
+        return "사업자등록이 있어야 가맹점 등록을 할 수 있습니다.";
+      }
+    },
+    {
+      id: "prep-package",
+      name: "예비창업패키지",
+      org: "중소벤처기업부 · 창업진흥원",
+      kind: "inkind", kindLabel: "사업화 자금(용도 제한)",
+      amount: "평균 4,000만 원",
+      amountNote: "최대 8,000만 원 · 300명 내외 · 1단계 2,000만 원 후 중간평가",
+      sum: { cash: 0, save: 0, loan: 0, inkind: 4000 },
+      countIn: false,
+      deadline: "2026-03-26", deadlineText: "2026년 접수 마감 → 2027년 2월 말 공고 예정",
+      apply: "K-Startup(k-startup.go.kr) 온라인 신청",
+      phone: "1357",
+      url: "https://www.k-startup.go.kr",
+      one: "사업자등록 전 예비창업자에게 시제품·마케팅·특허 비용을 줍니다. 2026년 접수는 끝났고 다음 모집은 2027년 2월 말 공고 예정입니다.",
+      notes: [
+        "신청자 명의 사업자등록증과 법인 대표권이 없어야 합니다(2026년 기준일 1/22)",
+        "서류평가 → 인큐베이팅 → 발표평가 3단계, 70점 미만은 선정 제외",
+        "정해진 사업계획서 양식이 아니면 평가하지 않습니다",
+        "사업비는 중간평가를 통과해야 추가로 나옵니다",
+        "협약형 사업이라 협약 단계에서 이행보증을 요구할 수 있으니 공고문 '협약' 항목을 확인하세요"
+      ],
+      test: function () { return S().type === "prep"; },
+      near: function () { return "사업자등록이 이미 있으면 예비창업패키지 대신 초기창업패키지·소상공인 자금을 보세요."; }
+    }
+  ];
+
+  /* 폐업 실무 가이드 (무료 카드) */
+  var CLOSE_GUIDE = {
+    id: "close-guide",
+    name: "폐업할 때 순서 (놓치면 과태료·환수)",
+    org: "국세청 · 4대보험 · 소상공인24 기준",
+    kind: "guide", kindLabel: "절차 안내",
+    amount: "순서만 지키면 됩니다",
+    amountNote: "폐업일 기준으로 신고 기한이 정해져 있어요",
+    notes: [
+      "폐업일이 정해지면 25일 안에 부가세 확정신고(폐업 신고와 별개입니다)",
+      "홈택스·정부24에서 폐업신고(사업자등록 말소), 인허가 업종은 관청에도 신고",
+      "직원이 있으면 4대보험 상실신고와 퇴직금 정산",
+      "자영업자 고용보험에 1년 이상 냈으면 폐업 다음 날부터 12개월 안에 실업급여 신청",
+      "노란우산공제 가입자는 폐업 시 공제금 청구(청구 전 이율 기준 확인)",
+      "철거 전에 사진을 먼저 찍어 두세요. 철거비 정산에 필요합니다"
+    ]
+  };
+
+  /* ================= 매칭 ================= */
+  function compute() {
+    var main = [], near = [];
+    var i, p;
+    for (i = 0; i < PROGRAMS.length; i++) {
+      p = PROGRAMS[i];
+      if (p.test()) { main.push(p); }
+      else {
+        var reason = p.near ? p.near() : null;
+        if (reason) { near.push({ p: p, reason: reason }); }
+      }
+    }
+    main.sort(function (a, b) {
+      var da = daysLeft(a.deadline), db = daysLeft(b.deadline);
+      var ua = (da !== null && da >= 0 && da <= 30) ? da : 999;
+      var ub = (db !== null && db >= 0 && db <= 30) ? db : 999;
+      if (ua !== ub) { return ua - ub; }
+      return (b.sum.cash - a.sum.cash);
+    });
+    var tot = { cash: 0, save: 0, loan: 0, inkind: 0 };
+    for (i = 0; i < main.length; i++) {
+      if (main[i].countIn === false) { continue; }
+      tot.cash += main[i].sum.cash;
+      tot.save += main[i].sum.save;
+      tot.loan += main[i].sum.loan;
+      tot.inkind += main[i].sum.inkind;
+    }
+    return { main: main, near: near, tot: tot };
+  }
+  function daysLeft(iso) {
+    if (!iso) { return null; }
+    var p = iso.split("-");
+    var a = new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate());
+    var b = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+    return Math.round((b.getTime() - a.getTime()) / 86400000);
+  }
+  function ddayEl(iso, text) {
+    var d = daysLeft(iso);
+    var s = el("span", "dday");
+    if (iso === null) { s.textContent = "상시"; return s; }
+    if (d === null) { s.textContent = "확인"; return s; }
+    if (d < 0) { s.textContent = "2026년 접수 마감"; s.className = "dday"; return s; }
+    if (d === 0) { s.textContent = "오늘 마감"; s.className = "dday hot"; return s; }
+    if (d <= 10) { s.textContent = "D-" + d; s.className = "dday hot"; return s; }
+    if (d <= 30) { s.textContent = "D-" + d; s.className = "dday soon"; return s; }
+    s.textContent = "D-" + d;
+    return s;
+  }
+  function won(n) {
+    if (n >= 10000) { return (Math.round(n / 100) / 100).toString().replace(/\.0$/, "") + "억 원"; }
+    return n.toLocaleString("ko-KR");
+  }
+  function man(n) {
+    if (n >= 10000) { return (Math.round(n / 100) / 100).toString().replace(/\.0$/, "") + "억"; }
+    return n.toLocaleString("ko-KR");
+  }
+
+  /* ================= 화면 ================= */
+  function go(screen) {
+    ["Intro", "Form", "Result"].forEach(function (s) {
+      $("#screen" + s).classList.toggle("hidden", s.toLowerCase() !== screen.toLowerCase());
+    });
+    window.scrollTo(0, 0);
+  }
+
+  function renderChips() {
+    ["type", "region", "years", "rev", "staff"].forEach(function (qk) {
+      var box = $("#chips" + qk.charAt(0).toUpperCase() + qk.slice(1));
+      box.innerHTML = "";
+      Q[qk].forEach(function (o) {
+        var b = el("button", "chip" + (qk === "type" ? " wide" : ""), o.l);
+        b.type = "button";
+        b.setAttribute("data-q", qk);
+        b.setAttribute("data-v", o.v);
+        b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () { pick(qk, o.v); });
+        box.appendChild(b);
+      });
+    });
+  }
+  function pick(qk, v) {
+    state.q[qk] = v;
+    var box = $("#chips" + qk.charAt(0).toUpperCase() + qk.slice(1));
+    Array.prototype.forEach.call(box.querySelectorAll(".chip"), function (c) {
+      c.setAttribute("aria-pressed", c.getAttribute("data-v") === v ? "true" : "false");
+    });
+    var ok = state.q.type && state.q.region && state.q.years && state.q.rev && state.q.staff;
+    $("#btnMatch").disabled = !ok;
+  }
+
+  function renderResult() {
+    var R = compute();
+    var root = $("#screenResult");
+    root.innerHTML = "";
+
+    var q = state.q;
+    var who = labelOf("type", q.type) + " · " + labelOf("region", q.region) + " · 업력 " + labelOf("years", q.years) +
+      " · 연매출 " + labelOf("rev", q.rev) + " · 직원 " + labelOf("staff", q.staff);
+
+    /* 요약 */
+    var sum = el("div", "sum");
+    sum.appendChild(el("div", "who", "내 조건으로 찾은 결과"));
+    var h = el("h2");
+    h.appendChild(document.createTextNode("지금 맞는 지원 "));
+    var em = el("em", null, R.main.length + "건");
+    h.appendChild(em);
+    h.appendChild(document.createTextNode("입니다"));
+    sum.appendChild(h);
+    sum.appendChild(el("div", "who-line", who));
+    var tiles = el("div", "tiles");
+    tiles.appendChild(tile("현금·바우처", R.tot.cash > 0 ? man(R.tot.cash) : "0", "만 원 (최대)"));
+    tiles.appendChild(tile("보험료·수수료 절감", R.tot.save > 0 ? man(R.tot.save) : "0", "만 원 (최대)"));
+    tiles.appendChild(tile("빌릴 수 있는 돈", R.tot.loan > 0 ? man(R.tot.loan) : "0", "만 원 (융자)"));
+    sum.appendChild(tiles);
+    sum.appendChild(el("div", "fine", "금액은 요건을 모두 채웠을 때의 최대치입니다. 현금·바우처와 융자는 성격이 달라 합쳐서 보지 마세요. 채용·임차 같은 조건이 붙은 지원금은 합계에서 뺐습니다. 중복 수혜는 환수될 수 있습니다."));
+    root.appendChild(sum);
+
+    /* 신청 순서 */
+    var urgents = R.main.filter(function (p) { var d = daysLeft(p.deadline); return d !== null && d >= 0 && d <= 30; });
+    if (urgents.length) {
+      var sec = el("div", "sec");
+      var sh = el("div", "sec-h");
+      sh.appendChild(el("h2", null, "이번 달 안에 끝내야 하는 것"));
+      sh.appendChild(el("span", null, "마감이 가까운 순서"));
+      sec.appendChild(sh);
+      var road = el("div", "road");
+      var ol = el("ol");
+      urgents.slice(0, 4).forEach(function (p, i) {
+        var li = el("li");
+        li.appendChild(el("div", "n", String(i + 1)));
+        var tx = el("div", "tx");
+        var b = el("b", "no-term", p.name);
+        tx.appendChild(b);
+        var d = daysLeft(p.deadline);
+        tx.appendChild(document.createTextNode(p.deadlineText + (d >= 0 ? " · " + (d === 0 ? "오늘" : d + "일 남음") : "")));
+        li.appendChild(tx);
+        ol.appendChild(li);
+      });
+      road.appendChild(ol);
+      sec.appendChild(road);
+      root.appendChild(sec);
+    }
+
+    /* 카드 */
+    var sec2 = el("div", "sec");
+    var sh2 = el("div", "sec-h");
+    sh2.appendChild(el("h2", null, "내게 맞는 지원금 " + R.main.length + "건"));
+    sh2.appendChild(el("span", null, "신청처·마감·주의사항"));
+    sec2.appendChild(sh2);
+    R.main.forEach(function (p) { sec2.appendChild(card(p)); });
+
+    if (isClosing()) { sec2.appendChild(card(CLOSE_GUIDE)); }
+    root.appendChild(sec2);
+
+    /* 해당 없음 */
+    if (R.near.length) {
+      var det = el("details", "near");
+      var sm = el("summary", null, "지금은 해당되지 않는 " + R.near.length + "건과 그 이유");
+      det.appendChild(sm);
+      R.near.forEach(function (x) {
+        var row = el("div", "row");
+        row.appendChild(el("b", null, x.p.name));
+        row.appendChild(el("p", null, x.reason));
+        det.appendChild(row);
+      });
+      root.appendChild(det);
+    }
+
+    /* 프리미엄 */
+    root.appendChild(premiumBlock());
+
+    /* 다시 하기 */
+    var again = el("div", "go-row");
+    var b2 = el("button", null, "조건 바꿔서 다시 찾기");
+    b2.addEventListener("click", function () { go("Form"); });
+    again.appendChild(b2);
+    root.appendChild(again);
+
+    applyTerms(root);
+    state.last = { q: JSON.parse(JSON.stringify(q)), main: R.main.map(function (p) { return p.id; }) };
+    LS.set(CONFIG.K_LAST, JSON.stringify(state.last));
+  }
+  function tile(lb, vl, unit) {
+    var d = el("div", "tile");
+    d.appendChild(el("div", "lb", lb));
+    var v = el("div", "vl");
+    v.appendChild(document.createTextNode(vl));
+    var s = el("small", null, " " + unit);
+    v.appendChild(s);
+    d.appendChild(v);
+    return d;
+  }
+  function card(p) {
+    var c = el("article", "card");
+    var top = el("div", "card-top");
+    top.appendChild(el("span", "badge no-term " + p.kind, p.kindLabel));
+    if (p.deadline !== undefined) { top.appendChild(ddayEl(p.deadline === null ? null : p.deadline, p.deadlineText)); }
+    c.appendChild(top);
+    c.appendChild(el("h3", "no-term", p.name));
+    c.appendChild(el("p", "org no-term", p.org));
+    var am = el("div", "amount" + (String(p.amount).length > 12 ? " mid" : ""));
+    am.appendChild(document.createTextNode(p.amount));
+    c.appendChild(am);
+    if (p.amountNote) { c.appendChild(el("p", "org no-term", p.amountNote)); }
+    c.appendChild(el("p", "summary", p.one));
+
+    if (p.deadlineText || p.apply) {
+      var meta = el("dl", "meta");
+      if (p.apply) { meta.appendChild(row2("신청", p.apply)); }
+      if (p.deadlineText) { meta.appendChild(row2("마감", p.deadlineText)); }
+      c.appendChild(meta);
+    }
+    if (p.notes && p.notes.length) {
+      var n = el("div", "notes");
+      var ul = el("ul");
+      p.notes.forEach(function (t) { ul.appendChild(el("li", null, t)); });
+      n.appendChild(ul);
+      c.appendChild(n);
+    }
+    if (p.url || p.phone) {
+      var acts = el("div", "actions");
+      if (p.url) {
+        var a = el("a", "primary", "공식 신청처 열기");
+        a.href = p.url; a.target = "_blank"; a.rel = "noopener";
+        acts.appendChild(a);
+      }
+      if (p.phone) {
+        var tel = el("a", "call", /^[0-9-]+$/.test(p.phone) ? "☎ " + p.phone : "☎ 문의처");
+        if (/^[0-9-]+$/.test(p.phone)) { tel.href = "tel:" + p.phone.replace(/-/g, ""); }
+        acts.appendChild(tel);
+      }
+      c.appendChild(acts);
+    }
+    return c;
+  }
+  function row2(k, v) {
+    var d = el("div");
+    d.appendChild(el("dt", null, k));
+    d.appendChild(el("dd", "no-term", v));
+    return d;
+  }
+
+  /* ================= 프리미엄 ================= */
+  function premiumBlock() {
+    var wrap = el("div");
+    if (state.unlocked) { wrap.appendChild(premiumOpen()); return wrap; }
+
+    var box = el("section", "premium locked");
+    var head = el("div", "pv-head");
+    head.appendChild(el("div", "lk", "🔒"));
+    var hi = el("div");
+    hi.appendChild(el("h3", "no-term", "탈락 방지 서류 체크리스트 · 심사 가점 팁"));
+    hi.appendChild(el("p", "pv-sub", "2,900원 · 1회 결제 · 지금 매칭된 지원금에 맞춰 나옵니다"));
+    head.appendChild(hi);
+    box.appendChild(head);
+
+    var pv = el("div", "pv");
+    var ul = el("ul");
+    ["공통 서류 8종 체크리스트 (사업자·매출·임대차·납세)",
+      "지원금별 탈락 사유와 보완 방법",
+      "매출 환산·가림 처리·이체확인증 준비 요령",
+      "심사 가점 10가지 (금리 0.8%p 낮추는 법)"].forEach(function (t) {
+      ul.appendChild(el("li", null, t));
+    });
+    pv.appendChild(ul);
+    var veil = el("div", "veil");
+    veil.appendChild(el("span", null, "결제하면 바로 열립니다"));
+    pv.appendChild(veil);
+    box.appendChild(pv);
+
+    var buy = el("button", "btn-buy", "잠금 해제하기 · 2,900원");
+    buy.addEventListener("click", function () { openPay(); });
+    box.appendChild(buy);
+    var code = el("button", "btn-code", "이미 결제했어요 · 코드 입력");
+    code.addEventListener("click", function () { openPay(); window.setTimeout(function () { $("#codeInput").focus(); }, 320); });
+    box.appendChild(code);
+    box.appendChild(el("p", "pv-note", "입금 계좌: " + CONFIG.BANK + " " + CONFIG.ACCOUNT + " (" + CONFIG.HOLDER + ")"));
+    return box;
+  }
+
+  function premiumOpen() {
+    var box = el("section", "px");
+    var h = el("div", "px-h");
+    h.appendChild(el("span", "ok", "열림"));
+    h.appendChild(el("h2", "no-term", "서류 체크리스트 · 심사 가점"));
+    box.appendChild(h);
+    box.appendChild(el("p", "px-sub", "체크한 내용은 이 기기에 저장됩니다. 서류를 준비할 때마다 다시 열어 확인하세요."));
+
+    /* 1. 공통 서류 */
+    box.appendChild(pcard("1", "공통 서류 8종 (미리 준비)", "지원사업 대부분이 이 서류를 씁니다. 마이데이터에 동의하면 3~4종은 자동 확인되어 안 내도 됩니다.", [
+      { id: "c1", t: "사업자등록증명", s: "홈택스 → 민원증명 → 1개월 이내 발급분" },
+      { id: "c2", t: "부가가치세 과세표준증명", s: "홈택스 → 조회/발급. 최근 1~2년치(매출 증빙의 기준)" },
+      { id: "c3", t: "국세·지방세 납세증명서", s: "홈택스 / 위택스. 체납이 있으면 대부분 탈락" },
+      { id: "c4", t: "건강보험 자격득실확인서", s: "4대보험 정보연계센터. 직원 유무·상시근로자 확인용" },
+      { id: "c5", t: "임대차계약서 사본", s: "대표가 임차인, 면적·차임·기간이 보이는 면" },
+      { id: "c6", t: "건축물대장", s: "정부24. 용도(근린생활시설 등)와 전용면적 확인" },
+      { id: "c7", t: "통장 사본", s: "대표자 본인 명의. 압류방지통장은 지급 계좌로 안 됩니다" },
+      { id: "c8", t: "신분증", s: "주민등록증·운전면허증 사진" }
+    ]));
+
+    /* 2. 매칭된 지원금별 */
+    var R = compute();
+    var docsMap = {
+      voucher: { why: "서류는 없지만 입력 실수로 탈락이 많습니다.", items: [
+        { id: "v1", t: "개업일을 '발급일자'가 아니라 '개업연월일'로 입력", s: "사업자등록증의 개업연월일 기준. 발급일자를 넣으면 매출 환산이 틀어집니다" },
+        { id: "v2", t: "2025년 개업이면 월평균 매출 × 12로 환산", s: "1개월 미만은 1개월로 계산(공고 예시). 날짜로 나누면 오히려 초과로 탈락합니다" },
+        { id: "v3", t: "신청일 기준 휴업·폐업 상태가 아닌지 확인", s: "휴업 신고가 살아 있으면 대상이 아닙니다" },
+        { id: "v4", t: "본인 명의 개인카드만 등록", s: "법인카드·가족카드·다른 바우처 카드는 사용 불가. 카드사 선택 후 변경 불가" },
+        { id: "v5", t: "면세사업자라면 매출 증빙 준비", s: "과세정보로 확인이 안 되면 수입금액증명 등 보완 요청이 옵니다" }
+      ] },
+      "hope-close": { why: "1차 검토완료는 승인이 아닙니다. 서류 모양이 점수를 가릅니다.", items: [
+        { id: "h1", t: "임대차계약서에서 임대인·중개인 정보 가림", s: "임차인은 성명과 주민번호 앞자리만 남깁니다(공고 기준)" },
+        { id: "h2", t: "건축물대장 용도가 주거용이 아닌지 확인", s: "주택·아파트는 불인정. 임시·무허가 건물도 불인정" },
+        { id: "h3", t: "철거 전·후 사진을 같은 위치·각도로", s: "간판을 안 뗐으면 실행 내용에 '간판 미철거'로 적습니다" },
+        { id: "h4", t: "전자세금계산서(공급가액) + 이체확인증 준비", s: "단순 거래내역 캡처는 불인정. 은행 발급 이체확인증 또는 카드 완납확인증" },
+        { id: "h5", t: "보완 요청은 30일, 정산서류는 60일 안에", s: "넘기면 자동 취소. 접수 기간 안이면 다시 신청할 수 있습니다" },
+        { id: "h6", t: "대리신청·서류 대행 거절", s: "브로커 개입은 지원 취소·환수 사유입니다" }
+      ] },
+      "hope-job": { why: "교육 수료와 취업 시점이 수당을 가릅니다.", items: [
+        { id: "j1", t: "기초교육(e러닝 10시간) 먼저 수료", s: "소상공인24에서 신청·선정된 뒤 지식배움터에서 수강" },
+        { id: "j2", t: "심화교육 30시간 출석", s: "100% 출석이 원칙. 수료해야 1차 60만 원 대상" },
+        { id: "j3", t: "1차 수당은 수료일부터 12개월 안에 신청", s: "2차는 1차 지급일부터 36개월 안" },
+        { id: "j4", t: "폐업신고 완료 확인", s: "연계수당은 매월 확정일 기준 폐업신고가 확인돼야 지급됩니다" }
+      ] },
+      kuep1: { why: "소득·재산·취업경험 세 가지를 각각 봅니다.", items: [
+        { id: "k1", t: "가구원 정보 제공 동의(휴대폰 인증)", s: "동의하면 가구원 서류를 따로 내지 않아도 됩니다" },
+        { id: "k2", t: "전세보증금·차량까지 재산에 포함해 확인", s: "재산 4억 원(청년 5억 원) 초과면 탈락. 부채는 차감됩니다" },
+        { id: "k3", t: "최근 2년 취업 100일(또는 800시간) 증빙", s: "고용보험 이력·국세 소득자료로 확인. 모자라면 선발형으로" },
+        { id: "k4", t: "취업활동계획 이행 신고를 매달 지정일에", s: "신고를 빠뜨리면 그달 수당이 나오지 않습니다" },
+        { id: "k5", t: "알바 소득은 반드시 신고", s: "월 93만 8,543원 초과 시 감액, 153만 8,543원 초과 시 정지" }
+      ] },
+      durunuri: { why: "직원별 요건 확인이 먼저입니다.", items: [
+        { id: "d1", t: "직원이 '신규가입자'인지 확인", s: "신청일 직전 1년간 국민연금·고용보험 가입 이력이 없어야 합니다" },
+        { id: "d2", t: "월 보수 270만 원 미만 확인", s: "230만 원 이상이면 230만 원 기준으로 계산됩니다" },
+        { id: "d3", t: "당월 보험료 완납", s: "완납해야 다음 달 보험료에서 차감됩니다" }
+      ] },
+      hire: { why: "채용 전 확인이 순서입니다.", items: [
+        { id: "g1", t: "채용 전 관할 고용센터에 대상자 확인(의뢰)", s: "사후에 확인하면 장려금이 나오지 않는 경우가 많습니다" },
+        { id: "g2", t: "기간의 정함이 없는 근로계약", s: "계약직은 제외. 근로계약서에 기간이 없어야 합니다" },
+        { id: "g3", t: "6개월 고용 유지 후 6개월 단위 신청", s: "고용일부터 12개월(2026-07-01 이후는 1년 6개월) 안" }
+      ] },
+      "self-ins": { why: "가입 시점과 등급이 나중에 받을 금액을 정합니다.", items: [
+        { id: "s1", t: "기준보수 등급 선택", s: "1등급 182만 원(월 40,950원) ~ 7등급 338만 원(월 76,050원)" },
+        { id: "s2", t: "폐업 사유 입증자료 미리 모으기", s: "부가세 신고 매출, 표준손익계산서로 6개월 적자·매출 20% 감소를 증명" },
+        { id: "s3", t: "보험료 지원 신청(소상공인24)", s: "먼저 내고 2개월 뒤 환급. 예산 소진 시 조기 마감" },
+        { id: "s4", t: "12-20까지 등급 변경 신청", s: "다음 해 1월부터 적용됩니다" }
+      ] },
+      "policy-loan": { why: "확인서는 대출 보장이 아닙니다.", items: [
+        { id: "p1", t: "소상공인확인서·지원대상 확인서 발급", s: "확인서 유효기간(2026년분은 12-23) 안에 은행 실행까지 끝내야 합니다" },
+        { id: "p2", t: "보증서 준비(지역신용보증재단 등)", s: "보증 심사에서 금액이 줄거나 거절될 수 있습니다" },
+        { id: "p3", t: "우대금리 조건 챙기기", s: "노란우산·자영업자 고용보험·화재공제 가입, 컨설팅 이수 — 최대 0.8%p" }
+      ] },
+      "online-promo": { why: "마감 뒤에는 어떤 보완도 안 됩니다.", items: [
+        { id: "o1", t: "소상공인확인서(중소기업확인서) 유효 여부", s: "중소기업현황정보시스템에서 발급" },
+        { id: "o2", t: "국세·지방세 납세증명서", s: "체납이 확인되면 신청 불가" },
+        { id: "o3", t: "광고 계정 미리 만들기", s: "선정되면 사업 전용 계정을 만들고 수행기관에 권한을 줘야 합니다" },
+        { id: "o4", t: "자부담 55만 원 납부 준비", s: "안내일부터 영업일 14일. 넘기면 재지원 불가" }
+      ] },
+      "busan-card": { why: "앱 회원정보와 가맹점 정보가 어긋나면 신청이 막힙니다.", items: [
+        { id: "b1", t: "동백전 앱 회원정보 확인", s: "가맹점 등록 휴대폰 번호와 같아야 사업장이 연결됩니다" },
+        { id: "b2", t: "중복 신청 피하기", s: "에너지바우처 신청 때 카드수수료 지원까지 동의했다면 일반 신청은 하지 않습니다" }
+      ] },
+      yellow: { why: "가입 서류와 소득공제 시점을 구분하세요.", items: [
+        { id: "y1", t: "사업자등록증 + 매출 확인 서류", s: "재무제표 또는 부가세 과세표준증명. 프리랜서는 사업소득 원천징수 확인서" },
+        { id: "y2", t: "소득공제는 5월 종합소득세 신고 때", s: "공제부금납입증명서를 함께 제출합니다" }
+      ] },
+      "local-currency": { why: "등록과 정산은 별개입니다.", items: [
+        { id: "l1", t: "사업자등록증 + 통장 사본", s: "앱으로 신청하면 방문 없이 가능한 지자체가 많습니다" },
+        { id: "l2", t: "승인 후 QR키트는 3~4주 걸릴 수 있음", s: "승인일과 결제 가능일을 구분해 안내하세요" }
+      ] },
+      "prep-package": { why: "양식과 평가항목이 점수를 가릅니다.", items: [
+        { id: "e1", t: "공고문 사업계획서 양식 그대로 사용", s: "양식이 다르면 평가 대상에서 제외됩니다" },
+        { id: "e2", t: "평가항목 이름을 소제목으로 그대로", s: "평가위원이 항목별로 점수를 매깁니다" },
+        { id: "e3", t: "가점 증빙은 빠짐없이", s: "누락하면 인정되지 않습니다(최대 3점)" }
+      ] }
+    };
+    var any = false;
+    R.main.forEach(function (p) {
+      var d = docsMap[p.id];
+      if (!d) { return; }
+      any = true;
+      box.appendChild(pcard(null, p.name + " 준비물", d.why, d.items));
+    });
+    if (!any) {
+      box.appendChild(pcard(null, "해당 지원금 준비물", "조건을 바꾸면 지원금별 체크리스트가 함께 바뀝니다.", [
+        { id: "n1", t: "공통 서류 8종부터 준비", s: "위 목록을 그대로 따라 하면 대부분의 신청서를 채울 수 있습니다" }
+      ]));
+    }
+
+    /* 3. 증빙 요령 */
+    var pc3 = el("div", "pcard");
+    var h3 = el("h3");
+    h3.appendChild(el("span", "num", "3"));
+    h3.appendChild(document.createTextNode("임대차·사업자·매출 증빙 요령"));
+    pc3.appendChild(h3);
+    pc3.appendChild(el("p", "why", "서류가 맞아도 형식에서 떨어지는 경우가 가장 많습니다."));
+    var pt = el("div", "ptext");
+    pt.innerHTML =
+      "<ul>" +
+      "<li><b>매출</b>은 홈택스에 신고한 값이 기준입니다. 통장 입금액과 다르면 먼저 차이를 설명할 수 있게 정리하세요(카드 수수료·환불·부가세).</li>" +
+      "<li><b>2025년 개업</b>은 (개업 후 매출 ÷ 사업 개월 수) × 12로 환산합니다. 1개월 미만은 1개월로 계산하는 것이 공고 예시입니다.</li>" +
+      "<li><b>임대차계약서</b>는 임차인이 사업자등록증의 대표자여야 인정됩니다(배우자·직계가족은 가족관계증명서 추가). 임대인·중개인 정보는 가리고 제출하세요.</li>" +
+      "<li><b>면적</b>은 계약서와 건축물대장의 전용면적을 봅니다. 두 서류가 다르면 작은 쪽이 기준이 될 수 있으니 계약서에 면적이 없으면 영업신고증을 더하세요.</li>" +
+      "<li><b>철거비</b>는 세금계산서 공급가액만 인정됩니다. 부가세 포함 전액을 업체 계좌로 이체한 이체확인증이 있어야 하고, 현금 거래는 인정되지 않습니다.</li>" +
+      "<li><b>파일</b>은 300dpi 스캔 또는 또렷한 사진, PDF 1개 10MB 이하로 묶고 '2026_사업명_서류명_이름'으로 이름을 붙이면 보완 요청이 줄어듭니다.</li>" +
+      "<li><b>마이데이터 동의</b>로 사업자등록·소득·건강보험 확인이 되면 서류 3~4장이 줄어듭니다. 다만 매출이 확인되지 않으면 증빙을 요구받습니다.</li>" +
+      "</ul>";
+    pc3.appendChild(pt);
+    box.appendChild(pc3);
+
+    /* 4. 가점 팁 */
+    var tips = [
+      { t: "마감 3~5일 전에 제출", s: "마감일에 내면 서류가 반려돼도 보완할 시간이 없습니다." },
+      { t: "정책자금 금리 최대 0.8%p 낮추기", s: "노란우산·자영업자 고용보험·전통시장 화재공제·제로페이/온누리 가맹으로 0.1%p씩, 비수도권 0.2%p, 성실상환 0.3%p." },
+      { t: "무료 컨설팅 이수 확인서 보관", s: "소진공·은행 컨설팅을 받으면 정책자금 우대 0.1%p. 이수증을 버리지 마세요." },
+      { t: "사업계획서 소제목 = 평가항목 이름", s: "평가위원이 항목별로 점수를 매기므로, 항목 이름을 그대로 쓰면 놓치지 않습니다." },
+      { t: "매출 감소는 부가세 신고 매출로 비교", s: "통장 매출이 아니라 신고 매출로 전년 대비를 따집니다." },
+      { t: "폐업일이 한도를 바꿉니다", s: "점포철거비는 2025-07-11 이후 폐업이면 최대 600만 원, 그 이전이면 400만 원." },
+      { t: "중복 수혜 표를 따로 적어 두기", s: "같은 비용을 두 사업에서 받으면 환수됩니다. 받은 사업·금액·날짜를 한 장에 정리하세요." },
+      { t: "확인서 유효기간 지키기", s: "정책자금 확인서는 2026년분이 12-23까지. 은행 실행까지 끝내야 합니다." },
+      { t: "재신청 제한을 달력에 표시", s: "정책자금 5년 3회, 온라인 홍보 3년 연속 제한, 점포철거비 생애 1회." },
+      { t: "세금 신고를 미루지 않기", s: "부가세·종합소득세 신고 이력이 곧 매출 증빙입니다. 무신고는 대부분 사업에서 탈락 사유입니다." }
+    ];
+    box.appendChild(listCard("4", "심사 가점 팁 10가지", "같은 조건이면 이 차이로 갈립니다.", tips));
+
+    /* 5. 탈락 되살리기 */
+    var rescue = [
+      { t: "바우처", s: "매출·업종·휴폐업 중 무엇 때문인지 1533-0600에 확인 → 면세사업자면 매출 증빙 보완." },
+      { t: "점포철거비", s: "1차 검토완료는 승인이 아닙니다. 보완 30일·정산 60일 기한을 넘기면 자동 취소되지만, 접수 기간 안이면 다시 신청할 수 있습니다." },
+      { t: "정책자금", s: "부결 후 같은 해 같은 자금은 6개월 제한(직접대출). 다른 자금이나 다음 해 공고로 우회하세요." },
+      { t: "온라인 홍보", s: "3년 연속 참여 제한에 걸리면 다음 해에는 상세페이지 제작·판매지원 등 다른 사업으로 신청." },
+      { t: "국민취업지원제도", s: "결과에 이의가 있으면 결정서를 받은 날부터 90일 안에 심사청구·재심사청구. 참여 종료 후 재참여는 원칙적으로 3년." }
+    ];
+    box.appendChild(listCard("5", "탈락했을 때 되살리는 방법", "포기하기 전에 확인할 것들.", rescue));
+
+    /* 6. 12월 캘린더 */
+    var pc6 = el("div", "pcard");
+    var h6 = el("h3");
+    h6.appendChild(el("span", "num", "6"));
+    h6.appendChild(document.createTextNode("12월 신청 캘린더"));
+    pc6.appendChild(h6);
+    pc6.appendChild(el("p", "why", "마감이 있는 것부터 처리하세요."));
+    var tb = el("table", "mini");
+    tb.innerHTML =
+      "<tr><th>날짜</th><th>할 일</th></tr>" +
+      "<tr><td>12-10 18:00</td><td>소상공인 온라인 홍보 4차 신청 (40개사)</td></tr>" +
+      "<tr><td>12-10</td><td>희망리턴패키지 특화취업 기초교육 모집 마감</td></tr>" +
+      "<tr><td>12-13 18:00</td><td>부산 동백전 카드수수료 지원 (부산만)</td></tr>" +
+      "<tr><td>12-18 18:00</td><td>소상공인 경영안정 바우처 신청 마감</td></tr>" +
+      "<tr><td>12-20</td><td>자영업자 고용보험 등급 변경 신청</td></tr>" +
+      "<tr><td>12-23</td><td>2026년 정책자금 지원대상 확인서 유효기간 종료</td></tr>" +
+      "<tr><td>12-31</td><td>바우처 사용 마감 · 자영업자 고용보험료 지원 신청 마감 · 노란우산 추가납입(소득공제)</td></tr>";
+    pc6.appendChild(tb);
+    box.appendChild(pc6);
+
+    box.appendChild(el("p", "finep", "이 내용은 2026년 12월 공고 기준입니다. 공고가 바뀌면 금액·기한도 달라지니 신청 전 공식 공고문을 한 번 더 확인하세요."));
+    return box;
+  }
+  function pcard(num, title, why, items) {
+    var c = el("div", "pcard");
+    var h = el("h3", "no-term");
+    if (num) { h.appendChild(el("span", "num", num)); }
+    h.appendChild(document.createTextNode(title));
+    c.appendChild(h);
+    if (why) { c.appendChild(el("p", "why", why)); }
+    var checked = loadChk();
+    items.forEach(function (it) {
+      var row = el("div", "chk");
+      var inp = document.createElement("input");
+      inp.type = "checkbox";
+      inp.id = "chk_" + it.id;
+      inp.checked = !!checked[it.id];
+      inp.addEventListener("change", function () { saveChk(it.id, inp.checked); });
+      row.appendChild(inp);
+      var lb = document.createElement("label");
+      lb.setAttribute("for", "chk_" + it.id);
+      var b = el("b", "no-term", it.t);
+      lb.appendChild(b);
+      lb.appendChild(el("span", null, it.s));
+      row.appendChild(lb);
+      c.appendChild(row);
+    });
+    return c;
+  }
+  function listCard(num, title, why, items) {
+    var c = el("div", "pcard");
+    var h = el("h3", "no-term");
+    if (num) { h.appendChild(el("span", "num", num)); }
+    h.appendChild(document.createTextNode(title));
+    c.appendChild(h);
+    if (why) { c.appendChild(el("p", "why", why)); }
+    var tb = el("table", "mini");
+    items.forEach(function (it) {
+      var tr = document.createElement("tr");
+      var td1 = document.createElement("td");
+      td1.style.width = "74px";
+      td1.appendChild(el("b", "no-term", it.t));
+      var td2 = document.createElement("td");
+      td2.appendChild(document.createTextNode(it.s));
+      tr.appendChild(td1);
+      tr.appendChild(td2);
+      tb.appendChild(tr);
+    });
+    c.appendChild(tb);
+    return c;
+  }
+  function loadChk() {
+    try { return JSON.parse(LS.get(CONFIG.K_CHK) || "{}") || {}; } catch (e) { return {}; }
+  }
+  function saveChk(id, on) {
+    var o = loadChk();
+    if (on) { o[id] = 1; } else { delete o[id]; }
+    LS.set(CONFIG.K_CHK, JSON.stringify(o));
+  }
+
+  /* ================= 결제·잠금 ================= */
+  function openPay() {
+    $("#codeMsg").textContent = "";
+    $("#codeMsg").className = "code-msg";
+    openSheet("pay");
+  }
+  function tryUnlock() {
+    var v = ($("#codeInput").value || "").trim().toUpperCase();
+    var msg = $("#codeMsg");
+    if (!v) {
+      msg.className = "code-msg";
+      msg.textContent = "해제 코드를 입력해 주세요.";
+      return;
+    }
+    if (codeHash(v) === CONFIG.UNLOCK_HASH) {
+      state.unlocked = true;
+      LS.set(CONFIG.K_UNLOCK, "1");
+      msg.className = "code-msg ok";
+      msg.textContent = "잠금이 열렸습니다. 아래로 내려 확인하세요.";
+      window.setTimeout(function () {
+        closeSheets();
+        renderResult();
+        toast("잠금이 열렸습니다");
+      }, 620);
+    } else {
+      msg.className = "code-msg";
+      msg.textContent = "코드가 맞지 않습니다. 문자·메일로 받은 코드를 그대로 입력해 주세요.";
+    }
+  }
+  function copyText(text, okMsg) {
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      toast(okMsg);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(okMsg); }, fallback);
+    } else { fallback(); }
+  }
+
+  /* ================= 초기화 ================= */
+  function loadState() {
+    state.termsOn = LS.get(CONFIG.K_TERMS) !== "0";
+    state.unlocked = LS.get(CONFIG.K_UNLOCK) === "1";
+    try {
+      var last = JSON.parse(LS.get(CONFIG.K_LAST) || "null");
+      if (last && last.q) { state.last = last; state.q = last.q; }
+    } catch (e) {}
+  }
+  function init() {
+    loadState();
+    renderChips();
+    if (state.q.type) {
+      ["type", "region", "years", "rev", "staff"].forEach(function (qk) {
+        if (state.q[qk]) { pick(qk, state.q[qk]); }
+      });
+    }
+    toggleTerms(state.termsOn);
+    $("#btnForm").href = CONFIG.FORM_URL;
+    $("#acctNo").textContent = CONFIG.ACCOUNT;
+
+    $("#btnStart").addEventListener("click", function () { go("Form"); });
+    $("#btnMatch").addEventListener("click", function () {
+      go("Result");
+      renderResult();
+    });
+    $("#termToggle").addEventListener("click", function () { toggleTerms(); });
+    $("#btnCopyAcct").addEventListener("click", function () {
+      copyText(CONFIG.ACCOUNT, "계좌번호를 복사했습니다");
+    });
+    $("#btnUnlock").addEventListener("click", tryUnlock);
+    $("#codeInput").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { tryUnlock(); }
+    });
+    $("#closePay").addEventListener("click", closeSheets);
+    $("#closeTerm").addEventListener("click", closeSheets);
+    $("#ovPay").addEventListener("click", closeSheets);
+    $("#ovTerm").addEventListener("click", closeSheets);
+
+    var root = $("#bizGrantApp");
+    root.addEventListener("click", function (e) {
+      if (!state.termsOn) { return; }
+      var t = e.target.closest ? e.target.closest(".term") : null;
+      if (t) { openTerm(t.getAttribute("data-t")); }
+    });
+    root.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") { return; }
+      if (!state.termsOn) { return; }
+      var t = e.target.closest ? e.target.closest(".term") : null;
+      if (t) { e.preventDefault(); openTerm(t.getAttribute("data-t")); }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { closeSheets(); }
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else { init(); }
+})();
+</script>
+</body>
+</html>

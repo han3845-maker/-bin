@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102746">
+<title>스마트 금융 계산기</title>
+<style>
+/* APP_CSS_START */
+#calcApp{
+  --navy:#102746; --navy-2:#1d4a86; --blue:#1769ff; --amber:#ffb52e;
+  --bg:#edf2f8; --ink:#18304d; --line:#e2eaf4; --up:#e5484d; --down:#1769ff;
+  box-sizing:border-box; max-width:430px; margin:0 auto;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Liberation Sans","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif;
+  font-variant-numeric:tabular-nums;
+  font-size:16px; line-height:1.4; color:var(--ink); background:var(--bg);
+  display:flex; flex-direction:column; min-height:640px;
+  -webkit-text-size-adjust:100%; -webkit-tap-highlight-color:transparent;
+}
+#calcApp *,#calcApp *::before,#calcApp *::after{box-sizing:border-box}
+#calcApp h1,#calcApp h2,#calcApp h3,#calcApp p{margin:0;font-weight:inherit}
+
+/* 헤더 */
+#calcApp .app-header{
+  position:relative; overflow:hidden; text-align:center; color:#fff;
+  padding:13px 18px 15px;
+  background:linear-gradient(150deg,#0c1f34 0%,#102746 48%,#1d4a86 100%);
+}
+#calcApp .app-header::after{
+  content:""; position:absolute; right:-45px; top:-70px; width:160px; height:160px;
+  border-radius:50%; background:rgba(23,105,255,.30);
+}
+#calcApp .app-header h1{position:relative; font-size:17px; font-weight:800; letter-spacing:-.3px}
+#calcApp .app-header p{position:relative; margin-top:3px; font-size:11.5px; color:#a7bdd8; letter-spacing:.1px}
+#calcApp .sound-toggle{
+  position:absolute; top:9px; right:10px; z-index:2;
+  width:32px; height:32px; padding:0; border-radius:50%;
+  border:1px solid rgba(255,255,255,.28); background:rgba(9,24,42,.42);
+  color:#dbe7f6; font-family:inherit; font-size:16px; line-height:1;
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+  -webkit-tap-highlight-color:transparent; box-shadow:0 2px 8px rgba(0,0,0,.18);
+  transition:background .15s, opacity .15s, transform .08s;
+}
+#calcApp .sound-toggle:active{transform:scale(.93)}
+#calcApp .sound-toggle.off{opacity:.62}
+
+/* 탭 */
+#calcApp .tabs{
+  display:grid; grid-template-columns:repeat(4,1fr); background:#fff;
+  box-shadow:0 2px 10px rgba(16,39,70,.06); position:sticky; top:0; z-index:5;
+}
+#calcApp .tabs button{
+  position:relative; border:0; background:transparent; padding:13px 0 12px;
+  font-family:inherit; font-size:13.5px; font-weight:700; color:#7d8ea6;
+  cursor:pointer; transition:color .18s;
+}
+#calcApp .tabs button.active{color:var(--blue)}
+#calcApp .tabs button.active::after{
+  content:""; position:absolute; left:50%; bottom:0; transform:translateX(-50%);
+  width:56%; height:3px; border-radius:3px 3px 0 0; background:var(--blue);
+}
+
+/* 페이지 */
+#calcApp .page{
+  display:none; flex:1 1 auto; min-height:0;
+  padding:14px 14px max(14px,env(safe-area-inset-bottom));
+}
+#calcApp .page.active{display:flex; flex-direction:column}
+#calcApp .card{
+  display:flex; flex-direction:column; gap:13px; flex:0 0 auto; min-height:0;
+  background:#fff; border-radius:18px; padding:16px;
+  box-shadow:0 8px 22px rgba(16,39,70,.07);
+}
+#calcApp .card-title{
+  display:flex; align-items:center; gap:8px; font-size:15.5px; font-weight:800;
+  color:var(--navy); letter-spacing:-.2px;
+}
+#calcApp .card-title .ico{font-size:20px; line-height:1; font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}
+
+/* 입력 */
+#calcApp .field label,#calcApp .field .seg-label{display:block; font-size:12.5px; font-weight:700; color:#5a6d85; margin-bottom:6px}
+#calcApp .field input{
+  display:block; width:100%; padding:11px 13px; border:1px solid #d9e3f0; border-radius:11px;
+  background:#f7fafd; color:var(--navy);
+  font-family:inherit; font-size:16px; font-weight:700; text-align:right;
+  -moz-appearance:textfield; appearance:textfield;
+  transition:border-color .15s, box-shadow .15s, background .15s;
+}
+#calcApp .field input::-webkit-outer-spin-button,
+#calcApp .field input::-webkit-inner-spin-button{-webkit-appearance:none; margin:0}
+#calcApp .field input::placeholder{color:#b4c2d3; font-weight:600}
+#calcApp .field input:focus{outline:0; border-color:var(--blue); background:#fff; box-shadow:0 0 0 3px rgba(23,105,255,.12)}
+#calcApp .grid2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+
+/* 빠른 금액 칩 */
+#calcApp .chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:7px}
+#calcApp .chip{
+  border:1px solid #d5e4fd; background:#f3f7ff; color:#2b6fdc;
+  font-family:inherit; font-size:12px; font-weight:700; padding:6px 11px;
+  border-radius:999px; cursor:pointer; transition:background .15s,color .15s,transform .08s;
+}
+#calcApp .chip:active{transform:scale(.96)}
+#calcApp .chip.active{background:var(--blue); border-color:var(--blue); color:#fff; box-shadow:0 3px 8px rgba(23,105,255,.25)}
+
+/* 세그먼트 토글 */
+#calcApp .seg{display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:4px; background:#eef3fa; border-radius:12px; padding:4px}
+#calcApp .seg button{
+  border:0; background:transparent; font-family:inherit; font-size:12.5px; font-weight:700;
+  color:#7b8ca4; padding:9px 4px; border-radius:9px; cursor:pointer; white-space:nowrap;
+  transition:background .15s,color .15s;
+}
+#calcApp .seg button.active{background:#fff; color:var(--blue); box-shadow:0 2px 7px rgba(16,39,70,.13)}
+
+/* 실행 버튼 */
+#calcApp .calc-btn{
+  width:100%; border:0; border-radius:13px; padding:15px; color:#fff;
+  font-family:inherit; font-size:15.5px; font-weight:800; cursor:pointer;
+  background:linear-gradient(180deg,#2f80ff 0%,#1769ff 100%);
+  box-shadow:0 6px 16px rgba(23,105,255,.3); transition:transform .1s, box-shadow .15s;
+}
+#calcApp .calc-btn:active{transform:translateY(1px) scale(.995); box-shadow:0 3px 10px rgba(23,105,255,.28)}
+
+/* 인라인 오류 */
+#calcApp .msg{display:none; font-size:12.5px; font-weight:700; color:#d33b41; background:#fff3f3; border:1px solid #ffdadb; border-radius:10px; padding:9px 11px}
+#calcApp .msg.show{display:block; animation:msgIn .18s ease}
+@keyframes msgIn{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+
+/* 결과 카드 */
+#calcApp .result{display:none}
+#calcApp .result.show{display:block; animation:fadeUp .22s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#calcApp .result .head{background:linear-gradient(150deg,#102746 0%,#1d4a86 100%); color:#fff; border-radius:14px; padding:14px 16px 15px}
+#calcApp .result .head .k{font-size:12px; font-weight:700; color:#a8c0dd; letter-spacing:.2px}
+#calcApp .result .head .v{margin-top:3px; font-size:26px; font-weight:800; letter-spacing:-.6px; word-break:break-all}
+#calcApp .result .head .s{margin-top:5px; font-size:11.5px; font-weight:600; color:#a8c0dd}
+#calcApp .result .head.up .v{color:#ff8f95}
+#calcApp .result .head.down .v{color:#8cb6ff}
+#calcApp .rows{margin-top:10px}
+#calcApp .row{display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:9px 2px; border-bottom:1px dashed #e6edf7; font-size:13.5px}
+#calcApp .row:last-child{border-bottom:0}
+#calcApp .row .l{color:#6a7c93; flex:0 0 auto}
+#calcApp .row .r{font-weight:700; color:var(--navy); text-align:right; word-break:break-all}
+#calcApp .row.strong .r{color:var(--blue)}
+#calcApp .row.up .r{color:var(--up)}
+#calcApp .row.down .r{color:var(--down)}
+#calcApp .badges{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:11px}
+#calcApp .badge{border:1px solid transparent; border-radius:12px; padding:10px 8px; text-align:center}
+#calcApp .badge .t{font-size:11px; font-weight:700; opacity:.85}
+#calcApp .badge .n{margin-top:2px; font-size:16.5px; font-weight:800; letter-spacing:-.4px}
+#calcApp .badge.up{background:#fff1f1; border-color:#ffd7d7; color:var(--up)}
+#calcApp .badge.down{background:#eef4ff; border-color:#d6e4ff; color:var(--down)}
+#calcApp .badge.flat{background:#f3f6fa; border-color:#e3eaf3; color:#6a7c93}
+
+/* 일반 계산기 */
+#calcApp .calc-card{flex:1 1 auto; gap:0}
+#calcApp .display{
+  display:flex; flex-direction:column; justify-content:flex-end; text-align:right;
+  min-height:126px; padding:12px 18px 15px; border-radius:16px; color:#fff;
+  background:linear-gradient(160deg,#0e2237 0%,#14355b 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
+}
+#calcApp .display .expr{
+  height:18px; line-height:18px; font-size:13px; font-weight:600; color:#8ba7c8;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+#calcApp .display .main{
+  margin-top:4px; font-size:38px; font-weight:800; line-height:1.15; letter-spacing:-1px;
+  white-space:nowrap; overflow:hidden;
+}
+#calcApp .display.error .main{color:var(--amber); font-size:28px; letter-spacing:0}
+#calcApp .display.error .expr{color:#f0c37a}
+#calcApp .keys{
+  display:grid; grid-template-columns:repeat(4,1fr); grid-template-rows:repeat(5,minmax(50px,1fr));
+  gap:8px; flex:1 1 auto; margin-top:12px;
+}
+#calcApp .keys button{
+  display:flex; align-items:center; justify-content:center;
+  border:0; border-radius:13px; background:#eaf0f8; color:var(--navy);
+  font-family:inherit; font-size:26px; font-weight:700; cursor:pointer;
+  transition:filter .12s, transform .06s;
+}
+#calcApp .keys button:active{filter:brightness(.94); transform:scale(.98)}
+#calcApp .keys .fn{font-size:18px; background:#dfe8f4; color:#4a5f7a}
+#calcApp .keys .op{background:var(--amber); color:#4a2c00; font-size:27px}
+#calcApp .keys .eq{background:var(--blue); color:#fff; font-size:27px; box-shadow:0 4px 12px rgba(23,105,255,.3)}
+#calcApp .keys .clear{background:#ffe3e3; color:#d33b41; font-size:18px}
+/* APP_CSS_END */
+
+/* PAGE_CSS_START (index.html 전용) */
+html,body{height:100%;margin:0}
+body{background:#edf2f8; display:flex; flex-direction:column; align-items:center}
+#calcApp{min-height:100dvh; width:100%; box-shadow:0 0 40px rgba(16,39,70,.10)}
+/* PAGE_CSS_END */
+</style>
+</head>
+<body>
+
+<!-- APP_START -->
+<div id="calcApp">
+
+  <header class="app-header">
+    <button type="button" class="sound-toggle" id="sfxBtn" aria-pressed="true" aria-label="효과음 끄기" title="효과음 끄기">🔊</button>
+    <h1>💰 스마트 금융 계산기</h1>
+    <p>생활 금융과 투자 계산</p>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button type="button" class="active" data-tab="basic" role="tab" aria-selected="true">계산기</button>
+    <button type="button" data-tab="deposit" role="tab" aria-selected="false">예금</button>
+    <button type="button" data-tab="loan" role="tab" aria-selected="false">대출</button>
+    <button type="button" data-tab="stock" role="tab" aria-selected="false">주식</button>
+  </nav>
+
+  <!-- 일반 계산기 -->
+  <section id="basic" class="page active" role="tabpanel" aria-label="일반 계산기">
+    <div class="card calc-card">
+      <div class="display" id="displayBox" role="status" aria-live="polite">
+        <div class="expr" id="expr"></div>
+        <div class="main" id="display">0</div>
+      </div>
+      <div class="keys" id="keys">
+        <button type="button" class="clear" data-key="ac">AC</button>
+        <button type="button" class="fn" data-key="back">⌫</button>
+        <button type="button" class="fn" data-key="pct">%</button>
+        <button type="button" class="op" data-key="/">÷</button>
+
+        <button type="button" data-key="7">7</button>
+        <button type="button" data-key="8">8</button>
+        <button type="button" data-key="9">9</button>
+        <button type="button" class="op" data-key="*">×</button>
+
+        <button type="button" data-key="4">4</button>
+        <button type="button" data-key="5">5</button>
+        <button type="button" data-key="6">6</button>
+        <button type="button" class="op" data-key="-">−</button>
+
+        <button type="button" data-key="1">1</button>
+        <button type="button" data-key="2">2</button>
+        <button type="button" data-key="3">3</button>
+        <button type="button" class="op" data-key="+">+</button>
+
+        <button type="button" class="fn" data-key="sign">+/−</button>
+        <button type="button" data-key="0">0</button>
+        <button type="button" data-key=".">.</button>
+        <button type="button" class="eq" data-key="=">=</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 예금 -->
+  <section id="deposit" class="page" role="tabpanel" aria-label="예금이자 계산">
+    <div class="card">
+      <h2 class="card-title"><span class="ico">🏦</span>예금이자 계산</h2>
+
+      <div class="field">
+        <label for="dp">예금 원금 (원)</label>
+        <input id="dp" type="text" inputmode="numeric" data-money placeholder="10,000,000" autocomplete="off">
+        <div class="chips">
+          <button type="button" class="chip" data-add="1000000" data-target="dp">+100만</button>
+          <button type="button" class="chip" data-add="5000000" data-target="dp">+500만</button>
+          <button type="button" class="chip" data-add="10000000" data-target="dp">+1,000만</button>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="field">
+          <label for="dr">연 이자율 (%)</label>
+          <input id="dr" type="number" inputmode="decimal" placeholder="3.5" min="0" step="0.1">
+        </div>
+        <div class="field">
+          <label for="dm">예금 기간 (개월)</label>
+          <input id="dm" type="number" inputmode="numeric" placeholder="12" min="1" step="1">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="dt">이자 세율 (%)</label>
+        <input id="dt" type="number" inputmode="decimal" value="15.4" min="0" max="100" step="0.1">
+        <div class="chips" id="dtPresets">
+          <button type="button" class="chip active" data-tax="15.4">일반 15.4%</button>
+          <button type="button" class="chip" data-tax="9.5">세금우대 9.5%</button>
+          <button type="button" class="chip" data-tax="0">비과세 0%</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="seg-label">이자 계산 방식</span>
+        <div class="seg" id="depMode">
+          <button type="button" class="active" data-dep-mode="simple">단리</button>
+          <button type="button" data-dep-mode="monthly">월복리</button>
+        </div>
+      </div>
+
+      <div class="msg" id="dmsg" role="alert"></div>
+      <button type="button" class="calc-btn" id="dbtn">예금 계산하기</button>
+      <div class="result" id="dresult"></div>
+    </div>
+  </section>
+
+  <!-- 대출 -->
+  <section id="loan" class="page" role="tabpanel" aria-label="대출이자 계산">
+    <div class="card">
+      <h2 class="card-title"><span class="ico">🏠</span>대출이자 계산</h2>
+
+      <div class="field">
+        <label for="lp">대출 금액 (원)</label>
+        <input id="lp" type="text" inputmode="numeric" data-money placeholder="100,000,000" autocomplete="off">
+        <div class="chips">
+          <button type="button" class="chip" data-add="10000000" data-target="lp">+1,000만</button>
+          <button type="button" class="chip" data-add="50000000" data-target="lp">+5,000만</button>
+          <button type="button" class="chip" data-add="100000000" data-target="lp">+1억</button>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="field">
+          <label for="lr">연 이자율 (%)</label>
+          <input id="lr" type="number" inputmode="decimal" placeholder="4.5" min="0" step="0.1">
+        </div>
+        <div class="field">
+          <label for="lm">대출 기간 (개월)</label>
+          <input id="lm" type="number" inputmode="numeric" placeholder="120" min="1" step="1">
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="seg-label">상환 방식</span>
+        <div class="seg" id="loanMethod">
+          <button type="button" class="active" data-method="eip">원리금균등</button>
+          <button type="button" data-method="ep">원금균등</button>
+          <button type="button" data-method="bullet">만기일시</button>
+        </div>
+      </div>
+
+      <div class="msg" id="lmsg" role="alert"></div>
+      <button type="button" class="calc-btn" id="lbtn">대출 계산하기</button>
+      <div class="result" id="lresult"></div>
+    </div>
+  </section>
+
+  <!-- 주식 -->
+  <section id="stock" class="page" role="tabpanel" aria-label="주식 수익률 계산">
+    <div class="card">
+      <h2 class="card-title"><span class="ico">📈</span>주식 수익률 계산</h2>
+
+      <div class="grid2">
+        <div class="field">
+          <label for="sp">매수 가격 (원)</label>
+          <input id="sp" type="text" inputmode="numeric" data-money placeholder="10,000" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="sc">현재 주가 (원)</label>
+          <input id="sc" type="text" inputmode="numeric" data-money placeholder="12,000" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="field">
+          <label for="sq">보유 수량 (주)</label>
+          <input id="sq" type="text" inputmode="numeric" data-money placeholder="100" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="sf">수수료율 (%)</label>
+          <input id="sf" type="number" inputmode="decimal" value="0.015" min="0" step="0.001">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="st">매도 세금 (%)</label>
+        <input id="st" type="number" inputmode="decimal" value="0.18" min="0" step="0.001">
+        <div class="chips" id="sPresets">
+          <button type="button" class="chip active" data-fee="0.015" data-tax2="0.18">국내주식 0.015%·0.18%</button>
+          <button type="button" class="chip" data-fee="0.25" data-tax2="0">해외주식 0.25%·0%</button>
+        </div>
+      </div>
+
+      <div class="msg" id="smsg" role="alert"></div>
+      <button type="button" class="calc-btn" id="sbtn">수익률 계산하기</button>
+      <div class="result" id="sresult"></div>
+    </div>
+  </section>
+
+</div>
+<!-- APP_END -->
+
+<script>
+/* APP_JS_START */
+(function () {
+  'use strict';
+
+  var root = document.getElementById('calcApp');
+  if (!root) return;
+
+  function $(sel) { return root.querySelector(sel); }
+  function $$(sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); }
+
+  /* ---------- 숫자 표기 ---------- */
+  function fmtNum(n) {
+    if (typeof n === 'string') return n;
+    if (!isFinite(n)) return '오류';
+    return Number(n).toLocaleString('ko-KR', { maximumFractionDigits: 8 });
+  }
+  function won(n) {
+    if (n === null || !isFinite(n)) return '-';
+    return Math.round(n).toLocaleString('ko-KR') + '원';
+  }
+  function pct(n, d) {
+    var digits = (d === undefined) ? 2 : d;
+    if (!isFinite(n)) return '-';
+    return n.toLocaleString('ko-KR', { minimumFractionDigits: digits, maximumFractionDigits: digits }) + '%';
+  }
+  function row(label, value, strong) {
+    var cls = strong === true ? ' strong' : (typeof strong === 'string' ? ' ' + strong : '');
+    return '<div class="row' + cls + '"><span class="l">' + label +
+      '</span><span class="r">' + value + '</span></div>';
+  }
+  function reveal(box) {
+    if (!box || !box.scrollIntoView) return;
+    setTimeout(function () {
+      try { box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) { box.scrollIntoView(false); }
+    }, 80);
+  }
+  function msg(id, text) {
+    var el = $(id);
+    if (!el) return false;
+    if (text) { el.textContent = text; el.classList.add('show'); }
+    else { el.textContent = ''; el.classList.remove('show'); }
+    return !!text;
+  }
+  function val(id) {
+    var el = $(id);
+    if (!el) return null;
+    var s = String(el.value).replace(/,/g, '').trim();
+    if (s === '') return null;
+    var n = parseFloat(s);
+    return isNaN(n) ? null : n;
+  }
+
+  /* 금액 입력: 숫자만 남기고 천 단위 콤마 */
+  function fmtMoney(raw) {
+    var d = String(raw).replace(/[^0-9]/g, '').replace(/^0+(?=\d)/, '');
+    if (d === '') return '';
+    if (d.length > 15) d = d.slice(0, 15);
+    return Number(d).toLocaleString('ko-KR');
+  }
+  function setMoney(el, n) {
+    if (!el) return;
+    var v = Math.round(n);
+    el.value = v > 0 ? fmtMoney(String(v)) : (v === 0 ? '0' : '');
+  }
+  $$('input[data-money]').forEach(function (el) {
+    el.addEventListener('input', function () {
+      var raw = el.value;
+      var caret = el.selectionStart === null ? raw.length : el.selectionStart;
+      var before = raw.slice(0, caret).replace(/[^0-9]/g, '').length;
+      var f = fmtMoney(raw);
+      if (f !== raw) el.value = f;
+      if (before === 0) { el.setSelectionRange(0, 0); return; }
+      var seen = 0, i = 0;
+      for (; i < el.value.length; i++) {
+        if (/[0-9]/.test(el.value[i])) {
+          seen++;
+          if (seen === before) { i++; break; }
+        }
+      }
+      try { el.setSelectionRange(i, i); } catch (err) {}
+    });
+  });
+
+  /* =========================================================
+     효과음 (Web Audio API · 외부 오디오 파일 없음)
+     숫자·탭·칩 = 짧은 톡 / 연산자 = 낮은 톤 / 계산 완료 = 2음 차임 / 오류 = 낮은 알림음
+     ========================================================= */
+  var SFX = (function () {
+    var ctx = null, muted = false;
+    try { muted = (localStorage.getItem('calcSfx') === 'off'); } catch (e) {}
+
+    function ac() {
+      if (ctx) return ctx;
+      var C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return null;
+      try { ctx = new C(); } catch (e) { return null; }
+      return ctx;
+    }
+
+    function tone(freq, dur, type, vol, delay) {
+      var a = ac();
+      if (!a) return;
+      var t0 = a.currentTime + (delay || 0);
+      var o = a.createOscillator(), g = a.createGain();
+      o.type = type || 'sine';
+      o.frequency.setValueAtTime(freq, t0);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(vol || 0.055, t0 + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g);
+      g.connect(a.destination);
+      o.start(t0);
+      o.stop(t0 + dur + 0.02);
+    }
+
+    function play(kind) {
+      if (muted) return;
+      var a = ac();
+      if (!a) return;
+      if (a.state === 'suspended' && a.resume) { try { a.resume(); } catch (e) {} }
+      if (kind === 'op') {
+        tone(470, 0.07, 'triangle', 0.05);
+      } else if (kind === 'done') {
+        tone(1046.5, 0.12, 'sine', 0.07);
+        tone(1318.5, 0.17, 'sine', 0.055, 0.075);
+      } else if (kind === 'err') {
+        tone(196, 0.16, 'sawtooth', 0.04);
+        tone(164.8, 0.22, 'sine', 0.05, 0.06);
+      } else {
+        tone(700, 0.035, 'triangle', 0.045);
+      }
+    }
+
+    return {
+      play: play,
+      isOn: function () { return !muted; },
+      set: function (on) {
+        muted = !on;
+        try { localStorage.setItem('calcSfx', on ? 'on' : 'off'); } catch (e) {}
+      }
+    };
+  })();
+
+  function sfx(kind) { SFX.play(kind); }
+
+  /* 소리 토글 버튼 (기본 ON, localStorage 저장) */
+  var sfxBtn = $('#sfxBtn');
+  function paintSfxBtn() {
+    if (!sfxBtn) return;
+    var on = SFX.isOn();
+    sfxBtn.textContent = on ? '🔊' : '🔇';
+    sfxBtn.classList.toggle('off', !on);
+    sfxBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    sfxBtn.setAttribute('aria-label', on ? '효과음 끄기' : '효과음 켜기');
+    sfxBtn.setAttribute('title', on ? '효과음 끄기' : '효과음 켜기');
+  }
+  if (sfxBtn) {
+    sfxBtn.addEventListener('click', function () {
+      var next = !SFX.isOn();
+      if (next) { SFX.set(true); sfx('tap'); }      /* 켤 때: 켠 뒤 확인음 */
+      else { sfx('tap'); SFX.set(false); }          /* 끌 때: 소리 낸 뒤 끔 */
+      paintSfxBtn();
+    });
+  }
+  paintSfxBtn();
+
+  /* =========================================================
+     탭 전환
+     ========================================================= */
+  var tabButtons = $$('.tabs button');
+  var pages = $$('.page');
+
+  function setTab(id) {
+    tabButtons.forEach(function (b) {
+      var on = b.getAttribute('data-tab') === id;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    pages.forEach(function (p) {
+      p.classList.toggle('active', p.id === id);
+    });
+  }
+  tabButtons.forEach(function (b) {
+    b.addEventListener('click', function () { sfx('tap'); setTab(b.getAttribute('data-tab')); });
+  });
+
+  /* =========================================================
+     일반 계산기
+     ========================================================= */
+  var displayEl = $('#display');
+  var exprEl = $('#expr');
+  var displayBox = $('#displayBox');
+  var SYM = { '+': '+', '-': '−', '*': '×', '/': '÷' };
+
+  var st = { cur: '0', acc: null, op: null, fresh: true, expr: '', error: false, result: false };
+
+  function digits(s) { return s.replace(/[^0-9]/g, '').length; }
+
+  /* 문자열 상태를 그대로 살려 표시 (0. / 1,234.5 / 오류) */
+  function fmtCur(s) {
+    if (s === '오류') return '오류';
+    var neg = s.charAt(0) === '-';
+    if (neg) s = s.slice(1);
+    var parts = s.split('.');
+    var intPart = parts[0].replace(/^0+(?=\d)/, '');
+    if (intPart === '') intPart = '0';
+    var out = Number(intPart).toLocaleString('ko-KR');
+    if (parts.length > 1) out += '.' + parts[1];
+    return (neg ? '-' : '') + out;
+  }
+
+  function fitDisplay() {
+    if (st.error) { displayEl.style.fontSize = ''; return; }
+    var len = displayEl.textContent.length;
+    var size = len > 13 ? 25 : len > 11 ? 28 : len > 9 ? 31 : len > 7 ? 34 : 38;
+    displayEl.style.fontSize = size + 'px';
+  }
+
+  function render() {
+    displayBox.classList.toggle('error', st.error);
+    displayEl.textContent = st.error ? '오류' : fmtCur(st.cur);
+    exprEl.textContent = st.expr;
+    fitDisplay();
+  }
+
+  function resetAll() {
+    st.cur = '0'; st.acc = null; st.op = null; st.fresh = true; st.expr = ''; st.error = false; st.result = false;
+    render();
+  }
+
+  function inputDigit(n) {
+    if (st.error) resetAll();
+    if (st.fresh) {
+      st.cur = n;
+      st.fresh = false;
+      if (st.result) { st.expr = ''; st.result = false; }
+    } else if (st.cur === '0') {
+      st.cur = n;
+    } else if (st.cur === '-0') {
+      st.cur = '-' + n;
+    } else if (digits(st.cur) < 15) {
+      st.cur += n;
+    }
+    render();
+  }
+
+  function inputDot() {
+    if (st.error) resetAll();
+    if (st.fresh) {
+      st.cur = '0.';
+      st.fresh = false;
+      if (st.result) { st.expr = ''; st.result = false; }
+    } else if (st.cur.indexOf('.') < 0 && digits(st.cur) < 14) {
+      st.cur += '.';
+    }
+    render();
+  }
+
+  function calc(a, b, op) {
+    var r;
+    if (op === '+') r = a + b;
+    else if (op === '-') r = a - b;
+    else if (op === '*') r = a * b;
+    else if (op === '/') { if (b === 0) return null; r = a / b; }
+    else return null;
+    if (!isFinite(r)) return null;
+    return Math.round(r * 1e10) / 1e10;
+  }
+
+  function showError(a, op, b) {
+    st.error = true;
+    st.expr = fmtNum(a) + ' ' + (SYM[op] || '') + ' ' + fmtNum(b);
+    st.acc = null; st.op = null; st.fresh = true; st.result = false;
+    render();
+  }
+
+  function setOp(x) {
+    if (st.error) { resetAll(); return; }
+    if (st.op !== null && st.fresh) {
+      /* 연산자만 교체 */
+      st.op = x;
+      st.expr = fmtNum(st.acc) + ' ' + SYM[x];
+      render();
+      return;
+    }
+    var cur = Number(st.cur);
+    if (st.op !== null && !st.fresh) {
+      var r = calc(st.acc, cur, st.op);
+      if (r === null) { showError(st.acc, st.op, cur); return; }
+      st.acc = r;
+      st.cur = String(r);
+    } else {
+      st.acc = cur;
+    }
+    st.op = x;
+    st.fresh = true;
+    st.result = false;
+    st.expr = fmtNum(st.acc) + ' ' + SYM[x];
+    render();
+  }
+
+  function equal() {
+    if (st.error || st.op === null) return;
+    var a = st.acc, b = Number(st.cur), r = calc(a, b, st.op);
+    var full = fmtNum(a) + ' ' + SYM[st.op] + ' ' + fmtNum(b) + ' =';
+    if (r === null) { showError(a, st.op, b); return; }
+    st.cur = String(r);
+    st.expr = full;
+    st.acc = null; st.op = null; st.fresh = true; st.result = true;
+    render();
+  }
+
+  function back() {
+    if (st.error) { resetAll(); return; }
+    if (st.fresh) {
+      if (st.op !== null) return;   /* 연산자 직후: 지울 숫자 없음 */
+      st.fresh = false;
+      st.result = false;
+      st.expr = '';
+    }
+    st.cur = st.cur.length > 1 ? st.cur.slice(0, -1) : '0';
+    if (st.cur === '' || st.cur === '-') st.cur = '0';
+    render();
+  }
+
+  function sign() {
+    if (st.error) return;
+    if (Number(st.cur) === 0) return;
+    st.cur = st.cur.charAt(0) === '-' ? st.cur.slice(1) : '-' + st.cur;
+    render();
+  }
+
+  function percent() {
+    if (st.error) return;
+    var v = Number(st.cur) / 100;
+    st.cur = String(Math.round(v * 1e10) / 1e10);
+    st.fresh = false;
+    render();
+  }
+
+  var ACTION = { ac: resetAll, back: back, pct: percent, sign: sign, '=': equal };
+
+  function doKey(key) {
+    if (ACTION[key]) { ACTION[key](); return; }
+    if (key === '.') { inputDot(); return; }
+    if (key === '+' || key === '-' || key === '*' || key === '/') { setOp(key); return; }
+    if (/^[0-9]$/.test(key)) { inputDigit(key); return; }
+  }
+
+  /* 키 입력 + 종류별 효과음 */
+  function press(key) {
+    var prevError = st.error;
+    var hadOp = (st.op !== null);
+    doKey(key);
+    if (key === '=') {
+      if (st.error) sfx('err');
+      else if (hadOp) sfx('done');
+      else sfx('op');
+      return;
+    }
+    if (st.error && !prevError) { sfx('err'); return; }
+    if (key === 'ac' || key === 'back' || key === 'pct' || key === 'sign' ||
+        key === '+' || key === '-' || key === '*' || key === '/') { sfx('op'); return; }
+    sfx('tap');
+  }
+
+  $('#keys').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button[data-key]') : null;
+    if (!b || !root.contains(b)) return;
+    press(b.getAttribute('data-key'));
+  });
+
+  /* 키보드 입력 (계산기 화면이 보일 때만) */
+  document.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var tag = (e.target && e.target.tagName) || '';
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag)) return;
+    if (!root.querySelector('#basic.active')) return;
+
+    var box = displayBox.getBoundingClientRect();
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    if (box.bottom < 0 || box.top > vh) return;   /* 화면 밖이면 무시 */
+
+    var k = e.key, mapped = null;
+    if (/^[0-9.]$/.test(k)) mapped = k;
+    else if (k === '+' || k === '-' || k === '*' || k === '/') mapped = k;
+    else if (k === 'Enter' || k === '=') mapped = '=';
+    else if (k === 'Backspace') mapped = 'back';
+    else if (k === 'Escape' || k === 'Delete') mapped = 'ac';
+    else if (k === '%') mapped = 'pct';
+    if (!mapped) return;
+    e.preventDefault();
+    press(mapped);
+  });
+
+  render();
+
+  /* =========================================================
+     공통: 칩 / 세그먼트
+     ========================================================= */
+  $$('[data-add]').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      sfx('tap');
+      var target = $('#' + chip.getAttribute('data-target'));
+      if (!target) return;
+      var add = Number(chip.getAttribute('data-add')) || 0;
+      var base = parseFloat(String(target.value).replace(/,/g, ''));
+      if (isNaN(base)) base = 0;
+      setMoney(target, Math.min(base + add, 999999999999999));
+      msg('#' + (cheapMsgId(target.id)), '');
+      target.focus();
+    });
+  });
+
+  function cheapMsgId(inputId) {
+    if (inputId === 'dp' || inputId === 'dr' || inputId === 'dm' || inputId === 'dt') return 'dmsg';
+    if (inputId === 'lp' || inputId === 'lr' || inputId === 'lm') return 'lmsg';
+    return 'smsg';
+  }
+
+  /* 예금 세율 프리셋 */
+  $$('#dtPresets .chip').forEach(function (c) {
+    c.addEventListener('click', function () {
+      sfx('tap');
+      $('#dt').value = c.getAttribute('data-tax');
+      $$('#dtPresets .chip').forEach(function (x) { x.classList.toggle('active', x === c); });
+      msg('#dmsg', '');
+    });
+  });
+  $('#dt').addEventListener('input', function () {
+    var v = String($('#dt').value).trim();
+    $$('#dtPresets .chip').forEach(function (x) {
+      x.classList.toggle('active', x.getAttribute('data-tax') === v);
+    });
+  });
+
+  /* 예금 단리/월복리 */
+  var depMode = 'simple';
+  $$('#depMode button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      sfx('tap');
+      depMode = b.getAttribute('data-dep-mode');
+      $$('#depMode button').forEach(function (x) { x.classList.toggle('active', x === b); });
+    });
+  });
+
+  /* 대출 상환 방식 */
+  var loanMethod = 'eip';
+  $$('#loanMethod button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      sfx('tap');
+      loanMethod = b.getAttribute('data-method');
+      $$('#loanMethod button').forEach(function (x) { x.classList.toggle('active', x === b); });
+    });
+  });
+
+  /* 주식 수수료·세금 프리셋 */
+  $$('#sPresets .chip').forEach(function (c) {
+    c.addEventListener('click', function () {
+      sfx('tap');
+      $('#sf').value = c.getAttribute('data-fee');
+      $('#st').value = c.getAttribute('data-tax2');
+      $$('#sPresets .chip').forEach(function (x) { x.classList.toggle('active', x === c); });
+      msg('#smsg', '');
+    });
+  });
+
+  /* 입력하면 해당 탭 오류 메시지 지우기 */
+  pages.forEach(function (p) {
+    var m = p.querySelector('.msg');
+    if (!m) return;
+    p.querySelectorAll('input').forEach(function (i) {
+      i.addEventListener('input', function () { msg('#' + m.id, ''); });
+    });
+  });
+
+  /* =========================================================
+     예금 계산
+     ========================================================= */
+  function calcDeposit() {
+    var p = val('#dp'), r = val('#dr'), m = val('#dm'), t = val('#dt');
+
+    if (p === null || p <= 0) { $('#dresult').classList.remove('show'); return msg('#dmsg', '예금 원금을 1원 이상 입력해 주세요.'); }
+    if (r === null || r < 0 || r > 100) { $('#dresult').classList.remove('show'); return msg('#dmsg', '연 이자율은 0~100% 사이로 입력해 주세요.'); }
+    if (m === null || m <= 0) { $('#dresult').classList.remove('show'); return msg('#dmsg', '예금 기간을 1개월 이상 입력해 주세요.'); }
+    if (m > 1200) { $('#dresult').classList.remove('show'); return msg('#dmsg', '예금 기간은 1,200개월(100년) 이하로 입력해 주세요.'); }
+    if (t === null) t = 0;
+    if (t < 0 || t > 100) { $('#dresult').classList.remove('show'); return msg('#dmsg', '이자 세율은 0~100% 사이로 입력해 주세요.'); }
+
+    msg('#dmsg', '');
+
+    var interest = depMode === 'simple'
+      ? p * r / 100 * m / 12
+      : p * (Math.pow(1 + r / 1200, m) - 1);
+    var tax = interest * t / 100;
+    var net = interest - tax;
+    var total = p + net;
+
+    var head =
+      '<div class="head">' +
+        '<div class="k">만기 수령액</div>' +
+        '<div class="v">' + won(total) + '</div>' +
+        '<div class="s">' + (depMode === 'simple' ? '단리' : '월복리') + ' · ' + m + '개월 · 세후 수익률 ' + pct(net / p * 100) + '</div>' +
+      '</div>';
+
+    var rows =
+      '<div class="rows">' +
+        row('예금 원금', won(p)) +
+        row('세전 이자', won(interest)) +
+        row('이자 세금 (' + t + '%)', won(tax)) +
+        row('세후 이자', won(net), true) +
+        row('기간 총 이자율', pct(interest / p * 100)) +
+      '</div>';
+
+    var box = $('#dresult');
+    box.innerHTML = head + rows;
+    box.classList.add('show');
+    reveal(box);
+  }
+
+  /* =========================================================
+     대출 계산
+     ========================================================= */
+  function calcLoan() {
+    var p = val('#lp'), rate = val('#lr'), n = val('#lm');
+
+    if (p === null || p <= 0) { $('#lresult').classList.remove('show'); return msg('#lmsg', '대출 금액을 1원 이상 입력해 주세요.'); }
+    if (rate === null || rate < 0 || rate > 100) { $('#lresult').classList.remove('show'); return msg('#lmsg', '연 이자율은 0~100% 사이로 입력해 주세요.'); }
+    if (n === null || n <= 0) { $('#lresult').classList.remove('show'); return msg('#lmsg', '대출 기간을 1개월 이상 입력해 주세요.'); }
+    if (n > 600) { $('#lresult').classList.remove('show'); return msg('#lmsg', '대출 기간은 600개월(50년) 이하로 입력해 주세요.'); }
+
+    msg('#lmsg', '');
+
+    var i = rate / 1200;
+    var monthly, totalPay, totalInt, label, sub, extraRows = '';
+
+    if (loanMethod === 'eip') {
+      monthly = i === 0 ? p / n : p * i / (1 - Math.pow(1 + i, -n));
+      totalPay = monthly * n;
+      totalInt = totalPay - p;
+      label = '월 상환금';
+      sub = '원리금균등 · 총 상환액 ' + won(totalPay);
+    } else if (loanMethod === 'ep') {
+      var principalPart = p / n;
+      var first = principalPart + p * i;
+      totalInt = i * (n * p - principalPart * n * (n - 1) / 2);
+      totalPay = p + totalInt;
+      monthly = first;
+      label = '첫 달 상환금';
+      sub = '매월 원금 ' + won(principalPart) + '씩 · 마지막 달 ' + won(principalPart + principalPart * i);
+      extraRows =
+        row('매월 상환 원금', won(principalPart)) +
+        row('평균 월 상환금', won(totalPay / n));
+    } else {
+      monthly = p * i;
+      totalInt = monthly * n;
+      totalPay = p + totalInt;
+      label = '월 이자';
+      sub = '만기일시 · 만기에 원금 ' + won(p) + ' 상환';
+      extraRows = row('만기 상환 원금', won(p));
+    }
+
+    var head =
+      '<div class="head">' +
+        '<div class="k">' + label + '</div>' +
+        '<div class="v">' + won(monthly) + '</div>' +
+        '<div class="s">' + sub + '</div>' +
+      '</div>';
+
+    var rows =
+      '<div class="rows">' +
+        row('대출 원금', won(p)) +
+        row('적용 금리', rate + '% (연)') +
+        row('대출 기간', n + '개월') +
+        extraRows +
+        row('총 이자', won(totalInt), true) +
+        row('이자 비중', pct(totalInt / totalPay * 100)) +
+        row('총 상환액', won(totalPay)) +
+      '</div>';
+
+    var box = $('#lresult');
+    box.innerHTML = head + rows;
+    box.classList.add('show');
+    reveal(box);
+  }
+
+  /* =========================================================
+     주식 계산
+     ========================================================= */
+  function calcStock() {
+    var p = val('#sp'), c = val('#sc'), q = val('#sq'), f = val('#sf'), t = val('#st');
+
+    if (p === null || p <= 0) { $('#sresult').classList.remove('show'); return msg('#smsg', '매수 가격을 1원 이상 입력해 주세요.'); }
+    if (c === null || c < 0) { $('#sresult').classList.remove('show'); return msg('#smsg', '현재 주가를 0원 이상 입력해 주세요.'); }
+    if (q === null || q <= 0) { $('#sresult').classList.remove('show'); return msg('#smsg', '보유 수량을 1주 이상 입력해 주세요.'); }
+    if (f === null) f = 0;
+    if (t === null) t = 0;
+    if (f < 0 || f > 10) { $('#sresult').classList.remove('show'); return msg('#smsg', '수수료율은 0~10% 사이로 입력해 주세요.'); }
+    if (t < 0 || t > 10) { $('#sresult').classList.remove('show'); return msg('#smsg', '매도 세금은 0~10% 사이로 입력해 주세요.'); }
+
+    msg('#smsg', '');
+
+    var buy = p * q;
+    var sell = c * q;
+    var fee = (buy + sell) * f / 100;
+    var tax = sell * t / 100;
+    var cost = fee + tax;
+    var profit = sell - buy - cost;
+    var rate = profit / buy * 100;
+    var trend = profit > 0 ? 'up' : profit < 0 ? 'down' : 'flat';
+    var sgn = profit > 0 ? '+' : '';
+
+    var head =
+      '<div class="head ' + trend + '">' +
+        '<div class="k">예상 손익</div>' +
+        '<div class="v">' + sgn + won(profit) + '</div>' +
+        '<div class="s">주당 ' + sgn + won(profit / q) + ' · 매수 대비 ' + sgn + pct(rate, 2) + '</div>' +
+      '</div>';
+
+    var badges =
+      '<div class="badges">' +
+        '<div class="badge ' + trend + '"><div class="t">수익률</div><div class="n">' + sgn + pct(rate, 2) + '</div></div>' +
+        '<div class="badge flat"><div class="t">총 비용</div><div class="n">' + won(cost) + '</div></div>' +
+      '</div>';
+
+    var rows =
+      '<div class="rows">' +
+        row('총 매수금', won(buy)) +
+        row('현재 평가금액', won(sell)) +
+        row('매수·매도 수수료', won(fee)) +
+        row('매도 세금', won(tax)) +
+        row('세후 실현 손익', sgn + won(profit), trend) +
+      '</div>';
+
+    var box = $('#sresult');
+    box.innerHTML = head + rows + badges;
+    box.classList.add('show');
+    reveal(box);
+  }
+
+  /* 계산 실행 + 완료 차임 / 입력 오류 알림음 */
+  function runCalc(fn, resultBox) {
+    fn();
+    var box = $(resultBox);
+    sfx(box && box.classList.contains('show') ? 'done' : 'err');
+  }
+  $('#dbtn').addEventListener('click', function () { runCalc(calcDeposit, '#dresult'); });
+  $('#lbtn').addEventListener('click', function () { runCalc(calcLoan, '#lresult'); });
+  $('#sbtn').addEventListener('click', function () { runCalc(calcStock, '#sresult'); });
+
+  /* 입력란에서 Enter → 그 탭 계산 */
+  pages.forEach(function (p) {
+    var btn = p.querySelector('.calc-btn');
+    if (!btn) return;
+    p.querySelectorAll('input').forEach(function (i) {
+      i.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); btn.click(); }
+      });
+    });
+  });
+})();
+/* APP_JS_END */
+</script>
+</body>
+</html>

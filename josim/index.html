@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#D42A2A">
+<meta name="description" content="이상한 문자·전화·링크를 붙여넣으면 1초 만에 사기 위험을 알려주는 「조심!」. 어르신과 아이도 바로 쓸 수 있어요.">
+<title>조심! — 사기인지 1초 확인</title>
+<style>
+/* ===== 기본 ===== */
+:root{
+  --bg:#FFF8F7; --card:#FFFFFF; --red:#D42A2A; --red-d:#A31212; --red-l:#FFECEA;
+  --amber:#A86100; --amber-l:#FFF3DE; --green:#0E7A46; --green-l:#E7F7EE;
+  --tx:#16181D; --tx2:#474C55; --sub:#7B828D; --line:#EFE2E0; --line2:#F6EEED;
+  --r:22px; --r-s:14px; --shadow:0 2px 14px rgba(22,24,29,.07);
+  --safe-b:env(safe-area-inset-bottom,0px);
+  --font:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--font); background:var(--bg); color:var(--tx);
+  font-size:17px; line-height:1.55; -webkit-font-smoothing:antialiased;
+  word-break:keep-all; overflow-wrap:anywhere;
+}
+body.lock{overflow:hidden}
+button{font-family:inherit;font-size:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;text-align:left;touch-action:manipulation}
+input,textarea{font-family:inherit;font-size:16px;color:inherit}
+a{color:inherit;text-decoration:none}
+ul,ol{margin:0;padding:0;list-style:none}
+.hidden{display:none!important}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+#app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;overflow-x:hidden}
+main{padding:0 18px calc(28px + var(--safe-b))}
+.view{display:none}
+.view.active{display:block;animation:fade .2s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== 상단 ===== */
+.topbar{
+  position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding:12px 16px 8px;background:rgba(255,248,247,.94);backdrop-filter:blur(10px);
+}
+.brand{display:flex;align-items:center;gap:5px;min-width:0}
+.brand .lamp{font-size:14px;line-height:1}
+.logo{font-size:14.7px;font-weight:900;letter-spacing:-.05em;white-space:nowrap}
+.top-actions{display:flex;align-items:center;gap:5px;flex:0 0 auto}
+.chip{
+  font-size:11px;font-weight:800;color:var(--tx2);background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:6px 9px;white-space:nowrap;line-height:1.2;
+}
+.chip.on{color:#fff;background:var(--green);border-color:var(--green)}
+.icon-btn{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#fff;border:1px solid var(--line);font-size:16px}
+
+/* ===== 공통 ===== */
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;border-radius:18px;
+  font-size:18px;font-weight:900;letter-spacing:-.03em;padding:14px 16px;transition:transform .08s;
+  text-align:center;line-height:1.25;
+}
+.btn:active{transform:scale(.985)}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 6px 18px rgba(212,42,42,.28)}
+.btn-dark{background:#23272E;color:#fff}
+.btn-gray{background:#fff;border:1px solid var(--line);color:var(--tx2);font-size:16px}
+.btn-green{background:var(--green);color:#fff}
+.btn-sm{min-height:46px;border-radius:14px;font-size:15px;padding:10px 14px}
+.card{background:var(--card);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt20{margin-top:20px}
+.sub{font-size:13.5px;color:var(--sub);line-height:1.6}
+.center{text-align:center}
+.sec-title{font-size:15px;font-weight:900;letter-spacing:-.02em;margin:22px 2px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.sec-title small{font-weight:700;color:var(--sub);font-size:12px}
+@media (max-width:365px){ .sec-title small.opt{display:none} }
+@media (max-width:400px){
+  .topbar{padding:12px 12px 8px}
+  .logo{font-size:12.6px;letter-spacing:-.06em}
+  .chip{font-size:10px;padding:5px 7px}
+}
+@media (max-width:340px){
+  .brand .lamp{display:none}
+  .logo{font-size:10.5px}
+  .chip{font-size:9.5px;padding:4px 6px}
+  .icon-btn{width:30px;height:30px;font-size:14px}
+}
+
+/* ===== 홈 ===== */
+.home-lead{padding:8px 8px 0;text-align:center}
+.home-lead h1{margin:0;font-size:17.5px;font-weight:900;letter-spacing:-.055em;line-height:1.3}
+.home-lead p{margin:6px 0 0;font-size:14.5px;color:var(--tx2);font-weight:700;letter-spacing:-.02em}
+.big-wrap{display:grid;place-items:center;padding:18px 0 4px;position:relative}
+.big-red{
+  position:relative;width:min(78vw,296px);aspect-ratio:1/1;border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  background:radial-gradient(circle at 50% 32%,#F04040 0%,#D42A2A 48%,#A31212 100%);
+  color:#fff;text-align:center;
+  box-shadow:0 18px 34px rgba(163,18,18,.34),inset 0 -10px 22px rgba(0,0,0,.18),inset 0 8px 18px rgba(255,255,255,.18);
+  transition:transform .1s;
+}
+.big-red:active{transform:scale(.97)}
+.big-red::before{
+  content:"";position:absolute;inset:-14px;border-radius:50%;border:3px solid rgba(212,42,42,.25);
+  animation:halo 2.2s ease-out infinite;pointer-events:none;
+}
+@keyframes halo{0%{transform:scale(.98);opacity:.75}70%{transform:scale(1.08);opacity:0}100%{opacity:0}}
+.br-top{font-size:clamp(13px,3.9vw,16px);font-weight:800;opacity:.96;letter-spacing:-.03em;line-height:1.35}
+.br-main{font-size:clamp(27px,9.4vw,38px);font-weight:900;letter-spacing:-.06em;line-height:1.12;margin-top:2px}
+.br-hand{font-size:clamp(20px,6vw,26px);margin-top:2px}
+.home-helper{margin:16px 4px 0;display:grid;gap:8px}
+.helper{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line2);border-radius:16px;padding:11px 13px}
+.helper .ico{font-size:19px;flex:0 0 auto}
+.helper b{display:block;font-size:14.5px;font-weight:900;letter-spacing:-.03em}
+.helper span{display:block;font-size:12.5px;color:var(--sub);line-height:1.45}
+.home-foot{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px}
+.count{font-size:12.5px;color:var(--sub);font-weight:700}
+.count b{color:var(--tx2)}
+.mini-demo{font-size:11.5px;font-weight:800;color:var(--sub);text-decoration:underline;text-underline-offset:3px}
+.mini-demo.on{color:var(--green)}
+.emergency-strip{
+  margin-top:14px;display:flex;gap:8px;
+}
+.emergency-strip a{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  background:#fff;border:1px solid var(--line);border-radius:16px;padding:9px 6px;
+}
+.emergency-strip a b{font-size:15px;font-weight:900;letter-spacing:-.02em}
+.emergency-strip a span{font-size:11px;color:var(--sub);font-weight:700}
+.emergency-strip .police b{color:#123E8B}
+.emergency-strip .bank b{color:#0E6B8A}
+
+/* ===== 입력 ===== */
+.nav{display:flex;align-items:center;gap:10px;padding:6px 4px 12px}
+.nav .back{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:#fff;border:1px solid var(--line);font-size:19px;flex:0 0 auto}
+.nav h2{margin:0;font-size:19px;font-weight:900;letter-spacing:-.04em}
+.paste-box{width:100%;min-height:150px;border:2px solid var(--line);border-radius:18px;padding:14px;background:#fff;
+  font-size:16.5px;line-height:1.55;resize:vertical;outline:none}
+.paste-box:focus{border-color:var(--red);box-shadow:0 0 0 4px rgba(212,42,42,.10)}
+.paste-box::placeholder{color:#A9AFB8}
+.paste-tools{display:flex;gap:8px;margin-top:10px}
+.paste-tools .btn{flex:1}
+.privacy-note{margin:12px 2px 0;display:flex;gap:7px;align-items:flex-start;font-size:12.5px;color:var(--sub);line-height:1.5}
+.privacy-note b{color:var(--tx2)}
+.sample-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.sample{
+  display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:16px;
+  padding:12px 11px;min-height:64px;
+}
+.sample:active{background:var(--line2)}
+.sample .em{font-size:21px;flex:0 0 auto}
+.sample b{display:block;font-size:14px;font-weight:900;letter-spacing:-.035em;line-height:1.25}
+.sample span{display:block;font-size:11px;color:var(--sub);font-weight:700;margin-top:1px;line-height:1.3}
+
+/* ===== 결과 ===== */
+.res-head{padding:4px 2px 0}
+.risk-card{background:#fff;border-radius:var(--r);padding:18px 18px 16px;box-shadow:var(--shadow);border:2px solid var(--line)}
+.risk-card.high{border-color:#F3C4C0;background:linear-gradient(#fff,#FFF6F5)}
+.risk-card.mid{border-color:#F0DCB8;background:linear-gradient(#fff,#FFFBF2)}
+.risk-card.safe{border-color:#C4E7D5;background:linear-gradient(#fff,#F6FDF9)}
+.risk-line{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.risk-num{font-size:clamp(48px,15vw,62px);font-weight:900;letter-spacing:-.07em;line-height:1}
+.risk-num .pct{font-size:.5em;margin-left:1px}
+.risk-label{font-size:19px;font-weight:900;letter-spacing:-.04em}
+.high .risk-num,.high .risk-label{color:var(--red)}
+.mid .risk-num,.mid .risk-label{color:var(--amber)}
+.safe .risk-num,.safe .risk-label{color:var(--green)}
+.risk-bar{height:10px;border-radius:99px;background:#F1EDEC;margin-top:14px;overflow:hidden}
+.risk-bar i{display:block;height:100%;border-radius:99px;background:var(--red);transition:width .5s ease}
+.mid .risk-bar i{background:var(--amber)}
+.safe .risk-bar i{background:var(--green)}
+.risk-cat{margin-top:10px;font-size:13.5px;color:var(--tx2);font-weight:800;letter-spacing:-.02em}
+.risk-cat em{font-style:normal;color:var(--sub);font-weight:700}
+
+/* 점멸 경고 */
+.alarm{
+  margin-top:12px;border-radius:18px;padding:15px 15px;color:#fff;
+  background:#C40000;box-shadow:0 8px 22px rgba(196,0,0,.28);
+}
+.alarm.hot{animation:alarmBlink .95s ease-in-out infinite}
+@keyframes alarmBlink{
+  0%,100%{background:#C40000;box-shadow:0 8px 22px rgba(196,0,0,.30),0 0 0 0 rgba(255,45,45,.45);transform:scale(1)}
+  50%{background:#FF2B2B;box-shadow:0 8px 26px rgba(255,43,43,.38),0 0 0 8px rgba(255,43,43,0);transform:scale(1.012)}
+}
+.alarm-big{font-size:19px;font-weight:900;letter-spacing:-.045em;line-height:1.3;display:flex;gap:8px;align-items:flex-start}
+.alarm-big .em{font-size:22px;line-height:1.1;flex:0 0 auto}
+.alarm-sub{margin-top:5px;font-size:13.5px;font-weight:700;line-height:1.5;opacity:.96}
+.alarm.mid{background:#B36B00;box-shadow:0 8px 20px rgba(179,107,0,.24)}
+.alarm.ok{background:var(--green);box-shadow:0 8px 20px rgba(14,122,70,.20)}
+@media (prefers-reduced-motion: reduce){
+  .alarm.hot{animation:none}
+  .big-red::before{animation:none}
+}
+
+/* 읽어주기 */
+.speak-row{display:flex;align-items:center;gap:9px;margin-top:12px}
+.speak-row .btn{flex:1}
+.auto-read{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13px;font-weight:800;color:var(--tx2);white-space:nowrap}
+.auto-read input{width:20px;height:20px;accent-color:var(--red);margin:0}
+
+/* 근거 */
+.reasons{margin-top:6px;display:grid;gap:8px}
+.reason{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line2);border-radius:14px;padding:11px 12px}
+.reason .dot{width:22px;height:22px;border-radius:50%;background:var(--red-l);color:var(--red);display:grid;place-items:center;font-size:12px;font-weight:900;flex:0 0 auto;margin-top:1px}
+.reason.ok .dot{background:var(--green-l);color:var(--green)}
+.reason p{margin:0;font-size:14.5px;font-weight:800;letter-spacing:-.03em;line-height:1.45}
+
+/* 메시지 원문 */
+.msg{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 12px}
+.msg summary{padding:11px 0;font-size:13px;font-weight:800;color:var(--sub);cursor:pointer;list-style:none}
+.msg summary::-webkit-details-marker{display:none}
+.msg summary::after{content:"▾";float:right}
+.msg[open] summary::after{content:"▴"}
+.msg p{margin:0 0 12px;font-size:13.5px;color:var(--tx2);white-space:pre-wrap;line-height:1.55}
+
+/* 행동 버튼 */
+.actions{margin-top:18px;display:grid;gap:10px}
+.act{
+  display:flex;align-items:center;gap:12px;width:100%;border-radius:20px;padding:15px 16px;
+  background:#fff;border:2px solid var(--line);min-height:74px;text-align:left;
+}
+.act .ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;flex:0 0 auto}
+.act b{display:block;font-size:16.5px;font-weight:900;letter-spacing:-.04em;line-height:1.3}
+.act span{display:block;font-size:12px;color:var(--sub);font-weight:700;margin-top:2px}
+.act.guardian{border-color:#C9DAF7;background:#F7FAFF}
+.act.guardian .ico{background:#E7F0FE}
+.act.police{border-color:#F3C4C0;background:#FFF8F7}
+.act.police .ico{background:var(--red-l)}
+
+/* 가이드 */
+.guide-wrap{position:relative;background:#fff;border-radius:var(--r);border:1px solid var(--line);padding:16px 16px 18px;overflow:hidden}
+.guide-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.guide-head b{font-size:16px;font-weight:900;letter-spacing:-.04em}
+.guide-head .lock-badge{font-size:11px;font-weight:900;color:#fff;background:var(--red);border-radius:99px;padding:3px 8px}
+.guide-wrap.locked .guide-inner{filter:blur(5px);max-height:190px;overflow:hidden;pointer-events:none;user-select:none}
+.guide-fade{position:absolute;left:0;right:0;bottom:0;padding:56px 16px 16px;background:linear-gradient(rgba(255,255,255,0),#fff 58%);display:grid;gap:6px}
+.guide-fade .btn{box-shadow:0 6px 16px rgba(212,42,42,.20)}
+.guide-fade .sub{text-align:center;font-size:11.5px}
+.steps{display:grid;gap:12px;margin-top:10px}
+.step{display:flex;gap:11px;align-items:flex-start}
+.step .n{width:26px;height:26px;border-radius:50%;background:var(--red-l);color:var(--red-d);font-size:13px;font-weight:900;display:grid;place-items:center;flex:0 0 auto;margin-top:1px}
+.step .n.green{background:var(--green-l);color:var(--green)}
+.step b{display:block;font-size:14.5px;font-weight:900;letter-spacing:-.03em;line-height:1.4}
+.step p{margin:2px 0 0;font-size:13px;color:var(--tx2);line-height:1.55}
+.callout{margin-top:12px;background:var(--red-l);border-radius:14px;padding:12px 13px;font-size:13px;font-weight:800;color:var(--red-d);line-height:1.5}
+
+/* 용어 */
+.term{
+  display:inline;padding:0 1px;border-bottom:1px dotted #9AA1AA;cursor:pointer;
+  font:inherit;color:inherit;background:none;text-align:inherit;line-height:inherit;
+}
+.term:active{background:#FFECEA;border-radius:3px}
+.terms-off .term{border-bottom:0;cursor:inherit;pointer-events:none}
+.terms-off .term-hint{display:none!important}
+.term-hint{font-size:11px;color:var(--sub);font-weight:700;margin-top:6px;display:flex;gap:5px;align-items:center}
+
+/* ===== 시트 ===== */
+#sheetWrap{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center}
+#sheetWrap.hidden{display:none!important}
+.backdrop{position:absolute;inset:0;background:rgba(18,20,24,.48);animation:fadein .18s ease}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.sheet{
+  position:relative;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;background:#fff;
+  border-radius:26px 26px 0 0;padding:14px 18px calc(22px + var(--safe-b));
+  box-shadow:0 -8px 30px rgba(0,0,0,.18);animation:up .24s cubic-bezier(.2,.8,.3,1);
+}
+@keyframes up{from{transform:translateY(40px);opacity:.6}to{transform:none;opacity:1}}
+.sheet-grab{width:42px;height:5px;border-radius:99px;background:#E3E6EA;margin:0 auto 12px}
+.sheet h3{margin:0 0 4px;font-size:21px;font-weight:900;letter-spacing:-.05em;line-height:1.3}
+.sheet .lead{margin:0 0 14px;font-size:13.5px;color:var(--sub);line-height:1.5}
+.sheet-close{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:50%;background:#F3F4F6;display:grid;place-items:center;font-size:15px;color:var(--tx2)}
+.price-row{display:flex;align-items:baseline;gap:7px;margin:2px 0 14px}
+.price-row .price{font-size:30px;font-weight:900;letter-spacing:-.05em}
+.price-row .per{font-size:14px;color:var(--sub);font-weight:800}
+.features{display:grid;gap:9px;margin:0 0 16px}
+.feature{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;font-weight:800;letter-spacing:-.03em;line-height:1.4}
+.feature .ck{width:22px;height:22px;border-radius:50%;background:var(--green-l);color:var(--green);display:grid;place-items:center;font-size:12px;font-weight:900;flex:0 0 auto;margin-top:1px}
+.feature small{display:block;font-size:12px;color:var(--sub);font-weight:600;margin-top:1px}
+.code-row{display:flex;gap:8px;margin-top:8px}
+.code-row input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.code-row .btn{flex:0 0 auto;width:auto;min-height:0;padding:0 16px;font-size:14px;border-radius:12px}
+.sheet-note{margin-top:12px;font-size:11.5px;color:var(--sub);line-height:1.6}
+.sheet hr{border:0;border-top:1px solid var(--line2);margin:16px 0}
+.field{display:grid;gap:5px;margin-bottom:12px}
+.field label{font-size:12.5px;font-weight:900;color:var(--tx2)}
+.field input,.field select{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fff}
+.field input:focus,.field select:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(212,42,42,.10)}
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line2)}
+.switch-row:last-of-type{border-bottom:0}
+.switch-row b{display:block;font-size:14.5px;font-weight:900;letter-spacing:-.03em}
+.switch-row span{display:block;font-size:11.5px;color:var(--sub);line-height:1.45}
+.sw{position:relative;width:52px;height:30px;flex:0 0 auto}
+.sw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.sw i{position:absolute;inset:0;border-radius:99px;background:#D8DCE1;transition:.18s;pointer-events:none}
+.sw i::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:.18s}
+.sw input:checked + i{background:var(--green)}
+.sw input:checked + i::after{transform:translateX(22px)}
+.sw input:focus-visible + i{box-shadow:0 0 0 3px rgba(14,122,70,.25)}
+.big-call{display:grid;gap:10px}
+.big-call a{display:flex;align-items:center;gap:12px;border-radius:18px;padding:14px 16px;color:#fff}
+.big-call a .ico{font-size:24px}
+.big-call a b{display:block;font-size:20px;font-weight:900;letter-spacing:-.03em}
+.big-call a span{display:block;font-size:11.5px;opacity:.9;font-weight:700}
+.big-call .p{background:#123E8B}
+.big-call .f{background:#0E6B8A}
+.msg-preview{background:#F8F9FA;border:1px solid var(--line);border-radius:14px;padding:12px;font-size:13px;color:var(--tx2);white-space:pre-wrap;line-height:1.55;max-height:150px;overflow:auto;margin-bottom:12px}
+.toast{
+  position:fixed;left:50%;bottom:calc(24px + var(--safe-b));transform:translate(-50%,20px);z-index:120;
+  background:#23272E;color:#fff;font-size:13.5px;font-weight:800;padding:12px 16px;border-radius:14px;
+  opacity:0;pointer-events:none;transition:.22s;max-width:88vw;text-align:center;line-height:1.4;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.foot-note{padding:18px 4px 8px;text-align:center;font-size:11px;color:var(--sub);line-height:1.6}
+.foot-note a{text-decoration:underline;text-underline-offset:2px}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand"><span class="lamp">🚨</span><span class="logo">조심!</span></div>
+    <div class="top-actions">
+      <button class="chip on" id="termsChip" aria-pressed="true">용어 풀이 ON</button>
+      <button class="icon-btn" id="setBtn" aria-label="설정">⚙️</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 홈 -->
+    <section class="view active" id="view-home">
+      <div class="home-lead">
+        <h1>조심!</h1>
+        <p>이상한 문자·전화·링크, 1초 만에 확인하세요</p>
+      </div>
+
+      <div class="big-wrap">
+        <button class="big-red" id="bigBtn" aria-label="이상한 문자·전화·링크 확인하기">
+          <span class="br-top">이상한 문자·전화·링크<br>왔나요?</span>
+          <span class="br-main">여기를<br>누르세요!</span>
+          <span class="br-hand">👆</span>
+        </button>
+      </div>
+
+      <div class="home-helper">
+        <div class="helper"><span class="ico">👆</span><div><b>누르기만 하면 돼요</b><span>글자를 몰라도, 복잡한 설명 없이 큰 글씨로 알려드려요.</span></div></div>
+        <div class="helper"><span class="ico">🔒</span><div><b>돈도, 개인정보도 필요 없어요</b><span>입력한 내용은 이 휴대폰 밖으로 나가지 않아요.</span></div></div>
+        <div class="helper"><span class="ico">🔊</span><div><b>큰 소리로 읽어 줘요</b><span>눈이 어두워도, 아이가 혼자 봐도 알 수 있어요.</span></div></div>
+      </div>
+
+      <div class="home-foot">
+        <div class="count" id="todayCount">오늘 무료 검사 <b>5번</b> 남았어요</div>
+        <button class="mini-demo" id="demoChip">가족 안전 이용권</button>
+      </div>
+
+      <div class="emergency-strip">
+        <a class="police" href="tel:112" aria-label="경찰 112 전화"><b>112</b><span>경찰</span></a>
+        <a class="bank" href="tel:1332" aria-label="금융감독원 1332 전화"><b>1332</b><span>금융사기 신고</span></a>
+      </div>
+
+      <p class="foot-note">이 앱은 사기 위험을 알려 주는 도우미예요.<br>법률 자문이나 수사기관의 판단을 대신하지 않습니다.</p>
+    </section>
+
+    <!-- 입력 -->
+    <section class="view" id="view-input">
+      <div class="nav">
+        <button class="back" id="inputBack" aria-label="뒤로">←</button>
+        <h2>확인할 내용을 넣어 주세요</h2>
+      </div>
+
+      <textarea class="paste-box" id="pasteBox" placeholder="여기에 문자 내용을 붙여넣으세요.&#10;전화로 들은 말이나 링크 주소도 괜찮아요." aria-label="확인할 문자 내용"></textarea>
+
+      <div class="paste-tools">
+        <button class="btn btn-gray btn-sm" id="pasteBtn">📋 붙여넣기</button>
+        <button class="btn btn-gray btn-sm" id="clearBtn">지우기</button>
+      </div>
+
+      <div class="privacy-note"><span>🔒</span><div><b>이 휴대폰 안에서만 확인해요.</b> 입력한 글은 어디로도 보내지 않고, 저장도 하지 않아요.</div></div>
+
+      <div class="sec-title">어떤 문자가 왔는지 골라 보세요 <small class="opt">눌러서 바로 확인</small></div>
+      <div class="sample-grid" id="sampleGrid"></div>
+      <button class="mini-demo" id="parcelSample" style="margin:10px 2px 0;display:inline-block">📦 택배 사칭 문자도 확인해 보기</button>
+
+      <button class="btn btn-red mt20" id="checkBtn">🔍 사기인지 확인하기</button>
+    </section>
+
+    <!-- 결과 -->
+    <section class="view" id="view-result">
+      <div class="nav">
+        <button class="back" id="resBack" aria-label="뒤로">←</button>
+        <h2>확인 결과</h2>
+      </div>
+
+      <div class="res-head">
+        <div class="risk-card" id="riskCard">
+          <div class="risk-line">
+            <div class="risk-num num" id="riskNum">95<span class="pct">%</span></div>
+            <div class="risk-label" id="riskLabel">위험 의심</div>
+          </div>
+          <div class="risk-bar"><i id="riskBar" style="width:95%"></i></div>
+          <div class="risk-cat" id="riskCat">기관·택배 사칭 <em>· 이런 점이 수상해요</em></div>
+        </div>
+
+        <div class="alarm hot" id="alarm" role="alert" aria-live="assertive">
+          <div class="alarm-big"><span class="em">⚠️</span><span id="alarmBig">사고위험! 휴대폰이 불량번호로 아파요!</span></div>
+          <div class="alarm-sub" id="alarmSub">절대 누르지도, 돈 보내지도 마세요! 멈추고 가족에게 보여주세요.</div>
+        </div>
+
+        <div class="speak-row">
+          <button class="btn btn-dark" id="speakBtn">🔊 크게 읽어 주기</button>
+          <label class="auto-read"><input type="checkbox" id="autoRead" checked> 자동 읽기</label>
+        </div>
+
+        <div class="actions">
+          <button class="act guardian" id="guardianBtn">
+            <span class="ico">📞</span>
+            <div><b>보호자(엄마·아빠·자녀)에게<br>바로 알리기</b><span id="guardianHint">보호자 번호를 등록하면 문자·전화로 바로 연결</span></div>
+          </button>
+          <button class="act police" id="policeBtn">
+            <span class="ico">🚨</span>
+            <div><b>경찰(112)·금감원(1332)<br>도움받기</b><span>전화 한 번이면 돼요. 언제나 무료</span></div>
+          </button>
+        </div>
+
+        <div class="sec-title"><span id="reasonTitle">왜 위험한가요?</span> <small id="reasonCount">3가지</small></div>
+        <div class="reasons" id="reasons"></div>
+
+        <details class="msg">
+          <summary>내가 넣은 내용 보기</summary>
+          <p id="msgBody"></p>
+        </details>
+
+        <div class="sec-title">이렇게 하세요 <small>단계별 대처법</small></div>
+        <div class="guide-wrap locked" id="guideWrap">
+          <div class="guide-head"><b>대처 가이드</b><span class="lock-badge" id="guideBadge">이용권</span></div>
+          <div class="guide-inner" id="guideInner" aria-hidden="true"></div>
+          <div class="guide-fade" id="guideFade">
+            <button class="btn btn-red" id="guideUnlock">🔒 전체 대처 가이드 열기</button>
+            <div class="sub">가족 안전 이용권(2,900원 · 1회 결제)에 포함돼요</div>
+          </div>
+        </div>
+
+        <button class="btn btn-gray mt16" id="againBtn">다른 문자 확인하기</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="sheetWrap" class="hidden" aria-modal="true" role="dialog">
+  <div class="backdrop" id="backdrop"></div>
+  <div class="sheet" id="sheet"></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* =====================================================================
+   조심! (단일 파일 / 외부 라이브러리 0 / 오프라인 동작)
+   판매 전 아래 CONFIG.PAYMENT_URL 만 실제 결제 링크로 바꾸면 됩니다.
+   ===================================================================== */
+var CONFIG = {
+  APP_NAME: "조심!",
+  PRICE: 2900,                              /* 이용권 가격(원) */
+  PAYMENT_URL: "https://www.latpeed.com/products/rx60k",  /* 래피드 판매 페이지 */
+  UNLOCK_KEY: "redbutton.unlock.v1",
+  UNLOCK_HASH: 3928887386,                  /* 열기 코드 검증용 해시 (코드 원문은 결제 후 발급) */
+  UNLOCK_CODE: "",                          /* 비워 두면 해시로만 확인 */
+  TERMS_KEY: "redbutton.terms.v1",
+  AUTOREAD_KEY: "redbutton.autoread.v1",
+  GUARDIAN_KEY: "redbutton.guardian.v1",
+  USAGE_KEY: "redbutton.usage.v1",
+  FREE_PER_DAY: 5
+};
+
+/* ---------- 열기 코드 확인 ---------- */
+function codeHash(str) {
+  var h = 5381, i;
+  for (i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0;
+  return h >>> 0;
+}
+
+/* ---------- 저장소(실패해도 동작) ---------- */
+var mem = {};
+var LS = {
+  get: function (k) { try { var v = localStorage.getItem(k); return v === null ? (mem[k] || null) : v; } catch (e) { return mem[k] || null; } },
+  set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} mem[k] = v; },
+  del: function (k) { try { localStorage.removeItem(k); } catch (e) {} delete mem[k]; }
+};
+
+/* ---------- 상태 ---------- */
+var state = {
+  termsOn: true,
+  autoRead: true,
+  unlocked: false,
+  guardian: null,
+  usage: { date: "", n: 0 },
+  last: null
+};
+
+function todayKey() {
+  var d = new Date();
+  return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+}
+function loadState() {
+  state.termsOn = LS.get(CONFIG.TERMS_KEY) !== "0";
+  state.autoRead = LS.get(CONFIG.AUTOREAD_KEY) !== "0";
+  state.unlocked = LS.get(CONFIG.UNLOCK_KEY) === "1";
+  try { var g = JSON.parse(LS.get(CONFIG.GUARDIAN_KEY) || "null"); if (g && g.number) state.guardian = g; } catch (e) {}
+  try { var u = JSON.parse(LS.get(CONFIG.USAGE_KEY) || "null"); if (u && u.date === todayKey()) state.usage = u; } catch (e) {}
+}
+function saveUsage() { LS.set(CONFIG.USAGE_KEY, JSON.stringify(state.usage)); }
+function leftFree() {
+  if (state.unlocked) return 999;
+  var used = (state.usage.date === todayKey()) ? state.usage.n : 0;
+  return Math.max(0, CONFIG.FREE_PER_DAY - used);
+}
+function addUsage() {
+  if (state.unlocked) return;
+  if (state.usage.date !== todayKey()) state.usage = { date: todayKey(), n: 0 };
+  state.usage.n += 1;
+  saveUsage();
+}
+
+/* ---------- DOM ---------- */
+function $(s, r) { return (r || document).querySelector(s); }
+function el(tag, cls, text) {
+  var n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== undefined && text !== null) n.textContent = text;
+  return n;
+}
+function esc(s) {
+  return String(s === undefined || s === null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+var toastTimer = null;
+function toast(msg) {
+  var t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2600);
+}
+
+/* ---------- 용어 풀이 ---------- */
+var TERMS = {
+  "보이스피싱": { d: "전화로 경찰·은행·가족을 흉내 내서 돈을 보내라고 하는 사기예요.", e: "“검찰입니다. 계좌가 범죄에 쓰였습니다” 같은 전화" },
+  "스미싱": { d: "문자에 가짜 인터넷 주소(링크)를 넣어 개인정보나 돈을 빼가는 사기예요.", e: "택배·청첩장·출석요구서 문자에 붙은 수상한 링크" },
+  "피싱 링크": { d: "사람을 속이려고 만든 가짜 인터넷 주소예요. 진짜 사이트처럼 생겼어요.", e: "은행 이름과 똑같이 생긴 가짜 로그인 화면" },
+  "피싱": { d: "진짜 사이트처럼 꾸민 가짜 사이트에서 비밀번호·카드번호를 입력하게 만드는 사기예요.", e: "가짜 은행 홈페이지에 아이디·비밀번호 입력" },
+  "URL": { d: "인터넷 주소예요. 누르면 다른 곳으로 이동해요.", e: "http://... 또는 bit.ly/... 처럼 생긴 것" },
+  "원격제어 앱": { d: "다른 사람이 내 휴대폰 화면을 보고 조종할 수 있게 하는 앱이에요.", e: "팀뷰어, 애니데스크 같은 앱을 깔라고 할 때" },
+  "악성 앱": { d: "휴대폰에 몰래 설치되어 돈이나 정보를 빼가는 앱이에요.", e: "문자 링크로 받으라는 출처 모를 앱" },
+  "대포통장": { d: "남의 이름으로 만든, 사기 돈을 받는 데 쓰는 통장이에요.", e: "“이 계좌로 보내세요” 하는 낯선 개인 계좌" },
+  "안전계좌": { d: "사기꾼이 “돈을 지켜 준다”며 알려주는 가짜 계좌예요. 진짜 안전계좌는 없어요.", e: "“검찰 안전계좌로 옮기세요”" },
+  "출석요구서": { d: "법원·검찰이 오라고 보내는 진짜 문서예요. 문자 링크로 보내지 않아요.", e: "“출석요구서 확인하세요” 문자는 스미싱" },
+  "사건번호": { d: "경찰·검찰이 사건에 붙이는 번호예요. 문자 링크로 확인시키지 않아요.", e: "“사건번호 조회” 링크" },
+  "개인정보": { d: "이름, 주민등록번호, 휴대폰 번호처럼 나를 알아볼 수 있는 정보예요.", e: "주민번호·카드번호를 문자로 달라고 할 때" },
+  "인증번호": { d: "본인 확인을 위해 문자로 오는 숫자예요. 절대 남에게 말하면 안 돼요.", e: "“인증번호를 알려 주세요” = 100% 사기" },
+  "로벅스": { d: "게임 ‘로블록스’ 안에서 쓰는 게임 돈이에요.", e: "“무료 로벅스 받기” 링크" },
+  "문상": { d: "문화상품권이에요. 현금처럼 바꿀 수 있어서 사기꾼이 좋아해요.", e: "“문상 5만원만 보내 주세요”" },
+  "게임 캐시": { d: "게임 안에서만 쓰는 돈이에요.", e: "“무료 게임 캐시 지급”" },
+  "선착순": { d: "먼저 신청한 사람부터 받는 거예요. ‘지금 바로’ 재촉할 때 많이 써요.", e: "“선착순 100명만”" },
+  "기프트카드": { d: "상품권처럼 돈 대신 쓰는 카드예요. 번호만 알면 누구나 쓸 수 있어요.", e: "“구글 기프트카드 번호를 알려 주세요”" },
+  "계좌동결": { d: "은행 계좌를 못 쓰게 막는 거예요. 은행·검찰이 문자 링크로 풀게 하지 않아요.", e: "“계좌가 동결되었습니다” 문자" }
+};
+var TERM_KEYS = Object.keys(TERMS).sort(function (a, b) { return b.length - a.length; });
+var TERM_RE = new RegExp("(" + TERM_KEYS.map(function (k) { return k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|") + ")");
+
+/* 텍스트 노드에 용어 밑줄을 붙인다 (HTML 주입 없이 안전) */
+function applyTerms(root) {
+  if (!root) return;
+  var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+  var nodes = [], n;
+  while ((n = walker.nextNode())) {
+    if (!n.nodeValue || !n.nodeValue.trim()) continue;
+    if (n.parentNode && n.parentNode.closest && n.parentNode.closest(".term, .no-term, textarea, script, style")) continue;
+    if (TERM_RE.test(n.nodeValue)) nodes.push(n);
+  }
+  nodes.forEach(function (node) {
+    var text = node.nodeValue, frag = document.createDocumentFragment(), idx = 0, m;
+    var re = new RegExp(TERM_RE.source, "g");
+    while ((m = re.exec(text)) !== null) {
+      if (m.index > idx) frag.appendChild(document.createTextNode(text.slice(idx, m.index)));
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "term";
+      b.setAttribute("data-term", m[0]);
+      b.setAttribute("aria-label", m[0] + " — 쉬운 말 풀이 보기");
+      b.textContent = m[0];
+      frag.appendChild(b);
+      idx = m.index + m[0].length;
+    }
+    if (idx < text.length) frag.appendChild(document.createTextNode(text.slice(idx)));
+    node.parentNode.replaceChild(frag, node);
+  });
+}
+function openTerm(word) {
+  var t = TERMS[word];
+  if (!t) return;
+  openSheet(
+    '<button class="sheet-close" data-close aria-label="닫기">✕</button>' +
+    '<h3>' + esc(word) + '</h3>' +
+    '<p class="lead">쉬운 말로 알려드릴게요.</p>' +
+    '<div class="card" style="background:#FFFBFA;border:1px solid #F3E3E0"><div style="font-size:16px;font-weight:800;line-height:1.6">' + esc(t.d) + '</div>' +
+    '<div class="sub mt8">예: ' + esc(t.e) + '</div></div>' +
+    '<button class="btn btn-gray mt16" data-close>알겠어요</button>'
+  );
+}
+document.addEventListener("click", function (e) {
+  var t = e.target.closest ? e.target.closest(".term") : null;
+  if (t && state.termsOn) { e.preventDefault(); openTerm(t.getAttribute("data-term")); }
+});
+
+/* ---------- 위험 판독 규칙 ---------- */
+var RULES = [
+  { c: "gov", w: 22, re: /(검찰|경찰청|경찰|금융감독원|금감원|법원|국세청|관세청)/, why: "경찰·검찰·금융기관을 내세워요" },
+  { c: "gov", w: 20, re: /(수사|출석요구|구속영장|영장|사건번호|범죄에\s*연루|혐의|피의자)/, why: "수사·사건을 내세워 겁을 줘요" },
+  { c: "gov", w: 20, re: /(계좌[^.]{0,10}(동결|정지|압류)|안전계좌|자금세탁)/, why: "계좌가 묶였다고 겁을 줘요" },
+  { c: "link", w: 14, re: /(https?:\/\/|www\.|bit\.ly|tinyurl|han\.gl|me2\.do|t\.me|\.ly\/|\.com|\.net|\.kr)/, why: "인터넷 주소(URL)가 들어 있어요" },
+  { c: "link", w: 12, re: /(bit\.ly|tinyurl|han\.gl|me2\.do|t\.me|\.ly\/)/, why: "짧은 주소로 진짜 주소를 숨겼어요" },
+  { c: "money", w: 18, re: /(송금|이체|입금|보내\s*줄|보내줘|보내\s*주|계좌번호|은행\s*\d)/, why: "돈을 보내라고 해요" },
+  { c: "other", w: 10, re: /(지금\s*바로|즉시|오늘\s*안|24시간|긴급|급해|급한데|급합니다|마감|선착순)/, why: "지금 당장 하라고 재촉해요" },
+  { c: "family", w: 16, re: /(엄마|아빠|나야|새\s*번호|액정|폰.{0,4}(깨|고장))/, why: "가족을 흉내 내요" },
+  { c: "family", w: 12, re: /(수리비|병원비|벌금|카드값|생활비|급전)/, why: "급한 돈을 요구해요" },
+  { c: "kid", w: 16, re: /(축하합니다|축하드립니다|당첨|이벤트)/, why: "당첨·이벤트를 미끼로 해요" },
+  { c: "kid", w: 10, re: /(무료|공짜|선물)/, why: "공짜를 미끼로 해요" },
+  { c: "kid", w: 24, re: /(로벅스|로블록스|게임\s*캐시|게임캐시|문상|문화상품권|게임\s*아이템|캐시)/, why: "게임 돈·상품권을 준대요" },
+  { c: "info", w: 22, re: /(주민등록번호|주민번호|카드번호|비밀번호|비번|인증번호|OTP)/, why: "개인정보나 비밀번호를 물어봐요" },
+  { c: "remote", w: 26, re: /(팀뷰어|팀뷰|애니데스크|anydesk|원격\s*제어|원격\s*접속|원격\s*지원)/, why: "휴대폰을 조종하는 앱을 깔라고 해요" },
+  { c: "remote", w: 14, re: /(앱을?\s*(설치|받아|깔)|apk|어플\s*설치)/, why: "출처 모를 앱을 설치하라고 해요" },
+  { c: "delivery", w: 15, re: /(택배|운송장|배송\s*조회|배송\s*지연|배송\s*보류|주소지\s*오류|집하)/, why: "택배를 흉내 내요" },
+  { c: "money", w: 10, re: /(구속|처벌|고소|과태료)/, why: "처벌한다고 겁을 줘요" },
+  { c: "money", w: 22, re: /(기프트\s*카드|상품권\s*(번호|핀)|구글\s*기프트)/, why: "상품권 번호를 달라고 해요" },
+  { c: "money", w: 12, re: /(대출|저금리|한도\s*승인)/, why: "대출을 미끼로 해요" },
+  { c: "money", w: 10, re: /(지원금|환급|보조금)/, why: "정부지원금을 미끼로 해요" },
+  { c: "family", w: 10, re: /(카톡\s*말고|카톡\s*안|문자로\s*만|새\s*번호)/, why: "다른 연락 방법을 쓰라고 해요" },
+  { c: "other", w: 4, re: /(전화\s*주세요|전화\s*바랍니다|연락\s*주세요|문의\s*전화)/, why: "전화로 확인하라고 해요" }
+];
+var CATS = {
+  gov: { name: "기관 사칭(검찰·경찰·택배)", emoji: "🏛️" },
+  family: { name: "가족 사칭", emoji: "👩" },
+  kid: { name: "아이·청소년 겨냥(게임·상품권)", emoji: "🎮" },
+  delivery: { name: "택배 사칭", emoji: "📦" },
+  money: { name: "돈·대출·지원금 미끼", emoji: "💰" },
+  info: { name: "개인정보 빼내기", emoji: "🔑" },
+  remote: { name: "원격제어·악성 앱", emoji: "📱" },
+  link: { name: "수상한 링크", emoji: "🔗" },
+  other: { name: "수상한 점", emoji: "⚠️" }
+};
+
+function analyze(raw) {
+  var text = String(raw || "").replace(/\s+/g, " ").trim();
+  var hits = [], sum = 0, catScore = {};
+  for (var i = 0; i < RULES.length; i++) {
+    var r = RULES[i];
+    if (r.re.test(text)) {
+      hits.push(r);
+      sum += r.w;
+      catScore[r.c] = (catScore[r.c] || 0) + r.w;
+    }
+  }
+  var maxW = hits.reduce(function (m, h) { return Math.max(m, h.w); }, 0);
+  var benign = /(공지사항|홈페이지|학부모|설명회|운영시간|휴무|학교|안내드립니다|안내문)/.test(text);
+  if (benign && maxW < 18) sum -= 6;
+  if (sum < 0) sum = 0;
+
+  var pct = sum <= 0 ? 5 : Math.max(6, Math.min(97, Math.round(100 * (1 - Math.exp(-sum / 30)))));
+  var level = pct >= 70 ? "high" : (pct >= 35 ? "mid" : "safe");
+
+  var SPECIFIC = ["gov", "family", "kid", "delivery", "remote", "info", "money"];
+  var cat = "other", best = -1;
+  SPECIFIC.forEach(function (k) {
+    if ((catScore[k] || 0) > best) { best = catScore[k] || 0; cat = k; }
+  });
+  if (best <= 0) {
+    best = -1;
+    ["link", "other"].forEach(function (k) {
+      if ((catScore[k] || 0) > best) { best = catScore[k] || 0; cat = k; }
+    });
+  }
+
+  var seen = {}, reasons = [];
+  hits.sort(function (a, b) { return b.w - a.w; }).forEach(function (h) {
+    if (seen[h.why]) return;
+    seen[h.why] = 1;
+    reasons.push(h.why);
+  });
+
+  return { pct: pct, level: level, cat: cat, reasons: reasons, text: text, hits: hits.length };
+}
+
+/* ---------- 분석 결과 표시 ---------- */
+var VIEWS = ["home", "input", "result"];
+function show(v) {
+  VIEWS.forEach(function (k) {
+    var n = $("#view-" + k);
+    if (n) n.classList.toggle("active", k === v);
+  });
+  window.scrollTo(0, 0);
+  if (v === "home") refreshHome();
+}
+
+function refreshHome() {
+  var left = leftFree();
+  var d = $("#todayCount");
+  if (state.unlocked) d.innerHTML = "가족 안전 이용권 <b>사용 중</b> · 검사 무제한";
+  else if (left > 0) d.innerHTML = "오늘 무료 검사 <b>" + left + "번</b> 남았어요";
+  else d.innerHTML = "오늘 무료 검사를 다 썼어요 · <b>이용권이면 무제한</b>";
+  var chip = $("#demoChip");
+  chip.classList.toggle("on", !!state.unlocked);
+  chip.textContent = state.unlocked ? "이용권 사용 중 · 전체 열림" : "가족 안전 이용권";
+  applyTerms($("#view-home"));
+}
+
+var allowSpeak = false;
+function renderResult(res, silent) {
+  state.last = res;
+  var card = $("#riskCard");
+  card.className = "risk-card " + res.level;
+  $("#riskNum").innerHTML = res.pct + '<span class="pct">%</span>';
+  $("#riskLabel").textContent = res.level === "high" ? "위험 의심" : (res.level === "mid" ? "조심하세요" : "안전해 보여요");
+  $("#riskBar").style.width = Math.max(4, res.pct) + "%";
+  var cat = CATS[res.cat] || CATS.other;
+  $("#riskCat").textContent = res.level === "safe" ? "위험한 낱말 없음" : cat.name;
+
+  var alarm = $("#alarm");
+  alarm.className = "alarm " + (res.level === "high" ? "hot" : (res.level === "mid" ? "mid" : "ok"));
+  if (res.level === "high") {
+    $("#alarm").querySelector(".em").textContent = "⚠️";
+    $("#alarmBig").textContent = "사고위험! 휴대폰이 불량번호로 아파요!";
+    $("#alarmSub").textContent = "절대 누르지도, 돈 보내지도 마세요! 멈추고 가족에게 보여주세요.";
+  } else if (res.level === "mid") {
+    $("#alarm").querySelector(".em").textContent = "⚠️";
+    $("#alarmBig").textContent = "조금 수상해요! 혼자 판단하지 마세요";
+    $("#alarmSub").textContent = "링크를 누르지 말고 가족이나 112에 먼저 확인하세요.";
+  } else {
+    $("#alarm").querySelector(".em").textContent = "✅";
+    $("#alarmBig").textContent = "지금은 안전해 보여요";
+    $("#alarmSub").textContent = "그래도 돈이나 비밀번호를 달라면 무조건 멈추세요.";
+  }
+
+  var box = $("#reasons");
+  box.innerHTML = "";
+  var safe = res.level === "safe";
+  $("#reasonTitle").textContent = safe ? "확인한 점" : "왜 위험한가요?";
+  var list = res.reasons.length ? res.reasons : ["사기에서 자주 쓰는 낱말이 없어요", "그래도 모르는 링크는 누르지 마세요"];
+  list.slice(0, 6).forEach(function (why) {
+    var d = el("div", "reason" + (safe ? " ok" : ""));
+    d.appendChild(el("span", "dot", safe ? "✓" : "!"));
+    var p = el("p"); p.textContent = why;
+    d.appendChild(p);
+    box.appendChild(d);
+  });
+  $("#reasonCount").textContent = list.length + "가지";
+
+  $("#msgBody").textContent = res.text || "(내용 없음)";
+
+  var gHint = $("#guardianHint");
+  if (state.unlocked && state.guardian) gHint.textContent = state.guardian.name + "에게 문자·전화로 바로 알리기";
+  else if (state.unlocked) gHint.textContent = "보호자 번호를 등록하면 문자·전화로 바로 연결";
+  else gHint.textContent = "가족 안전 이용권에 포함 · 지금은 미리보기";
+
+  renderGuide(res);
+  applyTerms($("#view-result"));
+  $("#view-result").classList.toggle("terms-off", !state.termsOn);
+
+  if (state.autoRead && allowSpeak && !silent) { speakFor(res); allowSpeak = false; }
+}
+
+function guideSteps(cat) {
+  var common = [
+    { t: "멈추기", d: "링크를 누르지 말고, 돈을 보내지 말고, 앱을 깔지 마세요." },
+    { t: "증거 남기기", d: "문자 화면을 캡처해 두세요. 보낸 사람 번호도 함께 보여야 해요." }
+  ];
+  var tail = [
+    { t: "신고하기", d: "돈을 보냈다면 112(경찰) 또는 1332(금융감독원)에 바로 전화하세요. 빠를수록 되찾을 수 있어요." },
+    { t: "가족에게 알리기", d: "혼자 해결하려 하지 말고 가족에게 보여주세요. 같은 문자가 다른 가족에게도 올 수 있어요." }
+  ];
+  var first = {
+    gov: { t: "기관은 문자 링크로 안내하지 않아요", d: "검찰·경찰·금융감독원은 출석요구서나 사건번호를 문자 링크로 보내지 않아요. 대표번호로 직접 걸어 확인하세요." },
+    family: { t: "가족은 꼭 목소리로 확인하세요", d: "새 번호로 온 가족 문자는 100% 사칭으로 보세요. 원래 번호로 직접 전화해 목소리를 들으세요." },
+    kid: { t: "공짜 게임 돈은 없어요", d: "로벅스·문상·게임 캐시를 공짜로 준다는 문자는 전부 사기예요. 링크를 누르면 계정과 돈을 빼앗겨요." },
+    delivery: { t: "택배는 공식 앱에서 확인하세요", d: "문자 링크 대신 택배사 공식 앱이나 홈페이지에서 운송장 번호로 조회하세요." },
+    money: { t: "정부지원금은 공식 사이트에서만", d: "지원금·환급·저금리 대출은 공식 사이트에서 직접 신청하세요. 선입금을 요구하면 100% 사기예요." },
+    info: { t: "비밀번호·인증번호는 절대 말하지 마세요", d: "은행·경찰·가족도 인증번호를 물어보지 않아요. 알려 주면 바로 돈이 빠져나가요." },
+    remote: { t: "원격제어 앱은 절대 설치하지 마세요", d: "화면을 보여 주면 통장 비밀번호까지 보여요. 이미 깔았다면 인터넷을 끄고 앱을 지우세요." },
+    link: { t: "모르는 링크는 누르지 마세요", d: "짧은 주소는 진짜 주소를 숨긴 것이에요. 누르지 말고 삭제하세요." },
+    other: { t: "일단 멈추세요", d: "돈·개인정보·앱 설치를 요구하면 어떤 경우든 사기로 생각하세요." }
+  }[cat] || { t: "일단 멈추세요", d: "돈·개인정보·앱 설치를 요구하면 사기로 생각하세요." };
+  var steps = [first].concat(common).concat(tail);
+  if (cat === "kid") {
+    steps.push({ t: "부모님께 먼저 말해요", d: "혼나지 않아요. 늦게 말할수록 손해가 커져요." });
+  }
+  return steps;
+}
+
+function renderGuide(res) {
+  var wrap = $("#guideWrap"), inner = $("#guideInner"), fade = $("#guideFade");
+  var steps = guideSteps(res.cat);
+  inner.innerHTML = "";
+  steps.forEach(function (s, i) {
+    var d = el("div", "step");
+    d.appendChild(el("span", "n" + (res.level === "safe" ? " green" : ""), String(i + 1)));
+    var box = el("div");
+    var b = el("b"); b.textContent = s.t; box.appendChild(b);
+    var p = el("p"); p.textContent = s.d; box.appendChild(p);
+    d.appendChild(box);
+    inner.appendChild(d);
+  });
+  var open = state.unlocked;
+  wrap.classList.toggle("locked", !open);
+  inner.setAttribute("aria-hidden", open ? "false" : "true");
+  $("#guideBadge").textContent = open ? "열림" : "이용권";
+  $("#guideBadge").style.background = open ? "var(--green)" : "var(--red)";
+  fade.classList.toggle("hidden", open);
+}
+
+/* ---------- 읽어 주기 ---------- */
+var voices = [];
+function loadVoices() { try { voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : []; } catch (e) { voices = []; } }
+if (window.speechSynthesis) {
+  loadVoices();
+  try { window.speechSynthesis.onvoiceschanged = loadVoices; } catch (e) {}
+}
+function ttsText(res) {
+  if (res.level === "high") return "위험해요! 절대 누르지도, 돈 보내지도 마세요! 사기 문자일 가능성이 아주 높아요.";
+  if (res.level === "mid") return "조심하세요. 수상한 부분이 있어요. 링크를 누르지 말고 가족에게 보여주세요.";
+  return "안전해 보여요. 그래도 돈이나 비밀번호를 달라고 하면 멈추세요.";
+}
+function speak(text) {
+  if (!window.speechSynthesis || typeof window.SpeechSynthesisUtterance === "undefined") {
+    toast("이 휴대폰은 소리 읽기를 지원하지 않아요. 화면의 빨간 경고를 보세요.");
+    return false;
+  }
+  try {
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "ko-KR";
+    u.rate = 0.92;
+    u.pitch = 1;
+    u.volume = 1;
+    if (!voices.length) loadVoices();
+    var ko = null;
+    for (var i = 0; i < voices.length; i++) {
+      var lg = (voices[i].lang || "").replace("_", "-").toLowerCase();
+      if (lg.indexOf("ko") === 0) { ko = voices[i]; break; }
+    }
+    if (ko) u.voice = ko;
+    u.onerror = function () {};
+    window.speechSynthesis.speak(u);
+    return true;
+  } catch (e) { return false; }
+}
+function speakFor(res) { speak(ttsText(res)); }
+
+/* ---------- 시트 ---------- */
+function openSheet(html) {
+  var w = $("#sheetWrap");
+  $("#sheet").innerHTML = '<div class="sheet-grab"></div>' + html;
+  w.classList.remove("hidden");
+  document.body.classList.add("lock");
+  applyTerms($("#sheet"));
+}
+function closeSheet() {
+  $("#sheetWrap").classList.add("hidden");
+  document.body.classList.remove("lock");
+  try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
+}
+$("#backdrop").addEventListener("click", closeSheet);
+document.addEventListener("click", function (e) {
+  if (e.target.closest && e.target.closest("[data-close]")) { e.preventDefault(); closeSheet(); }
+});
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape" && !$("#sheetWrap").classList.contains("hidden")) closeSheet();
+});
+
+/* ---------- 이용권 잠금 ---------- */
+function paywall(reason) {
+  var url = CONFIG.PAYMENT_URL || "";
+  var connected = url && url.indexOf("example.com") < 0;
+  var head = reason === "guardian"
+    ? "보호자에게 바로 알리기는<br>가족 안전 이용권에 들어 있어요"
+    : (reason === "limit"
+      ? "오늘 무료 검사를<br>다 썼어요"
+      : "가족 안전 이용권으로<br>모두 열어 드려요");
+  openSheet(
+    '<button class="sheet-close" data-close aria-label="닫기">✕</button>' +
+    '<h3>' + head + '</h3>' +
+    '<p class="lead">' + (state.unlocked ? "이미 전체가 열려 있어요." : "2,900원 한 번 결제로 가족 모두가 안전해져요. 매달 빠져나가지 않아요.") + '</p>' +
+    '<div class="price-row"><span class="price num">' + CONFIG.PRICE.toLocaleString("ko-KR") + '원</span><span class="per">/ 1회 결제</span></div>' +
+    '<div class="features">' +
+      '<div class="feature"><span class="ck">✓</span><div>보호자 번호 등록<small>엄마·아빠·자녀 번호를 저장해요</small></div></div>' +
+      '<div class="feature"><span class="ck">✓</span><div>보호자에게 바로 알림<small>위험한 문자를 문자·전화로 바로 알려요</small></div></div>' +
+      '<div class="feature"><span class="ck">✓</span><div>검사 무제한<small>하루 5번 제한 없이 계속 확인해요</small></div></div>' +
+      '<div class="feature"><span class="ck">✓</span><div>유형별 상세 대처 가이드<small>사기 종류마다 5단계로 알려드려요</small></div></div>' +
+    '</div>' +
+    '<button class="btn btn-red" id="payBtn">' + CONFIG.PRICE.toLocaleString("ko-KR") + '원 결제하고 열기</button>' +
+    '<button class="btn btn-gray btn-sm mt8" id="codeToggle">이미 결제했어요 · 코드 입력</button>' +
+    '<div class="hidden" id="codeBox"><div class="code-row"><input id="codeInput" placeholder="열기 코드" autocomplete="off" aria-label="열기 코드"><button class="btn btn-dark" id="codeBtn">확인</button></div></div>' +
+    '<hr>' +
+    '<p class="sheet-note">' + (connected
+      ? "결제는 래피드(Latpeed) 결제 페이지에서 안전하게 진행돼요. 결제하면 이용권 파일이 자동으로 발송되고, 그 안의 열기 코드를 넣으면 열려요."
+      : "지금은 결제 링크를 준비 중이에요. 조금 뒤 다시 열어 주세요.") + '</p>'
+  );
+
+  $("#payBtn").onclick = function () {
+    if (!connected) {
+      toast("결제 링크를 준비 중이에요. 조금 뒤 다시 열어 주세요.");
+      return;
+    }
+    window.location.href = CONFIG.PAYMENT_URL;
+  };
+  $("#codeToggle").onclick = function () {
+    $("#codeBox").classList.toggle("hidden");
+    var c = $("#codeInput"); if (c) c.focus();
+  };
+  $("#codeBtn").onclick = function () {
+    var v = ($("#codeInput").value || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+    var ok = v && (CONFIG.UNLOCK_HASH
+      ? codeHash(v) === CONFIG.UNLOCK_HASH
+      : v === (CONFIG.UNLOCK_CODE || "").toUpperCase().replace(/[^A-Z0-9]/g, ""));
+    if (ok) unlockDemo();
+    else toast("코드가 맞지 않아요. 결제 후 받은 코드를 다시 확인해 주세요.");
+  };
+  $("#codeInput").addEventListener("keydown", function (e) { if (e.key === "Enter") $("#codeBtn").click(); });
+}
+
+function unlockDemo() {
+  state.unlocked = true;
+  LS.set(CONFIG.UNLOCK_KEY, "1");
+  closeSheet();
+  toast("이용권이 열렸어요. 가족 모두 안전하게 쓰세요.");
+  refreshHome();
+  if (state.last) renderResult(state.last);
+}
+
+/* ---------- 보호자 ---------- */
+function guardianSheet() {
+  var g = state.guardian || { name: "", number: "" };
+  openSheet(
+    '<button class="sheet-close" data-close aria-label="닫기">✕</button>' +
+    '<h3>보호자 번호 등록</h3>' +
+    '<p class="lead">위험한 문자가 오면 이 번호로 문자·전화가 바로 연결돼요. 번호는 이 휴대폰에만 저장돼요.</p>' +
+    '<div class="field"><label for="gName">누구에게 알릴까요?</label><input id="gName" placeholder="예: 엄마, 아빠, 큰아들" value="' + esc(g.name) + '" maxlength="12"></div>' +
+    '<div class="field"><label for="gNum">휴대폰 번호</label><input id="gNum" type="tel" inputmode="tel" placeholder="010-1234-5678" value="' + esc(g.number) + '" maxlength="20"></div>' +
+    '<button class="btn btn-red" id="gSave">저장하기</button>' +
+    '<p class="sheet-note">문자 보내기는 휴대폰의 문자 앱을 열어 내용을 미리 채워 드려요. 마지막 ‘보내기’는 한 번 더 눌러 주세요.</p>'
+  );
+  $("#gSave").onclick = function () {
+    var name = ($("#gName").value || "").trim() || "보호자";
+    var num = ($("#gNum").value || "").trim().replace(/[^\d+\-]/g, "");
+    if (num.replace(/\D/g, "").length < 9) { toast("휴대폰 번호를 정확히 넣어 주세요."); return; }
+    state.guardian = { name: name, number: num };
+    LS.set(CONFIG.GUARDIAN_KEY, JSON.stringify(state.guardian));
+    closeSheet();
+    toast(name + " 번호를 저장했어요.");
+    if (state.last) renderResult(state.last);
+  };
+}
+
+function alertMessage(res) {
+  var who = state.guardian ? state.guardian.name : "보호자";
+  var head = res.pct + "%" + (res.level === "high" ? " (위험 의심)" : (res.level === "mid" ? " (조심)" : " (안전해 보임)"));
+  var body = res.text.length > 80 ? res.text.slice(0, 80) + "…" : res.text;
+  return "[조심!] " + who + ", 사기 의심 문자를 확인했어요.\n위험도 " + head + ".\n내용: " + body + "\n지금 확인 부탁해요.";
+}
+function guardianAlertSheet() {
+  if (!state.unlocked) { paywall("guardian"); return; }
+  if (!state.guardian) { guardianSheet(); return; }
+  var res = state.last || { pct: 0, level: "mid", text: "" };
+  var msg = alertMessage(res), num = state.guardian.number;
+  var sms = "sms:" + encodeURIComponent(num) + "?body=" + encodeURIComponent(msg);
+  var tel = "tel:" + num.replace(/[^\d+]/g, "");
+  openSheet(
+    '<button class="sheet-close" data-close aria-label="닫기">✕</button>' +
+    '<h3>' + esc(state.guardian.name) + '에게 알리기</h3>' +
+    '<p class="lead">아래 내용이 문자로 채워져요. 문자 앱에서 ‘보내기’만 눌러 주세요.</p>' +
+    '<div class="msg-preview" id="msgPreview"></div>' +
+    '<div class="actions">' +
+      '<a class="btn btn-red" href="' + esc(sms) + '">💬 문자로 보내기</a>' +
+      '<a class="btn btn-dark" href="' + esc(tel) + '">📞 ' + esc(state.guardian.name) + '에게 전화</a>' +
+    '</div>' +
+    '<button class="btn btn-gray btn-sm mt8" id="copyBtn">내용 복사하기</button>' +
+    '<p class="sheet-note">문자 앱이 열리지 않으면 ‘내용 복사하기’로 카카오톡에 붙여넣어도 돼요.</p>'
+  );
+  $("#msgPreview").textContent = msg;
+  $("#copyBtn").onclick = function () {
+    copyText(msg).then(function (ok) { toast(ok ? "복사했어요. 카카오톡에 붙여넣으세요." : "복사가 안 되면 문자 보내기를 이용해 주세요."); });
+  };
+}
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return fallbackCopy(text); });
+  }
+  return Promise.resolve(fallbackCopy(text));
+}
+function fallbackCopy(text) {
+  try {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    var ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    return ok;
+  } catch (e) { return false; }
+}
+
+/* ---------- 긴급 전화 ---------- */
+function policeSheet() {
+  openSheet(
+    '<button class="sheet-close" data-close aria-label="닫기">✕</button>' +
+    '<h3>지금 바로 도움받기</h3>' +
+    '<p class="lead">전화 한 번이면 돼요. 아래 번호는 언제나 무료예요.</p>' +
+    '<div class="big-call">' +
+      '<a class="p" href="tel:112"><span class="ico">🚔</span><div><b>112 경찰</b><span>사기 신고·긴급 도움</span></div></a>' +
+      '<a class="f" href="tel:1332"><span class="ico">🏦</span><div><b>1332 금융감독원</b><span>금융사기 신고·계좌 지급정지</span></div></a>' +
+    '</div>' +
+    '<p class="sheet-note">돈을 보낸 직후라면 은행 고객센터에도 바로 전화해 ‘지급정지’를 요청하세요. 빠를수록 되찾을 수 있어요.</p>'
+  );
+}
+
+/* ---------- 설정 ---------- */
+function settingsSheet() {
+  var g = state.guardian;
+  openSheet(
+    '<button class="sheet-close" data-close aria-label="닫기">✕</button>' +
+    '<h3>설정</h3>' +
+    '<p class="lead">필요한 것만 켜고 끄세요.</p>' +
+    '<div class="switch-row"><div><b>용어 풀이</b><span>어려운 말에 점선 밑줄을 붙여요</span></div>' +
+      '<label class="sw"><input type="checkbox" id="swTerms"' + (state.termsOn ? " checked" : "") + ' aria-label="용어 풀이"><i></i></label></div>' +
+    '<div class="switch-row"><div><b>결과 자동 읽기</b><span>결과가 나오면 큰 소리로 읽어 줘요</span></div>' +
+      '<label class="sw"><input type="checkbox" id="swAuto"' + (state.autoRead ? " checked" : "") + ' aria-label="자동 읽기"><i></i></label></div>' +
+    '<div class="switch-row"><div><b>보호자</b><span>' + (g ? esc(g.name) + " · " + esc(g.number) : "아직 등록하지 않았어요") + '</span></div>' +
+      '<button class="chip" id="setGuardian" style="font-size:12px;padding:8px 12px">' + (g ? "변경" : "등록") + '</button></div>' +
+    '<div class="switch-row"><div><b>가족 안전 이용권</b><span>' + (state.unlocked ? "전체 기능이 열려 있어요" : "2,900원 1회 결제 · 보호자 알림·무제한 검사") + '</span></div>' +
+      '<button class="chip ' + (state.unlocked ? "on" : "") + '" id="setPay" style="font-size:12px;padding:8px 12px">' + (state.unlocked ? "사용 중" : "이용권") + '</button></div>' +
+    '<hr>' +
+    '<div class="feature"><span class="ck" style="background:#EEF1F5;color:#5A6472">🔒</span><div>입력한 문자는 저장하지 않아요<small>보호자 번호만 이 휴대폰에 저장돼요.</small></div></div>' +
+    '<button class="btn btn-gray btn-sm mt12" id="resetBtn">저장된 내용 모두 지우기</button>' +
+    '<p class="sheet-note">' + CONFIG.APP_NAME + ' v1.0 · 사기 위험을 알려 주는 도우미이며, 법률 자문이나 수사기관의 판단을 대신하지 않습니다.<br>경찰 112 · 금융감독원 1332</p>'
+  );
+  $("#swTerms").onchange = function () { setTerms(this.checked, true); };
+  $("#swAuto").onchange = function () {
+    state.autoRead = this.checked;
+    LS.set(CONFIG.AUTOREAD_KEY, state.autoRead ? "1" : "0");
+    $("#autoRead").checked = state.autoRead;
+  };
+  $("#setGuardian").onclick = function () {
+    if (!state.unlocked) { paywall("guardian"); return; }
+    guardianSheet();
+  };
+  $("#setPay").onclick = function () {
+    if (state.unlocked) { confirmUnlockOff(); } else { paywall("subscribe"); }
+  };
+  $("#resetBtn").onclick = function () {
+    if (!window.confirm("저장된 보호자 번호와 설정을 모두 지울까요?")) return;
+    [CONFIG.UNLOCK_KEY, CONFIG.GUARDIAN_KEY, CONFIG.USAGE_KEY, CONFIG.AUTOREAD_KEY, CONFIG.TERMS_KEY].forEach(LS.del);
+    state.unlocked = false; state.guardian = null; state.usage = { date: "", n: 0 };
+    state.autoRead = true; state.termsOn = true;
+    $("#autoRead").checked = true;
+    setTerms(true, false);
+    closeSheet();
+    refreshHome();
+    if (state.last) renderResult(state.last, true);
+    toast("저장된 내용을 모두 지웠어요.");
+  };
+}
+function confirmUnlockOff() {
+  if (!window.confirm("이용권 잠금을 다시 켤까요? 보호자 알림과 상세 가이드가 다시 잠겨요.")) return;
+  state.unlocked = false;
+  LS.del(CONFIG.UNLOCK_KEY);
+  closeSheet();
+  refreshHome();
+  if (state.last) renderResult(state.last);
+  toast("이용권 잠금을 다시 켰어요.");
+}
+
+/* ---------- 용어 토글 ---------- */
+function setTerms(on, save) {
+  state.termsOn = !!on;
+  document.body.classList.toggle("terms-off", !state.termsOn);
+  var chip = $("#termsChip");
+  chip.textContent = "용어 풀이 " + (state.termsOn ? "ON" : "OFF");
+  chip.classList.toggle("on", state.termsOn);
+  chip.setAttribute("aria-pressed", String(state.termsOn));
+  if (save) LS.set(CONFIG.TERMS_KEY, state.termsOn ? "1" : "0");
+}
+
+/* ---------- 확인 실행 ---------- */
+var SAMPLES = [
+  { key: "gov", em: "🏛️", name: "기관 사칭", sub: "검찰·택배 스미싱",
+    text: "[검찰청] 귀하의 계좌가 범죄에 연루되어 수사 중입니다. 오늘 안으로 출석요구서를 확인하지 않으면 구속영장이 발부됩니다. 사건번호 2026-1234, 아래 링크에서 확인하세요. http://bit.ly/3xK9aB" },
+  { key: "family", em: "👩", name: "가족 사칭", sub: "엄마·아빠인 척",
+    text: "엄마 나야, 폰 액정 깨져서 수리 맡겼어. 수리비 30만원 급한데 지금 이 번호로 송금해 줄 수 있어? 카톡은 안 되니까 문자로만 연락해. 국민은행 123-456-789012" },
+  { key: "kid", em: "🎮", name: "아이·게임", sub: "로벅스·문상 미끼",
+    text: "[게임 이벤트] 축하합니다! 무료 로벅스 5만원에 당첨되셨어요! 선착순 100명만 지금 바로 받을 수 있어요. 아래 링크에서 게임 캐시 받기 → http://tinyurl.com/robux-free" },
+  { key: "safe", em: "🏫", name: "정상 문자", sub: "안심 확인용",
+    text: "[○○초등학교] 12월 1일(화) 오전 10시 학부모 설명회가 학교 강당에서 열립니다. 자세한 내용은 학교 홈페이지 공지사항을 확인해 주세요." }
+];
+(function buildSamples() {
+  var g = $("#sampleGrid");
+  SAMPLES.forEach(function (s) {
+    var b = el("button", "sample no-term");
+    b.setAttribute("data-sample", s.key);
+    var em = el("span", "em", s.em);
+    var box = el("div");
+    var bb = el("b", null, s.name);
+    var sp = el("span", null, s.sub);
+    box.appendChild(bb); box.appendChild(sp);
+    b.appendChild(em); b.appendChild(box);
+    g.appendChild(b);
+  });
+})();
+
+function startCheck(text) {
+  if (leftFree() <= 0) { paywall("limit"); return; }
+  var res = analyze(text);
+  addUsage();
+  allowSpeak = true;
+  renderResult(res);
+  show("result");
+}
+
+/* ---------- 이벤트 ---------- */
+$("#bigBtn").onclick = function () { show("input"); };
+$("#inputBack").onclick = function () { show("home"); };
+$("#resBack").onclick = function () { show("home"); };
+$("#againBtn").onclick = function () { $("#pasteBox").value = ""; show("input"); };
+$("#checkBtn").onclick = function () {
+  var v = ($("#pasteBox").value || "").trim();
+  if (!v) { toast("확인할 문자 내용을 먼저 넣어 주세요."); $("#pasteBox").focus(); return; }
+  startCheck(v);
+};
+$("#pasteBtn").onclick = function () {
+  if (navigator.clipboard && navigator.clipboard.readText) {
+    navigator.clipboard.readText().then(function (t) {
+      if (t) { $("#pasteBox").value = t; toast("붙여넣었어요. ‘사기인지 확인하기’를 누르세요."); }
+      else { toast("복사된 내용이 없어요. 입력칸을 길게 눌러 붙여넣어 주세요."); $("#pasteBox").focus(); }
+    }).catch(function () {
+      toast("자동 붙여넣기가 안 돼요. 입력칸을 길게 눌러 ‘붙여넣기’를 눌러 주세요.");
+      $("#pasteBox").focus();
+    });
+  } else {
+    toast("입력칸을 길게 눌러 ‘붙여넣기’를 눌러 주세요.");
+    $("#pasteBox").focus();
+  }
+};
+$("#clearBtn").onclick = function () { $("#pasteBox").value = ""; $("#pasteBox").focus(); };
+$("#parcelSample").onclick = function () {
+  var t = "[CJ대한통운] 고객님의 물품이 주소지 오류로 보류 중입니다. 24시간 안에 배송정보를 확인하지 않으면 반송됩니다. 운송장 1234-5678. 확인: http://bit.ly/abc123";
+  if (leftFree() <= 0) { paywall("limit"); return; }
+  $("#pasteBox").value = t;
+  startCheck(t);
+};
+$("#sampleGrid").addEventListener("click", function (e) {
+  var b = e.target.closest("[data-sample]");
+  if (!b) return;
+  var s = SAMPLES.filter(function (x) { return x.key === b.getAttribute("data-sample"); })[0];
+  if (!s) return;
+  if (leftFree() <= 0) { paywall("limit"); return; }
+  $("#pasteBox").value = s.text;
+  startCheck(s.text);
+});
+$("#speakBtn").onclick = function () { if (state.last) speakFor(state.last); };
+$("#autoRead").onchange = function () {
+  state.autoRead = this.checked;
+  LS.set(CONFIG.AUTOREAD_KEY, state.autoRead ? "1" : "0");
+};
+$("#guardianBtn").onclick = guardianAlertSheet;
+$("#policeBtn").onclick = policeSheet;
+$("#guideUnlock").onclick = function () { paywall("guide"); };
+$("#setBtn").onclick = settingsSheet;
+$("#termsChip").onclick = function () { setTerms(!state.termsOn, true); };
+$("#demoChip").onclick = function () {
+  if (state.unlocked) confirmUnlockOff();
+  else paywall("subscribe");
+};
+
+/* ---------- 시작 ---------- */
+loadState();
+setTerms(state.termsOn, false);
+$("#autoRead").checked = state.autoRead;
+refreshHome();
+</script>
+</body>
+</html>

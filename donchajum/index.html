@@ -1,0 +1,2041 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2F4F6">
+<meta name="description" content="까먹고 있던 숨은 돈을 결제·이체 알림에서 자동으로 픽업해 돌려받을 돈과 아낄 돈으로 찾아주는 스캐너">
+<title>어? 내돈! — 까먹고 있던 숨은 돈, 결제 순간 자동 픽업</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22c%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FFF0B4%22%2F%3E%3Cstop%20offset%3D%22.42%22%20stop-color%3D%22%23FFD24A%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23EFA000%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232.6%22%20r%3D%2227.6%22%20fill%3D%22%23D98A00%22%20opacity%3D%22.25%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2231.8%22%20r%3D%2227.6%22%20fill%3D%22url%28%23c%29%22%2F%3E%3Cpath%20d%3D%22M15%2020.2c3-6.4%208.8-10.2%2015.2-10.8%22%20fill%3D%22none%22%20stroke%3D%22%23FFFDF0%22%20stroke-opacity%3D%22.9%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M49.6%2012.4l1.1%202.7%202.7%201.1-2.7%201.1-1.1%202.7-1.1-2.7-2.7-1.1%202.7-1.1z%22%20fill%3D%22%2300C471%22%2F%3E%3Cpath%20d%3D%22M18.2%2021.5c3.2-3.4%207.4-4%2010.7-1.7%22%20fill%3D%22none%22%20stroke%3D%22%238A5500%22%20stroke-width%3D%222.3%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M35.1%2019.8c3.3-2.3%207.5-1.7%2010.7%201.7%22%20fill%3D%22none%22%20stroke%3D%22%238A5500%22%20stroke-width%3D%222.3%22%20stroke-linecap%3D%22round%22%2F%3E%3Cellipse%20cx%3D%2223.7%22%20cy%3D%2230.9%22%20rx%3D%226.3%22%20ry%3D%227.1%22%20fill%3D%22%23fff%22%20stroke%3D%22%23D99700%22%20stroke-width%3D%22.8%22%2F%3E%3Cellipse%20cx%3D%2240.5%22%20cy%3D%2230.9%22%20rx%3D%226.3%22%20ry%3D%227.1%22%20fill%3D%22%23fff%22%20stroke%3D%22%23D99700%22%20stroke-width%3D%22.8%22%2F%3E%3Cpath%20d%3D%22M24.1%2026.4v9.1M26.8%2028c0-1.15-1.25-1.75-2.7-1.75s-2.7.65-2.7%201.8%201.15%201.55%202.7%201.95%202.7.85%202.7%202.05-1.25%201.8-2.7%201.8-2.7-.65-2.7-1.8%22%20fill%3D%22none%22%20stroke%3D%22%230B8A57%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M40.5%2025.4l1.55%203.25%203.25%201.55-3.25%201.55-1.55%203.25-1.55-3.25-3.25-1.55%203.25-1.55z%22%20fill%3D%22%23FFB300%22%20stroke%3D%22%23E08A00%22%20stroke-width%3D%22.6%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cellipse%20cx%3D%2232.1%22%20cy%3D%2245.2%22%20rx%3D%226.1%22%20ry%3D%226.9%22%20fill%3D%22%237A4A12%22%2F%3E%3Cellipse%20cx%3D%2232.1%22%20cy%3D%2248.2%22%20rx%3D%223.4%22%20ry%3D%222.8%22%20fill%3D%22%23FF8A7A%22%20opacity%3D%22.92%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2231.8%22%20r%3D%2227.6%22%20fill%3D%22none%22%20stroke%3D%22%23E09000%22%20stroke-width%3D%221.4%22%20opacity%3D%22.5%22%2F%3E%3C%2Fsvg%3E">
+<meta name="apple-mobile-web-app-title" content="어? 내돈!">
+<style>
+/* ===== 디자인 토큰 ===== */
+:root{
+  --bg:#F2F4F6; --card:#FFFFFF; --pri:#3182F6; --pri-d:#1B64DA;
+  --green:#00C471; --green-d:#00A65F; --orange:#FF8A00; --red:#F04452;
+  --tx:#191F28; --tx2:#4E5968; --sub:#8B95A1; --line:#E5E8EB; --line2:#F2F4F6;
+  --r:20px; --r-s:14px; --shadow:0 2px 12px rgba(25,31,40,.06);
+  --safe-b:env(safe-area-inset-bottom,0px);
+  --font:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--font); background:var(--bg); color:var(--tx);
+  font-size:16px; line-height:1.5; -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;font-size:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;text-align:left}
+input,select,textarea{font-family:inherit;font-size:16px;color:inherit}
+a{color:inherit;text-decoration:none}
+ul,ol{margin:0;padding:0;list-style:none}
+.hidden{display:none!important}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+
+/* ===== 레이아웃 ===== */
+#app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative}
+main{padding:0 20px calc(104px + var(--safe-b))}
+.view{display:none;animation:fade .22s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== 상단바 ===== */
+.topbar{
+  position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:11px 20px 7px;background:rgba(242,244,246,.94);backdrop-filter:blur(12px);
+}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.mark{flex:none;width:36px;height:36px;display:block;filter:drop-shadow(0 2px 4px rgba(217,138,0,.3))}
+.mark svg{display:block;width:100%;height:100%;overflow:visible}
+.mark .sp{transform-box:fill-box;transform-origin:center;animation:twk 2.9s ease-in-out infinite}
+.mark .sp.sp2{animation-delay:1.15s}
+@keyframes twk{0%,100%{opacity:.35;transform:scale(.86)}50%{opacity:1;transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.mark .sp{animation:none}}
+.logo{font-size:21px;font-weight:900;letter-spacing:-.05em;line-height:1.15;white-space:nowrap}
+.logo em{font-style:normal;color:#0B8A57;letter-spacing:-.06em}
+.logo .qm{color:var(--pri)}
+.badge{font-size:10px;font-weight:800;color:var(--pri);background:#E8F1FE;border-radius:6px;padding:2px 6px;letter-spacing:-.01em;flex:none}
+.tagline{padding:1px 20px 9px;font-size:11.5px;font-weight:600;line-height:1.5;
+  color:var(--sub);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tagline b{color:#0B8A57;font-weight:800}
+@media (max-width:362px){
+  .topbar{padding:10px 16px 6px}
+  .logo{font-size:19px}
+  .mark{width:32px;height:32px}
+  .brand{gap:7px}
+  .chip-demo{font-size:10px;padding:5px 8px}
+  .icon-btn{width:30px;height:30px}
+  .tagline{padding:1px 16px 8px;font-size:10.5px}
+}
+.top-actions{display:flex;align-items:center;gap:6px}
+.chip-demo{
+  font-size:11px;font-weight:700;color:var(--tx2);background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:6px 10px;white-space:nowrap;
+}
+.chip-demo.on{color:#fff;background:var(--green);border-color:var(--green)}
+.icon-btn{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#fff;border:1px solid var(--line)}
+.icon-btn svg{width:18px;height:18px;stroke:var(--tx2);fill:none}
+
+/* ===== 공통 ===== */
+.sec-title{padding:22px 2px 10px;font-size:15px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sec-title small{font-weight:600;color:var(--sub);font-size:12px;letter-spacing:0}
+.sec-title .more{font-size:12px;font-weight:800;color:var(--pri)}
+.card{background:var(--card);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.btn{
+  display:flex;align-items:center;justify-content:center;width:100%;height:54px;border-radius:16px;
+  font-size:16px;font-weight:800;letter-spacing:-.02em;transition:transform .08s;
+}
+.btn:active{transform:scale(.985)}
+.btn-pri{background:var(--pri);color:#fff;box-shadow:0 6px 18px rgba(49,130,246,.28)}
+.btn-grn{background:var(--green);color:#fff;box-shadow:0 6px 18px rgba(0,196,113,.24)}
+.btn-gray{background:#fff;border:1px solid var(--line);color:var(--tx2)}
+.btn-sm{height:44px;border-radius:12px;font-size:14px}
+.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt24{margin-top:24px}
+.est{font-size:12px;color:var(--sub);line-height:1.6}
+.est b{color:var(--tx2)}
+.center{text-align:center}
+
+/* ===== 쉬운 말 풀이 ===== */
+.term{color:inherit;border-bottom:1px dotted #AEB6BF;cursor:pointer;padding-bottom:1px}
+.term:active{background:#E8F1FE;border-radius:3px}
+.terms-off .term{border-bottom:0;cursor:inherit;pointer-events:none}
+.terms-off .term-hint{display:none!important}
+.switch{position:relative;flex:none;width:46px;height:28px;border-radius:999px;background:#DDE1E6;transition:background .2s}
+.switch i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(25,31,40,.18)}
+.switch.on{background:var(--pri)}
+.switch.on i{left:21px}
+.set-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line2)}
+.set-row:last-of-type{border-bottom:0}
+.set-row .n{font-size:14px;font-weight:800;letter-spacing:-.02em}
+.set-row .d{font-size:11.5px;color:var(--sub);margin-top:2px;line-height:1.5;letter-spacing:-.01em}
+.set-row .grow{flex:1;min-width:0}
+.hint{display:flex;gap:6px;align-items:center;font-size:11.5px;color:var(--sub);padding:10px 2px 0;letter-spacing:-.01em}
+.hint .q{flex:none;width:15px;height:15px;border-radius:50%;background:#E8F1FE;color:#1B64DA;font-size:10px;font-weight:900;display:grid;place-items:center}
+.hint b{color:var(--pri)}
+.gloss-group{font-size:12px;font-weight:800;color:var(--sub);padding:18px 2px 8px;letter-spacing:-.01em}
+.gloss-item{background:#fff;border-radius:14px;padding:13px 15px;margin-bottom:8px;box-shadow:var(--shadow)}
+.gloss-item .w{font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+.gloss-item .o{font-size:11px;color:var(--pri);font-weight:700;margin-top:3px;letter-spacing:-.01em}
+.gloss-item .d{font-size:12.5px;color:var(--tx2);line-height:1.65;margin-top:6px;word-break:keep-all}
+
+/* ===== 히어로 ===== */
+.hero{
+  position:relative;overflow:hidden;border-radius:24px;padding:24px 22px 22px;
+  background:linear-gradient(140deg,#3182F6 0%,#1B64DA 62%,#1B54B8 100%);
+  color:#fff;box-shadow:0 10px 28px rgba(27,100,217,.26);
+}
+.hero::after{
+  content:"";position:absolute;right:-46px;top:-56px;width:190px;height:190px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.28),rgba(255,255,255,0) 68%);
+}
+.hero .lab{font-size:13px;font-weight:700;opacity:.86;letter-spacing:-.01em;display:flex;align-items:center;gap:6px}
+.live{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.2);border-radius:999px;padding:2px 7px;font-size:10px;font-weight:800}
+.live i{width:5px;height:5px;border-radius:50%;background:#7CF7B4;animation:blink 1.4s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.hero .amount{font-size:38px;font-weight:900;letter-spacing:-.045em;margin-top:6px;line-height:1.1}
+.hero .amount .won{font-size:22px;font-weight:800;margin-left:3px}
+.hero .meta{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
+.pill{font-size:12px;font-weight:700;background:rgba(255,255,255,.18);border-radius:999px;padding:5px 10px}
+.hero .cta{margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:rgba(255,255,255,.16);border-radius:14px;padding:12px 14px;font-size:13px;font-weight:700}
+
+/* ===== 실시간 피드 ===== */
+.feed-card{background:#fff;border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.feed-head{padding:16px 18px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.feed-head .t{font-size:15px;font-weight:900;letter-spacing:-.03em;display:flex;align-items:center;gap:6px}
+.feed-head .t .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(0,196,113,.16)}
+.mini{font-size:10.5px;font-weight:800;border-radius:8px;padding:4px 8px;background:#F2F4F6;color:#6B7684;white-space:nowrap}
+.mini.on{background:#E6F8F0;color:#00915A}
+.feed-body{padding:0 18px 16px}
+.paste{
+  width:100%;min-height:76px;border-radius:14px;border:1.5px solid var(--line);background:#FAFBFC;
+  padding:12px 14px;font-size:13px;line-height:1.55;resize:none;outline:none;letter-spacing:-.01em;
+}
+.paste:focus{border-color:var(--pri);background:#fff;box-shadow:0 0 0 3px rgba(49,130,246,.1)}
+.paste::placeholder{color:#B0B8C1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0 2px}
+
+.chip{
+  flex:none;font-size:12px;font-weight:800;color:var(--tx2);background:#F7F8FA;border:1px solid var(--line);
+  border-radius:999px;padding:8px 12px;letter-spacing:-.02em;white-space:nowrap;
+}
+.chip:active{background:#E8F1FE;border-color:#BBD6FB;color:var(--pri-d)}
+.chip.add{color:var(--pri);background:#E8F1FE;border-color:#CFE2FD}
+.feed-list{margin-top:12px;border-top:1px solid var(--line2)}
+.feed-item{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line2);width:100%}
+.feed-item:last-child{border-bottom:0}
+.fi-ic{width:34px;height:34px;flex:none;border-radius:11px;display:grid;place-items:center;font-size:16px;background:#F2F4F6}
+.fi-ic.b1{background:#E8F1FE}.fi-ic.b2{background:#E6F8F0}.fi-ic.b3{background:#FFF1E0}.fi-ic.b4{background:#F3EBFF}
+.fi-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.fi-t{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fi-s{display:block!important;font-size:11px;color:var(--sub);margin-top:0;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fi-a{flex:none;display:block;text-align:right;font-size:13.5px;font-weight:900;color:var(--pri);letter-spacing:-.02em}
+.fi-a small{display:block;font-size:10px;font-weight:700;color:var(--sub);letter-spacing:0}
+.feed-empty{padding:16px 0 4px;text-align:center;font-size:12px;color:var(--sub);line-height:1.6}
+.pickup-note{display:flex;gap:8px;align-items:flex-start;background:#F7F8FA;border-radius:12px;padding:10px 12px;margin-top:10px}
+.pickup-note .ic{flex:none;font-size:13px}
+.pickup-note .tx{font-size:11px;color:var(--sub);line-height:1.55;letter-spacing:-.01em}
+.pickup-note .tx b{color:var(--tx2)}
+
+/* ===== 스캔 모드 ===== */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.mode{background:#fff;border-radius:18px;padding:16px 14px;box-shadow:var(--shadow);position:relative;transition:transform .08s}
+.mode:active{transform:scale(.98)}
+.mode .ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:18px;margin-bottom:10px}
+.mode .nm{font-size:15px;font-weight:800;letter-spacing:-.02em}
+.mode .ds{font-size:11.5px;color:var(--sub);margin-top:3px;line-height:1.45;letter-spacing:-.01em}
+.mode .am{font-size:13px;font-weight:800;margin-top:9px;color:var(--pri)}
+.mode .am.zero{color:var(--sub);font-weight:700}
+.mode .cnt{position:absolute;top:12px;right:12px;font-size:10px;font-weight:800;color:#fff;background:var(--orange);border-radius:999px;padding:2px 6px}
+.ic-b1{background:#E8F1FE;color:#1B64DA}
+.ic-b2{background:#E6F8F0;color:#00A65F}
+.ic-b3{background:#FFF1E0;color:#E77300}
+.ic-b4{background:#F3EBFF;color:#7A3DE0}
+
+/* ===== 발견 카드 ===== */
+.find{background:#fff;border-radius:18px;padding:16px 16px 14px;box-shadow:var(--shadow);margin-bottom:10px}
+.find-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.find .t{font-size:15px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+.find .s{font-size:12px;color:var(--sub);margin-top:4px;letter-spacing:-.01em}
+.find .a{font-size:16px;font-weight:900;color:var(--pri);white-space:nowrap;letter-spacing:-.03em;text-align:right}
+.find .a small{font-size:11px;font-weight:700;color:var(--sub);display:block;margin-top:2px;letter-spacing:0}
+.grade{display:inline-block;font-size:10.5px;font-weight:800;border-radius:6px;padding:2px 6px;margin-top:8px;margin-right:4px}
+.g-high{background:#E6F8F0;color:#00915A}
+.g-mid{background:#E8F1FE;color:#1B64DA}
+.g-low{background:#FFF1E0;color:#C86A00}
+.g-link{background:#F2F4F6;color:#6B7684}
+
+/* 가이드(잠금) */
+.guide{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px;position:relative}
+.guide h4{margin:0 0 6px;font-size:12px;color:var(--sub);font-weight:800;letter-spacing:-.01em}
+.guide ol{counter-reset:st}
+.guide ol li{position:relative;padding-left:22px;font-size:13.5px;color:var(--tx2);line-height:1.6;margin-bottom:5px}
+.guide ol li::before{
+  counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;
+  width:16px;height:16px;border-radius:50%;background:#E8F1FE;color:#1B64DA;
+  font-size:10px;font-weight:800;display:grid;place-items:center;
+}
+.guide .docs{font-size:12.5px;color:var(--tx2);line-height:1.65}
+.guide .script{
+  margin-top:8px;background:#F7F8FA;border:1px solid var(--line);border-radius:12px;padding:11px 12px;
+  font-size:12.5px;color:var(--tx2);line-height:1.6;white-space:pre-wrap;word-break:keep-all;
+}
+.copy{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;color:var(--pri);
+  background:#E8F1FE;border-radius:8px;padding:5px 9px;margin-top:8px}
+.guide.lock{max-height:164px;overflow:hidden}
+.guide.lock .inner{filter:blur(3.4px);opacity:.55;user-select:none;pointer-events:none}
+.guide.lock .lock-ph i{display:block;height:11px;border-radius:6px;background:#DFE5EC;margin:0 0 11px}
+.lockbar{position:absolute;left:0;right:0;bottom:0;padding:26px 0 6px;text-align:center;
+  background:linear-gradient(to bottom,rgba(255,255,255,0) 0%,#fff 46%)}
+.lockbar .lk{font-size:12.5px;font-weight:800;color:var(--tx);display:flex;align-items:center;justify-content:center;gap:5px}
+.lockbar .lk svg{width:14px;height:14px;stroke:var(--tx);fill:none}
+.lockbar .sub{font-size:11px;color:var(--sub);margin-top:2px}
+
+/* 체크리스트 */
+.chk-list{margin-top:6px}
+.chkline{display:flex;gap:9px;align-items:flex-start;width:100%;padding:7px 0;font-size:13px;color:var(--tx2);line-height:1.5}
+.chkline .bx{flex:none;width:19px;height:19px;border-radius:6px;border:1.5px solid #C9D2DC;display:grid;place-items:center;margin-top:1px}
+.chkline .bx svg{width:12px;height:12px;stroke:#fff;stroke-width:3;fill:none;opacity:0}
+.chkline.on .bx{background:var(--green);border-color:var(--green)}
+.chkline.on .bx svg{opacity:1}
+.chkline.on{color:#9AA3AE;text-decoration:line-through}
+
+/* ===== 공식 창구 링크 ===== */
+.linkrow{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:#fff;border-radius:16px;padding:14px 16px;box-shadow:var(--shadow);margin-bottom:9px}
+.linkrow .l{min-width:0}
+.linkrow .n{font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+.linkrow .d{font-size:11.5px;color:var(--sub);margin-top:2px;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.go{flex:none;font-size:12px;font-weight:800;color:var(--pri);background:#E8F1FE;border-radius:10px;padding:8px 11px}
+
+/* ===== 폼 ===== */
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;font-weight:800;color:var(--tx2);margin-bottom:7px;letter-spacing:-.01em}
+.inp{width:100%;height:52px;border-radius:14px;border:1.5px solid var(--line);background:#fff;
+  padding:0 15px;font-size:16px;font-weight:700;outline:none}
+.inp:focus{border-color:var(--pri);box-shadow:0 0 0 3px rgba(49,130,246,.12)}
+.inp::placeholder{font-weight:500;color:#B0B8C1}
+.inp-unit{position:relative}
+.inp-unit .u{position:absolute;right:15px;top:50%;transform:translateY(-50%);font-size:14px;font-weight:700;color:var(--sub)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1 1 auto;min-width:74px;height:46px;border-radius:12px;border:1.5px solid var(--line);
+  background:#fff;font-size:13.5px;font-weight:800;color:var(--tx2);letter-spacing:-.02em;text-align:center}
+.seg button.on{border-color:var(--pri);background:#E8F1FE;color:var(--pri-d)}
+
+/* ===== 위저드 ===== */
+.wiz{padding-top:6px}
+.wiz-bar{display:flex;gap:5px;margin:8px 0 26px}
+.wiz-bar i{flex:1;height:5px;border-radius:3px;background:#DDE1E6;transition:background .25s}
+.wiz-bar i.on{background:var(--pri)}
+.wiz-q{font-size:24px;font-weight:900;letter-spacing:-.045em;line-height:1.35;word-break:keep-all}
+.wiz-h{font-size:13px;color:var(--sub);margin-top:8px;line-height:1.55;word-break:keep-all}
+.wiz-opts{margin-top:24px;display:flex;flex-direction:column;gap:9px}
+.opt{width:100%;padding:17px 18px;border-radius:16px;background:#fff;border:1.5px solid var(--line);
+  font-size:16px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.opt.on{border-color:var(--pri);background:#E8F1FE;color:var(--pri-d)}
+.wiz-back{margin-top:22px;font-size:13px;font-weight:700;color:var(--sub)}
+.scan{padding:40px 0;text-align:center}
+.radar{width:132px;height:132px;margin:0 auto 22px;position:relative}
+.radar i{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(49,130,246,.35);animation:pulse 1.6s ease-out infinite}
+.radar i:nth-child(2){animation-delay:.45s}
+.radar i:nth-child(3){animation-delay:.9s}
+.radar .core{position:absolute;inset:0;display:grid;place-items:center;font-size:34px}
+@keyframes pulse{0%{transform:scale(.42);opacity:1}100%{transform:scale(1);opacity:0}}
+.scan .t{font-size:17px;font-weight:900;letter-spacing:-.03em}
+.scan .s{font-size:12.5px;color:var(--sub);margin-top:6px;height:18px}
+
+/* ===== 결과 ===== */
+.result-hero{text-align:center;padding:22px 0 6px}
+.result-hero .k{font-size:13px;font-weight:800;color:var(--sub)}
+.result-hero .v{font-size:42px;font-weight:900;letter-spacing:-.05em;margin-top:6px}
+.result-hero .v .won{font-size:22px;font-weight:800;margin-left:2px}
+.result-hero .n{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:800;color:var(--pri);background:#E8F1FE;border-radius:999px;padding:6px 12px}
+.bars{margin-top:18px}
+.bar-row{margin-bottom:12px}
+.bar-row .lb{display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;margin-bottom:6px;letter-spacing:-.01em}
+.bar-row .lb span:last-child{color:var(--pri)}
+.bar{height:8px;border-radius:4px;background:#EDF0F3;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#3182F6,#5AA3FF);width:0;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+
+/* 구독 행 */
+.sub-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line2)}
+.sub-row:last-child{border-bottom:0}
+.ck{width:22px;height:22px;flex:none;border-radius:7px;border:1.5px solid #C9D2DC;display:grid;place-items:center;background:#fff}
+.ck.on{background:var(--pri);border-color:var(--pri)}
+.ck svg{width:13px;height:13px;stroke:#fff;stroke-width:3;fill:none;opacity:0}
+.ck.on svg{opacity:1}
+.sub-row .nm{flex:1;font-size:14px;font-weight:700;min-width:0}
+.sub-row .pr{width:96px;flex:none}
+.sub-row .pr input{width:100%;text-align:right;border:0;background:#F7F8FA;border-radius:9px;height:34px;padding:0 9px;font-weight:800;font-size:13px;outline:none}
+.sub-row .pr input:focus{background:#E8F1FE}
+
+/* 시트 */
+.sheet-wrap{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.sheet-wrap .dim{position:absolute;inset:0;background:rgba(25,31,40,.5);opacity:0;transition:opacity .22s}
+.sheet-wrap.in .dim{opacity:1}
+.sheet{position:relative;width:100%;max-width:480px;background:#fff;border-radius:24px 24px 0 0;
+  padding:10px 20px calc(24px + var(--safe-b));max-height:88vh;overflow-y:auto;
+  transform:translateY(100%);transition:transform .26s cubic-bezier(.2,.8,.2,1)}
+.sheet-wrap.in .sheet{transform:none}
+.sheet .grip{width:38px;height:4px;border-radius:2px;background:#E5E8EB;margin:2px auto 14px}
+.sheet h3{margin:0 0 4px;font-size:19px;font-weight:900;letter-spacing:-.03em}
+.sheet p{margin:6px 0;font-size:13.5px;color:var(--tx2);line-height:1.6}
+.sheet .price{font-size:26px;font-weight:900;letter-spacing:-.04em;margin:10px 0 2px}
+.sheet .price small{font-size:13px;color:var(--sub);font-weight:700;text-decoration:line-through;margin-left:6px}
+.perk{display:flex;gap:9px;align-items:flex-start;padding:8px 0;font-size:13.5px;color:var(--tx2)}
+.perk i{flex:none;width:20px;height:20px;border-radius:50%;background:#E6F8F0;color:#00915A;display:grid;place-items:center;font-size:11px;font-weight:900;font-style:normal;margin-top:1px}
+
+/* 토스트 */
+#toast{position:fixed;left:50%;bottom:calc(112px + var(--safe-b));transform:translate(-50%,14px);
+  background:rgba(25,31,40,.94);color:#fff;font-size:13px;font-weight:700;padding:11px 18px;border-radius:999px;
+  opacity:0;pointer-events:none;transition:.24s;z-index:90;max-width:86vw;text-align:center;letter-spacing:-.01em}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 탭바 */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;margin:0 auto;max-width:480px;
+  background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line);
+  display:flex;padding:8px 6px calc(6px + var(--safe-b))}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 0;color:#9AA3AE;border-radius:12px}
+.tab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tab span{font-size:10.5px;font-weight:800;letter-spacing:-.02em}
+.tab[aria-selected="true"]{color:var(--pri)}
+
+/* 푸터 */
+.foot{padding:26px 4px 10px;text-align:center;color:#AEB6BF;font-size:11px;line-height:1.7}
+.foot b{color:#8B95A1}
+.disc{background:#fff;border-radius:14px;padding:13px 15px;font-size:11.5px;color:var(--sub);line-height:1.65;letter-spacing:-.01em}
+.disc b{color:var(--tx2)}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- 상단바 -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#FFF0B4"/><stop offset=".42" stop-color="#FFD24A"/><stop offset="1" stop-color="#EFA000"/>
+            </linearGradient>
+            <linearGradient id="eg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#FFFFFF"/><stop offset=".75" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFF0C8"/>
+            </linearGradient>
+          </defs>
+          <!-- 동전 몸통 -->
+          <circle cx="32" cy="32.8" r="27.6" fill="#D98A00" opacity=".25"/>
+          <circle cx="32" cy="31.8" r="27.6" fill="url(#cg)"/>
+          <circle cx="32" cy="31.8" r="23.8" fill="none" stroke="#FFF6D6" stroke-opacity=".62" stroke-width="1.25" stroke-dasharray="2.6 3.6"/>
+          <path d="M15 20.2c3-6.4 8.8-10.2 15.2-10.8" fill="none" stroke="#FFFDF0" stroke-opacity=".9" stroke-width="2.4" stroke-linecap="round"/>
+          <!-- 반짝이 (초록·금빛) -->
+          <path class="sp" d="M49.6 12.4l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1z" fill="#00C471"/>
+          <path class="sp sp2" d="M14.4 12.1l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="#FFC61E" stroke="#E39A00" stroke-width=".45"/>
+          <!-- 치켜올린 눈썹 -->
+          <path d="M17.7 20.6c3.1-4 7.7-4.7 11.3-2.2" fill="none" stroke="#8A5500" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M35.1 18.4c3.6-2.5 8.2-1.8 11.3 2.2" fill="none" stroke="#8A5500" stroke-width="2.4" stroke-linecap="round"/>
+          <!-- 놀란 두 눈: 왼쪽 $(달러) / 오른쪽 ✨ -->
+          <ellipse cx="23.7" cy="30.9" rx="6.3" ry="7.1" fill="url(#eg)" stroke="#D99700" stroke-width=".85"/>
+          <ellipse cx="40.5" cy="30.9" rx="6.3" ry="7.1" fill="url(#eg)" stroke="#D99700" stroke-width=".85"/>
+          <path d="M24.1 26.4v9.1M26.8 28c0-1.15-1.25-1.75-2.7-1.75s-2.7.65-2.7 1.8 1.15 1.55 2.7 1.95 2.7.85 2.7 2.05-1.25 1.8-2.7 1.8-2.7-.65-2.7-1.8"
+            fill="none" stroke="#0B8A57" stroke-width="1.7" stroke-linecap="round"/>
+          <path d="M40.5 25.4l1.55 3.25 3.25 1.55-3.25 1.55-1.55 3.25-1.55-3.25-3.25-1.55 3.25-1.55z" fill="#FFB300" stroke="#E08A00" stroke-width=".6" stroke-linejoin="round"/>
+          <circle cx="38.9" cy="28.2" r=".95" fill="#fff" opacity=".95"/>
+          <!-- 볼터치 -->
+          <ellipse cx="15.6" cy="38.4" rx="3.6" ry="2.3" fill="#FF8A5B" opacity=".36"/>
+          <ellipse cx="48.6" cy="38.4" rx="3.6" ry="2.3" fill="#FF8A5B" opacity=".36"/>
+          <!-- 동그란 입 -->
+          <ellipse cx="32.1" cy="45.2" rx="6.1" ry="6.9" fill="#7A4A12"/>
+          <ellipse cx="32.1" cy="48.2" rx="3.4" ry="2.8" fill="#FF8A7A" opacity=".92"/>
+          <circle cx="32" cy="31.8" r="27.6" fill="none" stroke="#E09000" stroke-width="1.4" opacity=".5"/>
+        </svg>
+      </span>
+      <span class="logo">어<span class="qm">?</span> <em>내돈</em><span class="qm">!</span></span>
+      <span class="badge">BETA</span>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="setBtn" aria-label="설정">
+        <svg viewBox="0 0 24 24" stroke-width="1.9" stroke-linecap="round">
+          <circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.11a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.11A1.7 1.7 0 0 0 4.6 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 8.96 4.6 1.7 1.7 0 0 0 10 3.04V3a2 2 0 1 1 4 0v.11a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9.1v.11A1.7 1.7 0 0 0 20.96 10H21a2 2 0 1 1 0 4h-.11A1.7 1.7 0 0 0 19.4 15z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+  <div class="tagline"><b>까먹고 있던 숨은 돈</b>, 결제 순간 자동 픽업!</div>
+
+  <main id="main">
+
+    <!-- ============ 홈 ============ -->
+    <section class="view active" id="view-home">
+      <div class="hero">
+        <div class="lab">지금까지 찾은 숨은 돈 <span class="live"><i></i>자동 수집</span></div>
+        <div class="amount num"><span id="homeTotal">0</span><span class="won">원</span></div>
+        <div class="meta">
+          <span class="pill num" id="homeCount">총 0건 발견</span>
+          <span class="pill num hidden" id="homeFeed">알림 0건 픽업</span>
+        </div>
+        <button class="cta" id="startBtn">
+          <span id="startLabel">30초 진단 시작하기</span><span>→</span>
+        </button>
+      </div>
+
+      <div class="hint term-hint"><span class="q">?</span><span>점선 밑줄이 있는 말은 눌러서 뜻을 볼 수 있어요 · <button id="termsLink" style="font-weight:800;color:var(--pri)">용어 풀이</button></span></div>
+
+      <!-- 실시간 결제·알림 피드 -->
+      <div class="sec-title">실시간 결제 자동 픽업 <span class="mini on" id="autoState">수집 대기</span></div>
+      <div class="feed-card">
+        <div class="feed-head">
+          <div class="t"><span class="dot"></span>결제 알림만 켜두면 <span class="term" data-term="자동 픽업">자동 픽업</span></div>
+          <button class="mini" id="feedAllBtn">전체 보기</button>
+        </div>
+        <div class="feed-body">
+          <textarea class="paste" id="pasteBox" rows="2" placeholder="카드·은행·통신사 알림 문구를 붙여넣어 보세요. 예) [신한카드] 넷플릭스 13,500원 승인"></textarea>
+          <div class="chips">
+            <button class="chip" data-sample="rent">월세 30만 원 이체</button>
+            <button class="chip" data-sample="ott">OTT 자동결제</button>
+            <button class="chip" data-sample="telecom">통신요금 납부</button>
+            <button class="chip" data-sample="medical">병원비 결제</button>
+            <button class="chip add" data-sample="all">샘플 4개 한 번에</button>
+          </div>
+          <div class="feed-list" id="feedList"></div>
+          <div class="pickup-note">
+            <span class="ic">🤖</span>
+            <span class="tx">지금은 <b>붙여넣기·샘플</b>로 동작해요. 정식 안드로이드 앱에서는 <b>알림 접근 권한</b>을 허용하면 결제 알림이 뜨는 순간 백그라운드에서 자동으로 받아 적어요.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-title">4가지로 나눠서 찾아요</div>
+      <div class="modes">
+        <button class="mode" data-go="blind">
+          <div class="ic ic-b1">👁</div>
+          <div class="nm">눈먼돈</div>
+          <div class="ds">월세·세금·건보료<br>돌려받을 돈</div>
+          <div class="am num" data-am="blind">0원</div>
+        </button>
+        <button class="mode" data-go="unknown">
+          <div class="ic ic-b2">🔍</div>
+          <div class="nm">모르는돈</div>
+          <div class="ds">휴면계좌·카드포인트<br>숨은보험금</div>
+          <div class="am num" data-am="unknown">0원</div>
+        </button>
+        <button class="mode" data-go="leak">
+          <div class="ic ic-b3">💧</div>
+          <div class="nm">새는돈</div>
+          <div class="ds">약정만료·구독<br>매달 새는 돈</div>
+          <div class="am num" data-am="leak">0원</div>
+        </button>
+        <button class="mode" data-go="coin">
+          <div class="ic ic-b4">🪙</div>
+          <div class="nm">푼돈</div>
+          <div class="ds">실손보험 청구<br>앱테크 현금화</div>
+          <div class="am num" data-am="coin">0원</div>
+        </button>
+      </div>
+
+      <div class="sec-title">내 발견 내역 <small id="findCountSmall">0건</small></div>
+      <div id="homeFinds"></div>
+
+      <div class="mt24"></div>
+      <div class="disc"><b>어? 내돈!</b>는 결제·이체 내역과 입력한 조건으로 <b>돌려받거나 아낄 수 있는 돈</b>을 계산해 주는 정보 안내 서비스입니다. 실제 지급 여부·금액은 각 기관 심사로 결정되고, 예상 금액과 다를 수 있습니다.</div>
+      <div class="foot"><b>어? 내돈!</b> · 결제 알림 자동 픽업 스캐너<br>정부·공공기관·금융회사와 무관한 민간 서비스입니다.<br>
+        <button id="footTerms" style="color:#8B95A1;text-decoration:underline;font-size:11px;margin-top:8px">용어 풀이 표시 켜기 / 끄기</button></div>
+    </section>
+
+    <!-- ============ 피드 전체 ============ -->
+    <section class="view" id="view-feed">
+      <div class="sec-title" style="padding-top:6px">결제 알림 피드 <small id="feedCountSmall">0건</small></div>
+      <div class="feed-card">
+        <div class="feed-body" style="padding-top:16px">
+          <textarea class="paste" id="pasteBox2" rows="2" placeholder="알림 문구를 붙여넣으면 바로 분류해요"></textarea>
+          <div class="chips">
+            <button class="chip" data-sample="rent">월세 30만 원 이체</button>
+            <button class="chip" data-sample="ott">OTT 자동결제</button>
+            <button class="chip" data-sample="telecom">통신요금 납부</button>
+            <button class="chip" data-sample="medical">병원비 결제</button>
+            <button class="chip" data-sample="all">샘플 4개</button>
+          </div>
+          <div class="feed-list" id="feedList2"></div>
+        </div>
+      </div>
+      <div class="sec-title">어떻게 자동으로 잡아내나요</div>
+      <div class="card">
+        <div class="perk"><i>1</i><span><b>결제 알림을 받아요</b><br><span class="est">카드 승인, 계좌 이체, 자동결제, 통신요금 납부 안내 문자·푸시</span></span></div>
+        <div class="perk"><i>2</i><span><b>결제처와 금액을 읽어요</b><br><span class="est">임대인·OTT·통신사·병원처럼 숨은 돈과 연결되는 결제만 골라내요</span></span></div>
+        <div class="perk"><i>3</i><span><b>돌려받을 돈으로 계산해요</b><br><span class="est">월세는 세액공제 17%, 통신은 선택약정 25%, 구독은 12개월치처럼 바로 환산해요</span></span></div>
+        <div class="perk"><i>4</i><span><b>신청만 남아요</b><br><span class="est">어디에 무엇을 내면 되는지는 아래 청구 가이드에 정리돼 있어요</span></span></div>
+        <div class="pickup-note mt12">
+          <span class="ic">🔒</span>
+          <span class="tx"><b>알림 내용은 기기 밖으로 나가지 않아요.</b> 결제처·금액만 기기 안에서 분류하고, 계좌 비밀번호·카드번호 전체는 저장하지 않아요.</span>
+        </div>
+      </div>
+      <div class="mt16"></div>
+      <div class="disc">정식 앱(안드로이드)은 알림 접근 권한으로 백그라운드 수집을 하고, iOS는 애플 정책상 알림 자동 수집이 제한돼 문자 공유·붙여넣기 방식으로 동작합니다.</div>
+    </section>
+
+    <!-- ============ 눈먼돈 ============ -->
+    <section class="view" id="view-blind">
+      <div class="sec-title" style="padding-top:6px">눈먼돈 <small>이미 낸 돈 중 돌려받을 것</small></div>
+      <div id="blindFinds"></div>
+      <div class="sec-title">공식 조회 창구 <small>무료</small></div>
+      <div id="blindLinks"></div>
+      <div class="mt16"></div>
+      <div class="disc">월세 세액공제는 <b>5년까지 소급(경정청구)</b>이 가능하지만, 이미 지난 연도는 신고 기한이 지나면 받을 수 없습니다. 금액은 결제 내역·입력값 기준 추정치입니다.</div>
+    </section>
+
+    <!-- ============ 모르는돈 ============ -->
+    <section class="view" id="view-unknown">
+      <div class="sec-title" style="padding-top:6px">모르는돈 <small>잊고 있던 계좌·카드·보험</small></div>
+      <div class="card">
+        <div style="font-size:14.5px;font-weight:800;letter-spacing:-.02em;margin-bottom:4px">잠자는 돈 시뮬레이터</div>
+        <div class="est" style="margin-bottom:14px">몇 개만 골라 주세요. 실제 조회는 아래 공식 창구에서 무료로 됩니다.</div>
+        <div class="field">
+          <label>지금까지 써 본 은행이 몇 개인가요?</label>
+          <div class="seg" data-seg="banks">
+            <button data-v="1">1개</button><button data-v="2">2개</button>
+            <button data-v="3">3~4개</button><button data-v="5">5개 이상</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>갖고 있는 신용·체크카드가 몇 장인가요?</label>
+          <div class="seg" data-seg="cards">
+            <button data-v="1">1장</button><button data-v="2">2장</button>
+            <button data-v="3">3장</button><button data-v="5">4장 이상</button>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label>가입한 보험이 있나요?</label>
+          <div class="seg" data-seg="ins">
+            <button data-v="yes">있다</button><button data-v="no">없다</button><button data-v="unknown">모르겠다</button>
+          </div>
+        </div>
+      </div>
+      <div id="unknownFinds" class="mt16"></div>
+      <div class="sec-title">공식 조회 창구 <small>1탭 바로가기</small></div>
+      <div id="unknownLinks"></div>
+      <div class="mt16"></div>
+      <div class="disc">위 링크는 모두 <b>정부·금융협회가 직접 운영하는 무료 조회 창구</b>입니다. 문자로 온 링크는 누르지 말고 주소를 직접 입력하세요.</div>
+    </section>
+
+    <!-- ============ 새는돈 ============ -->
+    <section class="view" id="view-leak">
+      <div class="sec-title" style="padding-top:6px">새는돈 <small>매달 조용히 나가는 돈</small></div>
+      <div class="card">
+        <div style="font-size:14.5px;font-weight:800;letter-spacing:-.02em;margin-bottom:12px">휴대폰 요금 진단</div>
+        <div class="field">
+          <label>한 달 휴대폰 요금</label>
+          <div class="inp-unit"><input class="inp num" id="feeInput" inputmode="numeric" placeholder="예: 65000"><span class="u">원</span></div>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label><span class="term" data-term="선택약정">선택약정</span> 25% 할인을 받고 있나요?</label>
+          <div class="seg" data-seg="contract">
+            <button data-v="yes">받고 있어요</button><button data-v="no">안 받아요</button><button data-v="unknown">모르겠어요</button>
+          </div>
+        </div>
+      </div>
+      <div class="sec-title">안 쓰는데 결제되는 구독 <small>골라주세요</small></div>
+      <div class="card" id="subList"></div>
+      <div class="sec-title">카드 연회비</div>
+      <div class="card">
+        <div class="field" style="margin-bottom:0">
+          <label>1년에 한 번도 안 쓴 카드의 연회비</label>
+          <div class="inp-unit"><input class="inp num" id="feeCardInput" inputmode="numeric" placeholder="예: 20000"><span class="u">원</span></div>
+          <div class="est mt8">6개월 이상 쓰지 않은 카드는 연회비 환불이 가능한 경우가 많아요.</div>
+        </div>
+      </div>
+      <div id="leakFinds" class="mt16"></div>
+      <div class="sec-title">공식 창구</div>
+      <div id="leakLinks"></div>
+      <div class="mt16"></div>
+      <div class="disc">선택약정은 <b>가입 시점부터 12·24개월</b>만 25% 할인이 적용됩니다. 만료 후 자동으로 끊기니 만료일을 확인해 다시 거는 것만으로 연 20만 원 안팎이 줄어듭니다.</div>
+    </section>
+
+    <!-- ============ 푼돈 ============ -->
+    <section class="view" id="view-coin">
+      <div class="sec-title" style="padding-top:6px">푼돈 <small>실손보험 청구·앱테크</small></div>
+      <div class="card">
+        <div style="font-size:14.5px;font-weight:800;letter-spacing:-.02em;margin-bottom:4px"><span class="term" data-term="실손보험">실손보험</span> 청구 누락 찾기</div>
+        <div class="est" style="margin-bottom:12px">병원비는 3년 안에 청구하면 돌려받을 수 있어요. 안 낸 영수증만 모아도 꽤 큽니다.</div>
+        <div class="field" style="margin-bottom:0">
+          <label>최근 3년 병원비 중 청구 안 한 금액</label>
+          <div class="inp-unit"><input class="inp num" id="medInput" inputmode="numeric" placeholder="예: 450000"><span class="u">원</span></div>
+        </div>
+        <div class="est mt8" id="medOut">금액을 넣으면 예상 환급액을 계산해요</div>
+      </div>
+      <div class="card mt12">
+        <div style="font-size:14.5px;font-weight:800;letter-spacing:-.02em;margin-bottom:4px">하루 걸음으로 버는 돈</div>
+        <div class="field" style="margin-top:12px;margin-bottom:0">
+          <label>하루 평균 걸음 수</label>
+          <div class="seg" data-seg="steps">
+            <button data-v="3000">3천</button><button data-v="5000">5천</button>
+            <button data-v="8000">8천</button><button data-v="12000">1.2만</button>
+          </div>
+        </div>
+        <div class="est mt12" id="stepsOut">걸음 수를 골라 주세요</div>
+      </div>
+      <div id="coinFinds" class="mt16"></div>
+      <div class="sec-title">현금화 루트</div>
+      <div id="coinRoutes"></div>
+      <div class="mt16"></div>
+      <div class="disc">푼돈 루트는 <b>가입·인증이 필요</b>하고 앱마다 지급 조건이 자주 바뀝니다. 하루 5분 이상 쓰지 않는 것을 원칙으로 두세요.</div>
+    </section>
+
+    <!-- ============ 용어 풀이 ============ -->
+    <section class="view" id="view-terms">
+      <div class="sec-title" style="padding-top:6px">쉬운 용어 풀이 <small>어려운 말 사전</small></div>
+      <div class="card" style="margin-bottom:10px;padding:14px 16px">
+        <div class="set-row" style="padding:0;border:0">
+          <div class="grow"><div class="n">용어 풀이 표시</div><div class="d">본문 단어에 점선 밑줄을 붙일지 정해요</div></div>
+          <button class="switch on" id="termsSwitch" role="switch" aria-checked="true" aria-label="용어 풀이 표시"><i></i></button>
+        </div>
+      </div>
+      <div class="disc" style="margin-bottom:6px">세금·금융 서류에 나오는 어려운 말을 <b>일상어</b>로 풀었어요. 한자·영어는 뜻을 함께 적었습니다. 본문에서 <b>점선 밑줄</b>이 있는 말은 눌러서 바로 뜻을 볼 수 있고, 위 스위치를 끄면 밑줄이 사라져요.</div>
+      <div id="termsBody"></div>
+      <div class="mt16"></div>
+      <div class="disc">이 풀이는 일반적인 안내이며, 개별 계약·법령에 따라 뜻이 달라질 수 있습니다. 실제 판단이 필요하면 해당 기관(국세상담센터 126, 금융감독원 1332)에 확인하세요.</div>
+      <div style="height:14px"></div>
+    </section>
+
+    <!-- ============ 진단 ============ -->
+    <section class="view" id="view-wiz">
+      <div class="wiz">
+        <div class="wiz-bar" id="wizBar"></div>
+        <div id="wizBody"></div>
+      </div>
+    </section>
+
+    <!-- ============ 결과 ============ -->
+    <section class="view" id="view-result">
+      <div class="result-hero">
+        <div class="k">예상 숨은 돈</div>
+        <div class="v num"><span id="resTotal">0</span><span class="won">원</span></div>
+        <div class="n num" id="resCount">총 0건 발견</div>
+      </div>
+      <div class="card mt12">
+        <div style="font-size:13px;font-weight:800;color:var(--sub);margin-bottom:4px">항목별 비중</div>
+        <div class="bars" id="resBars"></div>
+      </div>
+      <div class="mt16">
+        <button class="btn btn-pri" id="resUnlock">전체 청구 가이드 열기 · 2,900원</button>
+      </div>
+      <div class="sec-title">발견 항목 <small>눌러서 자세히</small></div>
+      <div id="resFinds"></div>
+      <div class="mt16"></div>
+      <div class="disc">이 결과는 결제 내역과 입력한 조건으로 계산한 <b>예상치</b>입니다. 실제 환급은 각 기관 심사와 개인별 소득·납부 내역에 따라 달라집니다.</div>
+      <div style="height:14px"></div>
+    </section>
+
+  </main>
+
+  <!-- 탭바 -->
+  <nav class="tabbar" role="tablist">
+    <button class="tab" role="tab" data-go="home" aria-selected="true">
+      <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/></svg><span>홈</span>
+    </button>
+    <button class="tab" role="tab" data-go="blind" aria-selected="false">
+      <svg viewBox="0 0 24 24"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg><span>눈먼돈</span>
+    </button>
+    <button class="tab" role="tab" data-go="unknown" aria-selected="false">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span>모르는돈</span>
+    </button>
+    <button class="tab" role="tab" data-go="leak" aria-selected="false">
+      <svg viewBox="0 0 24 24"><path d="M12 3.5c3.2 4 6 7.2 6 10.3a6 6 0 0 1-12 0c0-3.1 2.8-6.3 6-10.3z"/></svg><span>새는돈</span>
+    </button>
+    <button class="tab" role="tab" data-go="coin" aria-selected="false">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M14.6 9.2c-.6-.7-1.6-1-2.6-1-1.4 0-2.4.7-2.4 1.7 0 2.4 5.2 1.2 5.2 3.7 0 1.1-1.1 1.9-2.8 1.9-1.1 0-2.1-.4-2.8-1.2"/><path d="M12 6.4v11.2"/></svg><span>푼돈</span>
+    </button>
+  </nav>
+
+<div class="sheet-wrap hidden" id="sheetWrap" aria-hidden="true">
+  <div class="dim" data-close="1"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+</div>
+<div id="toast"></div>
+
+</div>
+
+<script>
+/* =====================================================================
+   어? 내돈! — 단일 파일 모바일 웹앱 (MVP)
+   · 외부 라이브러리 0개. 인터넷 없이도 전부 동작합니다.
+   · 판매 전 CONFIG.PAYMENT_URL 만 바꾸면 결제 연결 완료.
+   ===================================================================== */
+const CONFIG = {
+  /* 판매 페이지: 구글폼 신청서 (우리은행 계좌이체 → 메일로 해제 코드 발송) */
+  PAYMENT_URL: "https://docs.google.com/forms/d/e/1FAIpQLSej_XivNUT7_C5p2ZdyJMiBGwKP_pzWHMkz0ix2C0HIoMualg/viewform",
+  PRICE: 2900,
+  UNLOCK_KEY: "donchajum.unlock.v1",
+  UNLOCK_HASH: "5bcc4188cd03f255d8fcea8e91f654a8a7a42a5f814515980535ed3b15e27279"  /* 해제 코드의 SHA-256 (코드 원문은 파일에 두지 않음) */
+};
+
+/* ---------------- 유틸 ---------------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const won = n => Math.round(n).toLocaleString('ko-KR');
+const wonTxt = n => won(n) + '원';
+const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
+const n = v => Number(String(v == null ? '' : v).replace(/[^0-9]/g, '')) || 0;
+const esc = s => String(s == null ? '' : s)
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/\n/g, ' ');
+
+/* =====================================================================
+   쉬운 용어 풀이 (법률·세무·금융 용어를 일상어로)
+   ===================================================================== */
+const TERMS = [
+  /* 앱 4분류 */
+  { w:'눈먼돈', g:'앱 4분류 용어', inline:false, o:'순우리말: 눈 + 멀다(보이지 않다) + 돈',
+    d:'이미 냈는데 돌려받지 못한 돈. 월세 세액공제·세금 환급·건보료 정산처럼 "내가 낸 돈인데 미처 못 본" 돈이에요.' },
+  { w:'모르는돈', g:'앱 4분류 용어', inline:false, o:'순우리말: 모르다(알지 못하다) + 돈',
+    d:'내가 가진 줄도 모르고 있던 돈. 잠자는 계좌·휴면예금·카드포인트·숨은보험금이 여기에 들어요.' },
+  { w:'새는돈', g:'앱 4분류 용어', inline:false, o:'순우리말: 새다(틈으로 빠져나가다) + 돈',
+    d:'매달 조용히 빠져나가는 돈. 통신 약정 만료 후 할인 끊김·안 쓰는 구독·연회비가 대표적이에요.' },
+  { w:'푼돈', g:'앱 4분류 용어', inline:false, o:'푼 = 예전의 아주 작은 돈 단위 (1푼은 0.1전)',
+    d:'작지만 실제 현금으로 바꿀 수 있는 돈. 실손보험 청구 누락·만보기·설문 같은 앱테크가 여기에 들어요.' },
+
+  /* 세금·환급 */
+  { w:'경정청구', g:'세금·환급', inline:true, o:'更正請求 (고칠 경 · 바를 정 · 청할 청 · 구할 구)',
+    d:'이미 낸 세금을 다시 계산해서 "더 낸 만큼 돌려주세요"라고 국세청에 요청하는 것. 보통 5년 안에 낸 세금까지 되돌릴 수 있어요.' },
+  { w:'세액공제', g:'세금·환급', inline:true, o:'稅額控除 (세금 세 · 액수 액 · 덜 공 · 덜 제)',
+    d:'내야 할 세금에서 정해진 금액을 그대로 빼주는 것. 월세 세액공제 17%면 100만 원당 17만 원이 세금에서 줄어요.' },
+  { w:'소득공제', g:'세금·환급', inline:false, o:'所得控除 (얻을 소 · 얻을 득 · 덜 공 · 덜 제)',
+    d:'세금을 매기는 기준이 되는 소득 자체를 줄여서, 세금이 적게 나오게 하는 것.' },
+  { w:'연말정산', g:'세금·환급', inline:true, o:'年末精算 (해 년 · 끝 말 · 정할 정 · 셈 산)',
+    d:'1년 동안 회사가 미리 뗀 세금을 다시 계산해서, 더 낸 만큼 돌려받거나 덜 낸 만큼 더 내는 것.' },
+  { w:'원천징수', g:'세금·환급', inline:true, o:'源泉徵收 (근원 원 · 샘 천 · 부를 징 · 거둘 수)',
+    d:'월급을 줄 때 회사가 세금을 미리 떼어 국가에 대신 내는 것.' },
+  { w:'종합소득세', g:'세금·환급', inline:true, o:'綜合所得稅 (모을 종 · 합할 합 · 얻을 소 · 얻을 득 · 세금 세)',
+    d:'1년 동안 번 소득(월급·사업·이자 등)을 모두 합쳐서 내는 세금. 매년 5월에 신고해요.' },
+  { w:'환급', g:'세금·환급', inline:true, o:'還給 (돌아올 환 · 줄 급)',
+    d:'더 냈거나 잘못 낸 돈을 돌려받는 것.' },
+  { w:'미환급금', g:'세금·환급', inline:true, o:'未還給金 (아닐 미 · 돌아올 환 · 줄 급 · 돈 금)',
+    d:'아직 찾아가지 않아 기관에 남아 있는 돈.' },
+  { w:'과오납', g:'세금·환급', inline:false, o:'過誤納 (지날 과 · 그르칠 오 · 낼 납)',
+    d:'요금·세금을 잘못 계산해 실제보다 더 낸 것.' },
+  { w:'소멸시효', g:'세금·환급', inline:true, o:'消滅時效 (사라질 소 · 없어질 멸 · 때 시 · 본받을 효)',
+    d:'돈을 받을 권리가 사라지기까지 정해진 기간. 지나면 청구할 수 없어요(예금 5년, 보험금 3년).' },
+  { w:'원천징수영수증', g:'세금·환급', inline:false, o:'源泉徵收領收證',
+    d:'회사가 월급에서 뗀 세금 내역을 적어 준 서류. 이직·퇴사 후 정산에 꼭 필요해요.' },
+  { w:'지급명세서', g:'세금·환급', inline:false, o:'支給明細書 (줄 지 · 줄 급 · 밝을 명 · 가늘 세 · 글 서)',
+    d:'회사가 국세청에 보고한 급여·세금 기록. 내 소득이 빠짐없이 잡혔는지 확인할 때 봐요.' },
+  { w:'소득금액증명원', g:'세금·환급', inline:false, o:'所得金額證明願',
+    d:'1년 소득을 국세청이 증명해 주는 서류. 지원금·대출 신청에 자주 필요해요.' },
+  { w:'공동인증서', g:'세금·환급', inline:false, o:'共同認證書',
+    d:'은행·정부 사이트에서 "내가 맞다"고 증명하는 전자 서명 파일(예전 공인인증서).' },
+  { w:'간편인증', g:'세금·환급', inline:false, o:'簡便認證 (간단할 간 · 편할 편)',
+    d:'카카오·토스·통신사 앱으로 비밀번호 대신 본인 확인을 하는 방식.' },
+  { w:'홈택스', g:'세금·환급', inline:true, o:'Hometax (home 집 + tax 세금)',
+    d:'국세청의 세금 신고·조회 사이트. 환급금 조회와 경정청구를 여기서 해요.' },
+
+  /* 통신·구독 */
+  { w:'선택약정', g:'통신·구독', inline:true, o:'選擇約定 (가릴 선 · 택할 택 · 맺을 약 · 정할 정)',
+    d:'통신사와 "이 기간(12·24개월) 동안 이 요금제를 쓰겠다"고 약속하고 요금 25%를 할인받는 제도. 만료되면 자동으로 끊겨요.' },
+  { w:'위약금', g:'통신·구독', inline:true, o:'違約金 (어길 위 · 맺을 약 · 돈 금)',
+    d:'약속(계약)을 중간에 어기면 물어내는 돈. 선택약정 재약정에는 위약금이 없어요.' },
+  { w:'부가서비스', g:'통신·구독', inline:true, o:'附加서비스 (붙을 부 · 더할 가)',
+    d:'요금제에 따로 붙여 신청한 유료 서비스(벨소리·안심보험 등). 안 쓰면 매달 돈이 새요.' },
+  { w:'OTT', g:'통신·구독', inline:true, o:'Over The Top (인터넷 위로 넘어온 방송)',
+    d:'인터넷으로 영상·드라마를 보는 구독 서비스. 넷플릭스·티빙·웨이브·유튜브 프리미엄 등.' },
+  { w:'자동결제', g:'통신·구독', inline:true, o:'自動決濟 (스스로 자 · 움직일 동)',
+    d:'약속한 날에 카드·계좌에서 자동으로 빠져나가는 결제. 쓰지 않아도 계속 나가요.' },
+  { w:'구독', g:'통신·구독', inline:false, o:'subscription (아래에 적다 → 정기 구독)',
+    d:'정해진 기간마다 돈을 내고 계속 쓰는 방식.' },
+  { w:'해지', g:'통신·구독', inline:false, o:'解止 (풀 해 · 그칠 지)',
+    d:'계약을 끝내는 것. 앱을 지우는 것과 달리, 해지를 눌러야 결제가 멈춰요.' },
+  { w:'멤버십', g:'통신·구독', inline:false, o:'membership (회원 자격)',
+    d:'정기 회비를 내고 혜택을 받는 회원제. 쿠팡 와우·배민클럽 등.' },
+
+  /* 금융·보험 */
+  { w:'휴면예금', g:'금융·보험', inline:true, o:'休眠預金 (잠잘 휴 · 잘 면 · 예금 예 · 돈 금)',
+    d:'오랫동안 거래가 없어 잠들어 있는 예금. 소멸시효가 지나면 서민금융진흥원으로 넘어가요.' },
+  { w:'숨은보험금', g:'금융·보험', inline:true, o:'숨은 + 保險金 (지킬 보 · 험할 험 · 돈 금)',
+    d:'보험금을 받을 일이 생겼는데 청구하지 않아 보험사에 남아 있는 돈.' },
+  { w:'실손보험', g:'금융·보험', inline:true, o:'實損保險 (실제 실 · 손해 손 · 지킬 보 · 험할 험)',
+    d:'병원비 중 내가 실제로 낸 돈의 일부를 돌려받는 보험. 3년 안에 청구할 수 있어요.' },
+  { w:'자기부담금', g:'금융·보험', inline:true, o:'自己負擔金 (스스로 자 · 자기 기 · 질 부 · 짐 담 · 돈 금)',
+    d:'병원비 중 내가 꼭 내야 하는 몫(보통 20%). 나머지를 실손보험에서 돌려받아요.' },
+  { w:'연회비', g:'금융·보험', inline:true, o:'年會費 (해 년 · 모일 회 · 쓸 비)',
+    d:'카드를 1년 쓰는 대가로 내는 돈. 6개월 이상 안 쓴 카드는 돌려받을 수 있는 경우가 많아요.' },
+  { w:'카드포인트', g:'금융·보험', inline:true, o:'card point (point = 점수)',
+    d:'카드를 쓸 때 쌓여서 현금처럼 바꿀 수 있는 점수. 소멸되기 전에 계좌로 받으세요.' },
+  { w:'어카운트인포', g:'금융·보험', inline:true, o:'Account Info (account 계좌 + info 정보)',
+    d:'내 명의의 모든 계좌를 한 번에 보여주는 금융결제원 서비스. 잠자는 계좌를 찾을 때 써요.' },
+  { w:'내보험찾아줌', g:'금융·보험', inline:true, o:'내 + 保險 (지킬 보 · 험할 험)',
+    d:'내가 가입한 보험과 숨은보험금을 한 번에 조회하는 서비스(보험협회 운영).' },
+  { w:'보조금24', g:'금융·보험', inline:false, o:'補助金 (도울 보 · 도울 조 · 돈 금)',
+    d:'정부·지자체가 주는 지원금을 한 번에 확인하는 서비스. 정부24에서 열어요.' },
+
+  /* 돈 찾기·앱 */
+  { w:'자동 픽업', g:'돈 찾기·앱', inline:true, o:'pick up (집어 올리다)',
+    d:'결제 알림이 뜨는 순간 앱이 자동으로 받아 적는 것. 사람이 입력하지 않아도 돼요.' },
+  { w:'NotificationListenerService', g:'돈 찾기·앱', inline:true, o:'notification(알림) + listener(듣는 것) + service(기능)',
+    d:'안드로이드에서 앱이 휴대폰 알림을 읽을 수 있게 해 주는 기능. 정식 앱에서 이 권한으로 결제 알림을 자동 수집해요.' },
+  { w:'앱테크', g:'돈 찾기·앱', inline:true, o:'app(앱) + tech(기술)',
+    d:'앱으로 소소하게 돈을 버는 활동. 만보기·설문·리워드 앱 등.' },
+  { w:'리워드', g:'돈 찾기·앱', inline:true, o:'reward (보상)',
+    d:'참여한 대가로 주는 돈이나 포인트.' },
+  { w:'현금화', g:'돈 찾기·앱', inline:true, o:'現金化 (나타날 현 · 쇠 금 · 될 화)',
+    d:'포인트·물건을 현금으로 바꾸는 것.' },
+  { w:'만보기', g:'돈 찾기·앱', inline:false, o:'萬步機 (일만 만 · 걸음 보 · 틀 기)',
+    d:'걸음 수를 세어 주는 기능. 앱마다 걸음당 보상이 달라요.' },
+
+  /* 기호·단위 */
+  { w:'%', g:'기호·단위', inline:false, o:'percent (퍼센트) = per(마다) + cent(100)',
+    d:'100을 기준으로 얼마인지 나타내는 기호. 25%는 100원 중 25원이에요.' },
+  { w:'원', g:'기호·단위', inline:false, o:'대한민국 화폐 단위 (₩, KRW)',
+    d:'우리나라 돈의 단위. 이 앱의 모든 금액은 원 단위예요.' },
+  { w:'+', g:'기호·단위', inline:false, o:'plus (더하기)',
+    d:'여기서는 "내가 찾을 수 있는 돈"이라는 뜻으로 써요.' },
+  { w:'→', g:'기호·단위', inline:false, o:'arrow (화살표)',
+    d:'"다음 단계로" 또는 "누르면 이동"이라는 뜻이에요.' },
+  { w:'D-day', g:'기호·단위', inline:false, o:'D = day(날)의 약자',
+    d:'남은 날짜. D-3은 3일 남았다는 뜻이에요.' }
+];
+const TERM_MAP = {};
+TERMS.forEach(t => { TERM_MAP[t.w] = t; });
+const INLINE_TERMS = TERMS.filter(t => t.inline).map(t => t.w).sort((a, b) => b.length - a.length);
+const TERM_RE = new RegExp('(' + INLINE_TERMS.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'g');
+
+/** 텍스트를 이스케이프하고, 어려운 용어에 밑줄+풀이 링크를 붙인다 */
+function hl(text) {
+  if (!text) return '';
+  return esc(text).replace(TERM_RE, m => '<span class="term" data-term="' + m + '">' + m + '</span>');
+}
+
+function renderTerms() {
+  const groups = {};
+  TERMS.forEach(t => { (groups[t.g] = groups[t.g] || []).push(t); });
+  $('#termsBody').innerHTML = Object.keys(groups).map(g =>
+    '<div class="gloss-group">' + g + '</div>' +
+    groups[g].map(t =>
+      '<div class="gloss-item"><div class="w">' + esc(t.w) + '</div>' +
+      (t.o ? '<div class="o">' + esc(t.o) + '</div>' : '') +
+      '<div class="d">' + esc(t.d) + '</div></div>').join('')
+  ).join('');
+}
+
+function openTerm(w) {
+  const t = TERM_MAP[w];
+  if (!t) return;
+  openSheet('<h3>' + esc(t.w) + '</h3>' +
+    (t.o ? '<p style="color:#3182F6;font-weight:800;font-size:12.5px;margin-top:4px">' + esc(t.o) + '</p>' : '') +
+    '<p style="font-size:14.5px;color:#191F28;line-height:1.7;margin-top:10px">' + esc(t.d) + '</p>' +
+    '<button class="btn btn-gray btn-sm mt16" id="allTermsBtn">용어 풀이 전체 보기</button>');
+  $('#allTermsBtn').onclick = () => { closeSheet(); go('terms'); };
+}
+
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove('show'), 2300);
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    toast('복사했어요. 그대로 붙여넣으세요');
+  } catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast('복사했어요'); }
+    catch (e2) { toast('길게 눌러 복사해 주세요'); }
+    ta.remove();
+  }
+}
+
+/* ---------------- 상태 ---------------- */
+const DB_KEY = 'donchajum.state.v2';
+let S = {
+  view: 'home', unlocked: false, done: false,
+  answers: {}, sim: { banks: null, cards: null, ins: null, contract: null, steps: null },
+  fee: '', cardFee: '', med: '',
+  subs: {},
+  feed: [],          // {id, ts, type, cat, title, raw, amount, count}
+  checks: {},        // {findingId: {index:true}}
+  termsOn: true      // 용어 풀이(점선 밑줄) 표시 여부
+};
+
+function load() {
+  try {
+    const raw = localStorage.getItem(DB_KEY);
+    if (raw) S = Object.assign(S, JSON.parse(raw));
+  } catch (e) {}
+  try { if (localStorage.getItem(CONFIG.UNLOCK_KEY) === '1') S.unlocked = true; } catch (e) {}
+}
+function save() { try { localStorage.setItem(DB_KEY, JSON.stringify(S)); } catch (e) {} }
+
+/* ---------------- 공식 창구 ---------------- */
+const LINKS = {
+  blind: [
+    { n: '국세 환급금 찾기 (홈택스)', d: '놓친 국세환급금 5년치 조회', u: 'https://www.hometax.go.kr', tag: '국세청' },
+    { n: '국세환급금 ARS 조회', d: '1544-9944 (전화로 바로)', u: 'tel:15449944', tag: '전화' },
+    { n: '통신 미환급액 조회', d: '해지·번호이동 후 남은 돈 (09~20시)', u: 'https://www.smartchoice.or.kr/smc/service/refund.do', tag: '과기정통부' },
+    { n: '건강보험료 환급금 조회', d: '보험료 정산·과오납', u: 'https://www.nhis.or.kr', tag: '건보공단' },
+    { n: '정부24 미환급금 찾기', d: '여러 기관 미환급금 한 번에', u: 'https://www.gov.kr', tag: '정부24' }
+  ],
+  unknown: [
+    { n: '어카운트인포', d: '잠자는 계좌·휴면예금·카드포인트 일괄조회', u: 'https://www.accountinfo.or.kr', tag: '금융결제원' },
+    { n: '카드포인트 통합조회', d: '카드사 포인트 계좌로 현금화', u: 'https://www.cardpoint.or.kr', tag: '여신금융협회' },
+    { n: '내보험찾아줌', d: '숨은보험금·잊은 보험 가입내역', u: 'https://cont.insure.or.kr', tag: '보험협회' },
+    { n: '휴면예금 찾아줌', d: '소멸시효 지난 예금·보험금', u: 'https://www.kinfa.or.kr/financialLife/sleepmoney.do', tag: '서민금융진흥원' },
+    { n: '보조금24 (정부24)', d: '내가 받을 수 있는 지원금', u: 'https://www.gov.kr/portal/rcvfvrSvc/main', tag: '정부24' },
+    { n: '복지로 모의계산', d: '소득 기준 지원금 미리 계산', u: 'https://www.bokjiro.go.kr', tag: '복지부' }
+  ],
+  leak: [
+    { n: '스마트초이스 요금제 비교', d: '내 요금제 vs 최저 요금제', u: 'https://www.smartchoice.or.kr', tag: '과기정통부' },
+    { n: '통신 미환급액 조회', d: '해지·번호이동 후 남은 돈', u: 'https://www.smartchoice.or.kr/smc/service/refund.do', tag: '과기정통부' },
+    { n: '한국소비자원 상담', d: '부당 청구·위약금 다툴 때', u: 'https://www.kca.go.kr', tag: '소비자원' }
+  ],
+  coin: [
+    { n: '카드포인트 현금화', d: '계좌로 바로 입금', u: 'https://www.cardpoint.or.kr', tag: '즉시' },
+    { n: '정부24 미환급금 찾기', d: '공공기관 미환급금', u: 'https://www.gov.kr', tag: '정부24' },
+    { n: '오픈서베이', d: '설문 1건 3,000~10,000원', u: 'https://www.opensurvey.co.kr', tag: '설문' },
+    { n: '엠브레인 패널', d: '리서치 설문 참여', u: 'https://www.embrain.com', tag: '설문' },
+    { n: '당근마켓', d: '안 쓰는 물건 현금화', u: 'https://www.daangn.com', tag: '중고' }
+  ]
+};
+
+/* ---------------- 구독 ---------------- */
+const SUBS = [
+  { id: 'netflix', n: '넷플릭스', p: 13500, kw: ['넷플릭스', 'netflix'] },
+  { id: 'youtube', n: '유튜브 프리미엄', p: 14900, kw: ['유튜브', 'youtube'] },
+  { id: 'tving', n: '티빙', p: 13900, kw: ['티빙', 'tving'] },
+  { id: 'wavve', n: '웨이브', p: 13900, kw: ['웨이브', 'wavve'] },
+  { id: 'coupang', n: '쿠팡 와우', p: 7890, kw: ['쿠팡', 'coupang'] },
+  { id: 'baemin', n: '배민클럽', p: 3900, kw: ['배민', '배달의민족'] },
+  { id: 'melon', n: '멜론', p: 10900, kw: ['멜론', 'melon'] },
+  { id: 'gpt', n: 'AI 챗봇 유료', p: 29000, kw: ['챗gpt', 'chatgpt', 'claude', '제미나이'] }
+];
+
+/* =====================================================================
+   청구 가이드 원본 (잠금 대상)
+   ===================================================================== */
+const G = {
+  rent: {
+    cat: 'blind', grade: 'high', icon: '🏠',
+    title: '월세 세액공제',
+    steps: [
+      '홈택스 → 종합소득세 신고 → 경정청구(수정신고)로 들어가요.',
+      '대상 연도를 고르고 "월세액 세액공제" 칸을 채워요.',
+      '임대차계약서 사본과 월세 이체내역을 첨부해요.',
+      '환급 계좌를 넣고 제출한 뒤 접수번호를 저장해요.',
+      '처리 결과는 1~3개월 뒤 홈택스 환급금 상세조회에서 확인해요.'
+    ],
+    docs: ['임대차계약서 사본 1부', '월세 이체내역(은행 거래내역서)', '주민등록등본(전입일 확인)', '신분증 사본'],
+    script: '안녕하세요. 종합소득세 월세 세액공제를 누락해 경정청구를 진행하려고 합니다. 제출 서류와 방법, 처리 기간을 안내받을 수 있을까요?',
+    checklist: ['임대차계약서 챙기기', '월세 이체내역 PDF로 받기', '홈택스 경정청구 제출', '접수번호 저장', '환급 계좌 등록 확인'],
+    link: { label: '홈택스에서 경정청구', u: 'https://www.hometax.go.kr' }
+  },
+  telecom: {
+    cat: 'leak', grade: 'high', icon: '📱',
+    title: '선택약정 25% 할인',
+    steps: [
+      '통신사 앱 또는 114에서 "선택약정 만료일"을 확인해요.',
+      '만료됐으면 재약정을 신청해요 (앱·전화로 가능, 매장 갈 필요 없어요).',
+      '12개월·24개월 중 고르고, 위약금은 없어요.',
+      '기기를 바꾸면 할인이 끊기니 바꾼 뒤 다시 신청해요.',
+      '부가서비스에 안 쓰는 것이 있으면 같이 해지해요.'
+    ],
+    docs: ['본인 확인(생년월일·명의자)'],
+    script: '제 회선의 선택약정 할인 만료일과 재약정 가능 여부를 확인하고, 위약금 없이 25% 할인을 다시 적용받는 방법을 안내해 주세요.',
+    checklist: ['만료일 확인', '재약정 신청', '부가서비스 정리', '다음 달 청구서 확인'],
+    link: { label: '스마트초이스 요금제 비교', u: 'https://www.smartchoice.or.kr' }
+  },
+  ott: {
+    cat: 'leak', grade: 'high', icon: '🍿',
+    title: '안 쓰는 구독료',
+    steps: [
+      '해당 앱 → 계정 → 구독에서 "해지"를 눌러요 (앱 삭제만 하면 계속 결제돼요).',
+      '연간 결제 상품이면 남은 기간 환불 규정을 먼저 확인해요.',
+      '가족·지인과 나눠 쓰고 있다면 해지 전에 알려 줘요.',
+      '해지 확인 메일을 보관해 다음 달 결제를 잡아요.'
+    ],
+    docs: ['가입에 쓴 이메일·계정', '결제 카드 마지막 4자리'],
+    script: '구독 해지와 남은 기간 환불 규정을 확인하고 싶습니다. 다음 결제 예정일과 환불 가능 금액을 안내해 주세요.',
+    checklist: ['구독 해지', '해지 확인 메일 저장', '자동결제 카드 확인', '다음 달 청구서 확인'],
+    link: { label: '카드 결제내역 확인', u: 'https://www.cardpoint.or.kr' }
+  },
+  silson: {
+    cat: 'coin', grade: 'high', icon: '🏥',
+    title: '실손보험 청구 누락',
+    steps: [
+      '가입 보험사 앱 → 보험금 청구 → 실손의료비를 골라요.',
+      '진료비 영수증과 세부내역서를 찍어 올려요 (3년 이내 진료분).',
+      '여러 건이면 한 번에 묶어 청구해요.',
+      '지급 결과는 보통 3~7영업일, 자기부담금을 뺀 금액이 들어와요.'
+    ],
+    docs: ['진료비 영수증', '진료비 세부내역서', '처방전(약국)', '입금 계좌'],
+    script: '3년 이내 실손의료비 청구가 가능한지, 청구하지 않은 진료 내역이 있는지 확인하고 필요한 서류를 안내해 주세요.',
+    checklist: ['병원 영수증 모으기', '세부내역서 발급', '보험사 앱 청구', '지급 결과 확인'],
+    link: { label: '내보험찾아줌', u: 'https://cont.insure.or.kr' }
+  },
+  cardpoint: {
+    cat: 'unknown', grade: 'high', icon: '💳',
+    title: '카드포인트 미사용분',
+    steps: [
+      '카드포인트 통합조회에 접속해요.',
+      '카드사별 포인트와 소멸 예정일을 확인해요.',
+      '"계좌입금"을 누르면 1원 단위까지 내 계좌로 와요 (수수료 없음).',
+      '30만 원 초과분은 다음 날 다시 신청해요.'
+    ],
+    docs: ['본인 명의 계좌', '카드 비밀번호 앞 2자리'],
+    script: '보유 카드의 미사용 포인트와 소멸 예정 포인트를 확인하고 계좌로 입금받고 싶습니다.',
+    checklist: ['포인트 조회', '소멸 예정일 확인', '계좌입금 신청', '입금 확인'],
+    link: { label: '카드포인트 조회', u: 'https://www.cardpoint.or.kr' }
+  },
+  dormant: {
+    cat: 'unknown', grade: 'mid', icon: '🏦',
+    title: '잠자는 계좌·휴면예금',
+    steps: [
+      '어카운트인포에 접속해 본인인증을 해요.',
+      '"계좌 일괄조회"에서 1년 이상 거래 없는 계좌를 확인해요.',
+      '잔액이 있으면 은행 앱에서 출금하거나 "계좌 정리"를 신청해요.',
+      '휴면예금은 서민금융진흥원 "휴면예금 찾아줌"에서 한 번 더 조회해요.'
+    ],
+    docs: ['본인인증(휴대폰·공동인증서)', '본인 명의 계좌'],
+    script: '제 명의의 장기 미사용 계좌와 휴면예금이 있는지 확인하고, 해지·출금 절차를 안내받고 싶습니다.',
+    checklist: ['계좌 일괄조회', '잔액 확인', '출금·정리 신청', '휴면예금 재조회'],
+    link: { label: '어카운트인포 열기', u: 'https://www.accountinfo.or.kr' }
+  },
+  insurance: {
+    cat: 'unknown', grade: 'mid', icon: '🛡',
+    title: '숨은보험금',
+    steps: [
+      '내보험찾아줌에 접속해 본인인증을 해요.',
+      '"내 보험 가입내역"과 "숨은보험금"을 각각 조회해요.',
+      '청구 가능한 보험금이 있으면 해당 보험사로 서류를 접수해요.',
+      '3년 넘게 안 찾은 보험금은 "휴면보험금"으로 따로 표시돼요.'
+    ],
+    docs: ['본인인증 수단', '보험금 청구서(보험사 양식)', '입금 계좌 사본'],
+    script: '제 명의 보험 가입내역과 숨은보험금(휴면보험금)이 있는지 확인했고, 청구에 필요한 서류를 안내받고 싶습니다.',
+    checklist: ['가입내역 조회', '숨은보험금 조회', '청구서 작성', '지급 확인'],
+    link: { label: '내보험찾아줌 열기', u: 'https://cont.insure.or.kr' }
+  },
+  tax: {
+    cat: 'blind', grade: 'mid', icon: '🧾',
+    title: '미수령 국세환급금',
+    steps: [
+      '홈택스 → 납부·고지·환급 → 환급 → 국세 환급금찾기를 열어요.',
+      '최근 5년 내 찾아가지 않은 환급금을 조회해요.',
+      '금액이 있으면 환급금 상세조회 → 환급계좌 개설(변경)신고를 해요.',
+      '발생 후 1년 지난 건은 "지급요청"을 먼저 눌러요.'
+    ],
+    docs: ['본인 명의 계좌', '공동인증서 또는 간편인증'],
+    script: '미수령 국세환급금이 있는지 확인했고, 지급요청과 환급계좌 신고 절차를 안내받고 싶습니다.',
+    checklist: ['환급금 조회', '상세조회 확인', '환급계좌 신고', '지급요청', '입금 확인'],
+    link: { label: '홈택스 국세환급금 찾기', u: 'https://www.hometax.go.kr' }
+  },
+  telecomrefund: {
+    cat: 'blind', grade: 'link', icon: '📞',
+    title: '통신 해지·번호이동 미환급금',
+    steps: [
+      '스마트초이스 → 통신 미환급액 조회에 접속해요 (평일 09~20시).',
+      '이름·주민번호를 넣고 통신사 4곳을 모두 선택해요.',
+      '미환급액이 있으면 회원가입 후 본인 명의 계좌로 신청해요.',
+      '보통 영업일 2~7일 안에 입금돼요.'
+    ],
+    docs: ['본인 명의 계좌번호', '신분증(본인 확인)'],
+    script: '해지(번호이동) 후 남은 미환급액이 있는지 확인하고, 환급 신청 절차를 안내받고 싶습니다.',
+    checklist: ['미환급액 조회', '회원가입', '환급 신청', '입금 확인'],
+    link: { label: '통신 미환급액 조회', u: 'https://www.smartchoice.or.kr/smc/service/refund.do' }
+  },
+  job: {
+    cat: 'blind', grade: 'mid', icon: '🔁',
+    title: '이직·퇴사 연말정산 누락',
+    steps: [
+      '홈택스 → My홈택스 → 지급명세서 조회로 지난해 근로소득이 다 합쳐졌는지 확인해요.',
+      '두 회사 중 하나의 소득이 빠져 있으면 5월에 종합소득세 신고를 해요.',
+      '보험료·의료비·교육비 공제를 남은 소득에 붙여요.',
+      '환급 계좌를 신고하고 제출해요.'
+    ],
+    docs: ['재직·퇴사 증명서', '원천징수영수증(두 회사 모두)', '신용카드·의료비 사용내역'],
+    script: '연도 중 이직으로 연말정산이 중복 또는 누락되어 종합소득세 신고로 환급받을 수 있는지 상담받고 싶습니다. 필요한 서류를 알려주세요.',
+    checklist: ['지급명세서 확인', '원천징수영수증 2부 확보', '5월 신고', '환급 계좌 신고'],
+    link: { label: '홈택스 지급명세서 조회', u: 'https://www.hometax.go.kr' }
+  },
+  health: {
+    cat: 'blind', grade: 'low', icon: '💊',
+    title: '건강보험료 정산 환급',
+    steps: [
+      '국민건강보험 홈페이지 → 보험료 조회에서 정산 내역을 확인해요.',
+      '소득 변동이 반영됐는지 보고, 빠졌다면 소득 정산을 신청해요.',
+      '환급액이 있으면 등록된 계좌로 지급돼요.'
+    ],
+    docs: ['소득금액증명원', '건강보험 자격 이력 확인서'],
+    script: '소득이 줄어 건강보험료 정산이 필요한 것은 아닌지 확인하고 싶습니다. 필요 서류와 신청 방법을 안내해 주세요.',
+    checklist: ['보험료 정산 내역 확인', '소득 정산 신청', '환급 확인'],
+    link: { label: '건보공단 보험료 조회', u: 'https://www.nhis.or.kr' }
+  },
+  annualfee: {
+    cat: 'leak', grade: 'mid', icon: '💳',
+    title: '안 쓰는 카드 연회비',
+    steps: [
+      '카드사 앱 → 카드 관리에서 사용 실적과 연회비 청구일을 확인해요.',
+      '6개월 이상 쓴 적이 없으면 연회비 환불 대상인 경우가 많아요.',
+      '해지 전에 포인트·자동결제·교통카드 잔액을 정리해요.',
+      '고객센터에 환불을 요청하고 해지해요.'
+    ],
+    docs: ['본인 확인', '카드번호 뒤 4자리'],
+    script: '6개월 이상 사용하지 않은 카드의 연회비 환불이 가능한지, 해지 전에 정리해야 할 자동결제가 있는지 안내받고 싶습니다.',
+    checklist: ['사용 실적 확인', '포인트 현금화', '자동결제 정리', '환불 요청·해지'],
+    link: { label: '카드포인트 먼저 정리', u: 'https://www.cardpoint.or.kr' }
+  },
+  walk: {
+    cat: 'coin', grade: 'high', icon: '👟',
+    title: '만보기 앱 리워드',
+    steps: [
+      '만보기 리워드 앱을 1개만 설치해요 (여러 개 깔면 배터리만 닳아요).',
+      '출금 최소 금액(보통 3,000~5,000원)까지 모아요.',
+      '출금은 본인 명의 계좌나 상품권으로 신청해요.',
+      '걸음 수는 휴대폰을 들고 다닐 때만 집계돼요.'
+    ],
+    docs: ['본인 명의 계좌 또는 휴대폰 본인인증'],
+    script: '리워드 출금 조건과 최소 출금 금액, 지급까지 걸리는 기간을 안내해 주세요.',
+    checklist: ['앱 1개 설치', '출금 조건 확인', '누적 적립', '출금 신청'],
+    link: { label: '리워드 앱 비교', u: 'https://www.smartchoice.or.kr' }
+  },
+  survey: {
+    cat: 'coin', grade: 'mid', icon: '📝',
+    title: '리서치 설문 참여',
+    steps: [
+      '설문 패널에 가입하고 기본 프로필을 채워요 (프로필이 맞아야 설문이 와요).',
+      '알림을 켜 두고 15분 안에 끝나는 설문만 골라요.',
+      '포인트가 5,000원 이상 모이면 현금·상품권으로 바꿔요.',
+      '개인정보를 과도하게 요구하는 설문은 건너뛰어요.'
+    ],
+    docs: ['이메일', '휴대폰 본인인증'],
+    script: '설문 참여 자격과 포인트 현금 전환 조건을 안내해 주세요.',
+    checklist: ['패널 가입', '프로필 채우기', '설문 2건 참여', '현금 전환'],
+    link: { label: '오픈서베이', u: 'https://www.opensurvey.co.kr' }
+  },
+  used: {
+    cat: 'coin', grade: 'mid', icon: '📦',
+    title: '안 쓰는 물건 중고 판매',
+    steps: [
+      '1년 넘게 안 쓴 물건을 모아요.',
+      '같은 물건 시세를 먼저 검색해 가격을 정해요.',
+      '사진은 밝은 곳에서 3장(전체·라벨·흠) 찍어요.',
+      '직거래는 사람 많은 곳, 택배는 선불로 받아요.'
+    ],
+    docs: ['판매 계좌(또는 앱 정산 계좌)'],
+    script: '판매 글에 쓸 상품 상태 설명과 가격 제안 문구를 만들어 주세요.',
+    checklist: ['물건 3개 고르기', '시세 검색', '사진 촬영', '판매 글 등록'],
+    link: { label: '당근마켓', u: 'https://www.daangn.com' }
+  }
+};
+
+/* =====================================================================
+   알림 분류 규칙
+   ===================================================================== */
+const SAMPLE = {
+  rent: '[국민은행] 11/30 09:12 출금 300,000원 임대인 김** 월세',
+  ott: '[신한카드] 넷플릭스 13,500원 승인 (정기결제)',
+  telecom: '[SKT] 11월 이용요금 65,000원 자동이체 완료',
+  medical: '[현대카드] 튼튼정형외과 45,000원 승인'
+};
+
+function classify(raw) {
+  const t = String(raw || '').toLowerCase().replace(/\s+/g, '');
+  const amounts = [];
+  const re = /([0-9]{1,3}(?:,[0-9]{3})+|[0-9]{4,9})\s*원/g;
+  let m;
+  while ((m = re.exec(raw))) {
+    const v = Number(m[1].replace(/,/g, ''));
+    if (v >= 1000 && v <= 50000000) amounts.push(v);
+  }
+  const amount = amounts.length ? Math.max.apply(null, amounts) : 0;
+  const has = arr => arr.some(k => t.indexOf(k) >= 0);
+
+  if (!raw || !raw.trim()) return null;
+
+  // 1) 월세·임대
+  if (has(['월세', '임대', '임대인', '전세', '부동산']) && amount) {
+    return {
+      type: 'rent', amount: Math.round(Math.min(amount * 12, 10000000) * 0.17 / 100) * 100,
+      title: '월세 ' + wonTxt(amount) + ' 이체 감지',
+      desc: '세액공제 17% 대상 · 연 ' + won(amount * 12) + '원 기준'
+    };
+  }
+  // 2) OTT·구독
+  let subHit = null;
+  SUBS.forEach(s => { if (has(s.kw)) subHit = s; });
+  if (subHit || has(['정기결제', '구독', '멤버십'])) {
+    const p = amount || (subHit ? subHit.p : 9900);
+    const nm = subHit ? subHit.n : '구독 서비스';
+    return {
+      type: 'ott', amount: p * 12,
+      title: nm + ' ' + wonTxt(p) + ' 자동결제',
+      desc: '12개월치 ' + wonTxt(p * 12) + ' · 안 쓰면 여기서 끊어요'
+    };
+  }
+  // 3) 통신
+  if (has(['통신', 'skt', 'kt', 'lgu', '유플러스', '요금제', '이용요금', '데이터', '알뜰폰', '인터넷'])) {
+    const p = amount || 65000;
+    return {
+      type: 'telecom', amount: Math.round(p * 0.25 * 12),
+      title: '통신요금 ' + wonTxt(p) + ' 납부',
+      desc: '선택약정 25% 미적용 시 연 ' + wonTxt(Math.round(p * 0.25 * 12))
+    };
+  }
+  // 4) 병원·약국
+  if (has(['병원', '의원', '정형외과', '내과', '치과', '약국', '의료', '진료', '한의원'])) {
+    const p = amount || 30000;
+    return {
+      type: 'silson', amount: Math.round(p * 0.8),
+      title: '병원비 ' + wonTxt(p) + ' 결제',
+      desc: '실손 청구하면 자기부담금 빼고 돌려받아요 (3년 이내)'
+    };
+  }
+  // 5) 보험료
+  if (has(['보험료', '보험', '실손'])) {
+    return { type: 'insurance', amount: 50000, title: '보험료 ' + wonTxt(amount) + ' 납부', desc: '숨은보험금·미청구 보험금이 있는지 확인해요' };
+  }
+  // 6) 카드 연회비
+  if (has(['연회비'])) {
+    return { type: 'annualfee', amount: amount || 20000, title: '카드 연회비 ' + wonTxt(amount) + ' 청구', desc: '6개월 미사용이면 환불 대상일 수 있어요' };
+  }
+  // 7) 카드/포인트
+  if (has(['카드', '포인트', '승인', '결제'])) {
+    return { type: 'cardpoint', amount: 8000, title: '카드 결제 ' + wonTxt(amount) + ' 감지', desc: '결제할 때마다 카드포인트가 쌓여요 · 미사용분 현금화' };
+  }
+  // 8) 세금·관리비·공과금
+  if (has(['관리비', '전기', '가스', '수도', '공과금'])) {
+    return { type: 'rent', amount: 36000, title: '관리비·공과금 ' + wonTxt(amount) + ' 납부', desc: '월세 공제 대상 항목인지 확인해요' };
+  }
+  if (has(['소득세', '국세', '세무서', '지방세', '재산세', '원천징수'])) {
+    return { type: 'tax', amount: 0, title: '세금 ' + wonTxt(amount) + ' 납부', desc: '미수령 환급금이 있는지 조회 대상이에요' };
+  }
+  // 9) 분류 안 됨
+  return { type: null, amount: 0, title: '숨은 돈 후보 아님', desc: '결제처를 못 읽었어요. 금액과 가맹점이 함께 있는 문구로 다시 시도해 주세요.' };
+}
+
+/* =====================================================================
+   발견 항목 계산
+   ===================================================================== */
+function mk(type, opts) {
+  const g = G[type];
+  const o = opts || {};
+  return {
+    id: o.id || type,
+    type,
+    cat: o.cat || g.cat,
+    grade: o.grade || g.grade,
+    icon: g.icon,
+    title: o.title || g.title,
+    sub: o.sub || '',
+    amount: o.amount == null ? 0 : o.amount,
+    steps: g.steps, docs: g.docs, script: g.script, checklist: g.checklist, link: g.link
+  };
+}
+
+function feedFindings() {
+  const out = [];
+  const seen = {};
+  const sorted = S.feed.slice().sort((a, b) => a.ts - b.ts);
+  sorted.forEach(f => {
+    if (!f.type) return;
+    if (seen[f.type]) {
+      // 같은 종류는 한 번만 (금액 합산 대신 최신 금액 유지)
+      const prev = out.find(x => x.id === 'feed-' + f.type);
+      if (prev && f.amount > prev.amount) {
+        prev.amount = f.amount;
+        prev.sub = f.title + ' · ' + f.desc;
+      }
+      return;
+    }
+    seen[f.type] = 1;
+    const extra = f.count > 1 ? ' · ' + f.count + '회 감지' : '';
+    out.push(mk(f.type, {
+      id: 'feed-' + f.type,
+      amount: f.amount,
+      title: G[f.type].title,
+      sub: f.title + extra
+    }));
+  });
+  return out;
+}
+
+function computeFindings() {
+  const a = S.answers, sim = S.sim;
+  const out = { blind: [], unknown: [], leak: [], coin: [] };
+  const put = f => { if (f) out[f.cat].push(f); };
+  const feed = feedFindings();
+  const hasType = t => feed.some(f => f.type === t);
+
+  /* ---- 진단 기반 ---- */
+  if (a.rent === 'yes' && n(a.rentAmount) && !hasType('rent')) {
+    const monthly = n(a.rentAmount);
+    put(mk('rent', {
+      amount: Math.round(Math.min(monthly * 12, 10000000) * 0.17 / 100) * 100,
+      sub: '월 ' + wonTxt(monthly) + ' × 12개월 · 공제율 17%'
+    }));
+  }
+  if (a.job === 'yes') {
+    put(mk('job', { amount: 150000, sub: '회사를 옮기면 원천징수 정산이 비는 경우가 있어요' }));
+    put(mk('health', { amount: 80000, sub: '소득이 줄었는데 보험료가 그대로일 수 있어요' }));
+  }
+  if (!hasType('telecomrefund')) {
+    put(mk('telecomrefund', { amount: 0, sub: '번호를 옮기거나 인터넷을 해지했다면 확인' }));
+  }
+  if (!hasType('tax')) {
+    put(mk('tax', { amount: 0, sub: '계좌 미등록·주소 변경으로 못 받은 환급금' }));
+  }
+
+  /* ---- 모르는돈 ---- */
+  if (sim.banks) {
+    put(mk('dormant', {
+      amount: Number(sim.banks) * 9000,
+      sub: '은행 ' + (sim.banks >= 5 ? '5곳 이상' : sim.banks + '곳') + ' 기준 · 1년 이상 미사용'
+    }));
+  }
+  if (sim.cards && !hasType('cardpoint')) {
+    put(mk('cardpoint', {
+      amount: Number(sim.cards) * 6000,
+      sub: '카드 ' + (sim.cards >= 5 ? '4장 이상' : sim.cards + '장') + ' 기준 · 소멸 전 현금화'
+    }));
+  }
+  if ((sim.ins === 'yes' || sim.ins === 'unknown') && !hasType('insurance')) {
+    put(mk('insurance', {
+      amount: 35000,
+      sub: '만기·중도·휴면 보험금을 안 찾아간 경우',
+      grade: sim.ins === 'yes' ? 'mid' : 'low'
+    }));
+  }
+
+  /* ---- 새는돈 ---- */
+  const fee = n(S.fee);
+  if (fee && sim.contract !== 'yes' && !hasType('telecom')) {
+    put(mk('telecom', {
+      amount: Math.round(fee * 0.25 * 12),
+      sub: '월 ' + wonTxt(fee) + ' × 25% × 12개월'
+    }));
+  }
+  const subTotal = SUBS.filter(s => S.subs[s.id]).reduce((t, s) => t + s.p, 0);
+  if (subTotal > 0 && !hasType('ott')) {
+    put(mk('ott', {
+      amount: subTotal * 12,
+      sub: SUBS.filter(s => S.subs[s.id]).length + '개 × 12개월'
+    }));
+  }
+  const cardFee = n(S.cardFee);
+  if (cardFee && !hasType('annualfee')) {
+    put(mk('annualfee', { amount: cardFee, sub: '6개월 이상 미사용 카드 기준' }));
+  }
+
+  /* ---- 푼돈 ---- */
+  const med = n(S.med);
+  if (med && !hasType('silson')) {
+    put(mk('silson', {
+      amount: Math.round(med * 0.8),
+      sub: '병원비 ' + wonTxt(med) + ' × 실손 보장 80% 가정'
+    }));
+  }
+  if (sim.steps) {
+    const st = n(sim.steps);
+    put(mk('walk', {
+      amount: Math.round(st * 0.01 * 365 / 10) * 10,
+      sub: '하루 ' + won(st) + '보 × 365일'
+    }));
+  }
+  if (S.done) {
+    put(mk('survey', { amount: 120000, sub: '월 2건 × 5,000원 × 12개월' }));
+    put(mk('used', { amount: 60000, sub: '3개 × 2만 원 (한 번만)' }));
+  }
+
+  /* ---- 알림에서 잡힌 것 ---- */
+  feed.forEach(f => put(f));
+
+  // 0원짜리(확인 대상)는 뒤로
+  ['blind', 'unknown', 'leak', 'coin'].forEach(c => {
+    out[c].sort((x, y) => (y.amount > 0) - (x.amount > 0));
+  });
+  return out;
+}
+
+function totals(f) {
+  const all = [].concat(f.blind, f.unknown, f.leak, f.coin);
+  const money = all.filter(x => x.amount > 0);
+  const byCat = {};
+  ['blind', 'unknown', 'leak', 'coin'].forEach(c => {
+    byCat[c] = f[c].filter(x => x.amount > 0).reduce((t, x) => t + x.amount, 0);
+  });
+  return {
+    total: money.reduce((t, x) => t + x.amount, 0),
+    count: money.length,
+    check: all.length - money.length,
+    byCat
+  };
+}
+
+/* =====================================================================
+   렌더
+   ===================================================================== */
+let F = computeFindings();
+
+function checks(id) { return S.checks[id] || {}; }
+function checkDone(id, list) { const c = checks(id); return list.filter((_, i) => c[i]).length; }
+
+function findCard(x) {
+  const locked = !S.unlocked;
+  const gm = { high: ['g-high', '확실'], mid: ['g-mid', '유력'], low: ['g-low', '가능'], link: ['g-link', '확인 필요'] };
+  const [gc, gt] = gm[x.grade] || gm.mid;
+  const amountHtml = x.amount > 0
+    ? '<div class="a num">' + won(x.amount) + '원<small>예상</small></div>'
+    : '<div class="a num" style="color:#8B95A1;font-size:14px">조회 필요<small>&nbsp;</small></div>';
+
+  const ck = checks(x.id);
+  const doneCnt = checkDone(x.id, x.checklist);
+  const inner =
+    '<h4>신청 순서</h4><ol>' + x.steps.map(s => '<li>' + hl(s) + '</li>').join('') + '</ol>' +
+    '<h4 style="margin-top:12px">필요 서류</h4><div class="docs">' + x.docs.map(d => '· ' + hl(d)).join('<br>') + '</div>' +
+    '<h4 style="margin-top:12px">청구 체크리스트 <span style="color:#00A65F">' + doneCnt + '/' + x.checklist.length + '</span></h4>' +
+    '<div class="chk-list">' + x.checklist.map((c, i) =>
+      '<button class="chkline ' + (ck[i] ? 'on' : '') + '" data-chk="' + x.id + ':' + i + '">' +
+      '<span class="bx"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>' +
+      '<span>' + hl(c) + '</span></button>').join('') + '</div>' +
+    (x.script ? '<h4 style="margin-top:12px">복붙 멘트</h4><div class="script">' + hl(x.script) + '</div>' +
+      '<button class="copy" data-copy="' + esc(x.script) + '">📋 문의 멘트 복사</button>' : '') +
+    (x.link ? '<div class="mt12"><a class="btn btn-gray btn-sm" href="' + esc(x.link.u) + '" target="_blank" rel="noopener noreferrer">' + esc(x.link.label) + ' →</a></div>' : '');
+
+  const innerOut = locked
+    ? '<div class="inner"><div class="lock-ph">' +
+        [92, 78, 86, 64, 74, 58, 80].map(w => '<i style="width:' + w + '%"></i>').join('') +
+      '</div></div>'
+    : '<div class="inner">' + inner + '</div>';
+
+  return '<div class="find" data-id="' + x.id + '">' +
+    '<div class="find-top"><div style="min-width:0"><div class="t">' + hl(x.title) + '</div>' +
+    '<div class="s">' + hl(x.sub) + '</div>' +
+    '<span class="grade ' + gc + '">' + gt + '</span>' +
+    (x.amount > 0 ? '<span class="grade g-link">' + (x.checklist ? x.checklist.length + '단계' : '가이드') + '</span>' : '') + '</div>' +
+    amountHtml + '</div>' +
+    '<div class="guide ' + (locked ? 'lock' : '') + '">' + innerOut +
+    (locked ? '<div class="lockbar"><div class="lk"><svg viewBox="0 0 24 24" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>청구 가이드 잠김</div>' +
+      '<div class="sub">2,900원으로 전체 열기</div></div>' : '') +
+    '</div></div>';
+}
+
+function linkRow(l) {
+  return '<a class="linkrow" href="' + esc(l.u) + '" target="_blank" rel="noopener noreferrer">' +
+    '<div class="l"><div class="n">' + hl(l.n) + '</div><div class="d">' + hl(l.d) + '</div></div>' +
+    '<div class="go">' + esc(l.tag) + '</div></a>';
+}
+
+function feedRow(f, i) {
+  const g = f.type ? G[f.type] : null;
+  const catCls = g ? ({ blind: 'b1', unknown: 'b2', leak: 'b3', coin: 'b4' })[g.cat] : '';
+  const name = g ? ({ blind: '눈먼돈', unknown: '모르는돈', leak: '새는돈', coin: '푼돈' })[g.cat] : '확인 불가';
+  return '<button class="feed-item" data-feed="' + i + '">' +
+    '<span class="fi-ic ' + catCls + '">' + (g ? g.icon : '❔') + '</span>' +
+    '<span class="fi-main"><span class="fi-t">' + hl(f.title) + '</span>' +
+    '<span class="fi-s">' + esc(f.time) + ' · ' + name + (f.count > 1 ? ' · ' + f.count + '회' : '') + '</span></span>' +
+    '<span class="fi-a">' + (f.amount > 0 ? '+' + won(f.amount) : '—') + '<small>' + (f.amount > 0 ? '예상' : '확인') + '</small></span>' +
+    '</button>';
+}
+
+function renderFeed() {
+  const list = S.feed.slice().reverse();
+  const html = list.length
+    ? list.slice(0, 4).map((f, i) => feedRow(f, S.feed.length - 1 - i)).join('')
+    : '<div class="feed-empty">아직 픽업한 알림이 없어요.<br>위 샘플 버튼을 눌러 바로 확인해 보세요.</div>';
+  $('#feedList').innerHTML = html;
+
+  const list2 = S.feed.slice().reverse();
+  $('#feedList2').innerHTML = list2.length
+    ? list2.map((f, i) => feedRow(f, S.feed.length - 1 - i)).join('')
+    : '<div class="feed-empty">아직 픽업한 알림이 없어요.</div>';
+  $('#feedCountSmall').textContent = S.feed.length + '건';
+
+  $('#feedAllBtn').textContent = S.feed.length > 4 ? '전체 ' + S.feed.length + '건' : '전체 보기';
+  const st = $('#autoState');
+  if (S.feed.length) { st.textContent = '수집 중 · ' + S.feed.length + '건'; st.classList.add('on'); }
+  else { st.textContent = '수집 대기'; st.classList.add('on'); }
+  $$('.fi-a').forEach(() => {});
+}
+
+function renderAll() {
+  F = computeFindings();
+  const T = totals(F);
+
+  /* 용어 풀이 표시 ON/OFF */
+  document.body.classList.toggle('terms-off', !S.termsOn);
+  const sw = $('#termsSwitch');
+  if (sw) { sw.classList.toggle('on', !!S.termsOn); sw.setAttribute('aria-checked', String(!!S.termsOn)); }
+
+  countUp($('#homeTotal'), T.total);
+  $('#homeCount').textContent = '총 ' + T.count + '건 발견';
+  const hf = $('#homeFeed');
+  if (S.feed.length) { hf.classList.remove('hidden'); hf.textContent = '알림 ' + S.feed.length + '건 픽업'; }
+  else hf.classList.add('hidden');
+
+  $$('.mode .am').forEach(el => {
+    const v = T.byCat[el.dataset.am] || 0;
+    el.textContent = won(v) + '원';
+    el.classList.toggle('zero', v === 0);
+  });
+  $('#startLabel').textContent = S.done ? '진단 다시 하기' : '30초 진단 시작하기';
+  $('#findCountSmall').textContent = T.count + '건';
+
+  const all = [].concat(F.blind, F.unknown, F.leak, F.coin).filter(x => x.amount > 0);
+  $('#homeFinds').innerHTML = all.length
+    ? all.slice(0, 3).map(findCard).join('') +
+      (all.length > 3 ? '<button class="btn btn-gray btn-sm" data-go="result">발견 ' + all.length + '건 모두 보기</button>' : '')
+    : '<div class="card center" style="padding:26px 18px"><div style="font-size:22px;margin-bottom:8px">🔎</div>' +
+      '<div style="font-size:14px;font-weight:800">아직 찾은 돈이 없어요</div>' +
+      '<div class="est" style="margin-top:6px">결제 알림을 붙여넣거나 30초 진단을 해 보세요</div></div>';
+
+  $('#blindFinds').innerHTML = F.blind.map(findCard).join('');
+  $('#unknownFinds').innerHTML = F.unknown.map(findCard).join('');
+  $('#leakFinds').innerHTML = F.leak.map(findCard).join('');
+  $('#coinFinds').innerHTML = F.coin.map(findCard).join('');
+  $('#blindLinks').innerHTML = LINKS.blind.map(linkRow).join('');
+  $('#unknownLinks').innerHTML = LINKS.unknown.map(linkRow).join('');
+  $('#leakLinks').innerHTML = LINKS.leak.map(linkRow).join('');
+  $('#coinRoutes').innerHTML = LINKS.coin.map(linkRow).join('');
+
+  $('#resTotal').textContent = won(T.total);
+  $('#resCount').textContent = '총 ' + T.count + '건 발견 · 확인 대상 ' + T.check + '건';
+  const maxV = Math.max(1, ...Object.values(T.byCat));
+  const names = { blind: '눈먼돈', unknown: '모르는돈', leak: '새는돈', coin: '푼돈' };
+  $('#resBars').innerHTML = ['blind', 'unknown', 'leak', 'coin'].map(c =>
+    '<div class="bar-row"><div class="lb"><span>' + names[c] + '</span><span class="num">' + won(T.byCat[c] || 0) + '원</span></div>' +
+    '<div class="bar"><i style="width:' + Math.round((T.byCat[c] || 0) / maxV * 100) + '%"></i></div></div>').join('');
+  $('#resFinds').innerHTML = all.length ? all.map(findCard).join('') : '<div class="card est">먼저 진단하거나 결제 알림을 넣어 주세요.</div>';
+  $('#resUnlock').textContent = S.unlocked ? '전체 가이드 열려 있음 · 다시 보기' : '전체 청구 가이드 열기 · ' + won(CONFIG.PRICE) + '원';
+  $('#resUnlock').classList.toggle('btn-grn', S.unlocked);
+
+  $$('.seg').forEach(seg => {
+    const v = String(S.sim[seg.dataset.seg] == null ? '' : S.sim[seg.dataset.seg]);
+    $$('button', seg).forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  });
+  if ($('#feeInput').value !== String(S.fee)) $('#feeInput').value = S.fee || '';
+  if ($('#feeCardInput').value !== String(S.cardFee)) $('#feeCardInput').value = S.cardFee || '';
+  if ($('#medInput').value !== String(S.med)) $('#medInput').value = S.med || '';
+
+  if (S.med) {
+    $('#medOut').innerHTML = '예상 환급 <b>' + won(Math.round(n(S.med) * 0.8)) + '원</b> · 자기부담금 20% 가정';
+  } else {
+    $('#medOut').textContent = '금액을 넣으면 예상 환급액을 계산해요';
+  }
+  if (S.sim.steps) {
+    const st = n(S.sim.steps);
+    $('#stepsOut').innerHTML = '하루 약 <b>' + won(Math.round(st * 0.01)) + '원</b> · 한 달 약 <b>' +
+      won(Math.round(st * 0.01 * 30)) + '원</b> · 1년 약 <b>' + won(Math.round(st * 0.01 * 365)) + '원</b>';
+  } else {
+    $('#stepsOut').textContent = '걸음 수를 골라 주세요';
+  }
+
+  if (!$('#subList').dataset.built) {
+    $('#subList').innerHTML = SUBS.map(s =>
+      '<div class="sub-row">' +
+      '<button class="ck" data-sub="' + s.id + '" aria-label="' + esc(s.n) + ' 안 씀">' +
+      '<svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>' +
+      '<div class="nm">' + esc(s.n) + '</div>' +
+      '<div class="pr"><input class="num" data-subp="' + s.id + '" value="' + s.p + '"></div></div>').join('');
+    $('#subList').dataset.built = '1';
+  }
+  $$('#subList [data-sub]').forEach(b => b.classList.toggle('on', !!S.subs[b.dataset.sub]));
+  SUBS.forEach(s => {
+    const inp = $('#subList [data-subp="' + s.id + '"]');
+    if (inp && document.activeElement !== inp) inp.value = s.p;
+  });
+
+  renderFeed();
+}
+
+function countUp(el, target) {
+  const from = Number(String(el.dataset.v || 0));
+  if (from === target) { el.textContent = won(target); el.dataset.v = target; return; }
+  const dur = 800, st = performance.now();
+  cancelAnimationFrame(countUp._r);
+  const step = now => {
+    const p = clamp((now - st) / dur, 0, 1);
+    const e = 1 - Math.pow(1 - p, 3);
+    el.textContent = won(from + (target - from) * e);
+    if (p < 1) countUp._r = requestAnimationFrame(step);
+    else { el.textContent = won(target); el.dataset.v = target; }
+  };
+  countUp._r = requestAnimationFrame(step);
+}
+
+/* =====================================================================
+   화면 이동
+   ===================================================================== */
+const VIEWS = { home: 'view-home', feed: 'view-feed', terms: 'view-terms', blind: 'view-blind', unknown: 'view-unknown', leak: 'view-leak', coin: 'view-coin', wiz: 'view-wiz', result: 'view-result' };
+function go(v) {
+  const id = VIEWS[v]; if (!id) return;
+  $$('.view').forEach(s => s.classList.toggle('active', s.id === id));
+  const tabKey = v === 'feed' ? 'home' : v;
+  $$('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.go === tabKey)));
+  S.view = v; save();
+  window.scrollTo(0, 0);
+  if (v === 'terms') renderTerms();
+  if (v === 'result') {
+    renderAll();
+    $$('#resBars .bar i').forEach(i => { const w = i.style.width; i.style.width = '0'; requestAnimationFrame(() => i.style.width = w); });
+  }
+}
+
+/* =====================================================================
+   알림 픽업
+   ===================================================================== */
+function addFromText(raw, silent) {
+  const r = classify(raw);
+  if (!r) return null;
+  if (!r.type) { if (!silent) toast('숨은 돈 후보가 아니에요'); return null; }
+
+  const exist = S.feed.find(f => f.type === r.type);
+  const now = new Date();
+  const time = (now.getMonth() + 1) + '/' + now.getDate() + ' ' +
+    String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+
+  if (exist) {
+    exist.count = (exist.count || 1) + 1;
+    exist.time = time;
+    exist.raw = raw;
+    if (r.amount > exist.amount) { exist.amount = r.amount; exist.title = r.title; exist.desc = r.desc; }
+    if (!silent) toast('이미 잡은 항목이에요 · ' + exist.count + '회 감지');
+  } else {
+    S.feed.push({
+      id: 'f' + Date.now() + Math.floor(Math.random() * 999),
+      ts: Date.now(), type: r.type, title: r.title, desc: r.desc,
+      amount: r.amount, raw: raw, time: time, count: 1
+    });
+    if (!silent) toast('픽업! ' + (r.amount > 0 ? '+' + wonTxt(r.amount) : r.title));
+  }
+  save();
+  renderAll();
+  return r;
+}
+
+/* =====================================================================
+   진단 위저드
+   ===================================================================== */
+let WQ = [], WI = 0, WANS = {};
+
+function buildSteps() {
+  return [
+    {
+      key: 'rent', q: '지금 월세로 살고 있나요?',
+      h: '월세 세액공제는 최대 5년치까지 소급해서 돌려받을 수 있어요.',
+      opts: [{ v: 'yes', t: '네, 월세예요' }, { v: 'no', t: '아니요 (전세·자가)' }],
+      follow: {
+        when: 'yes', key: 'rentAmount', q: '월세는 한 달에 얼마인가요?', h: '관리비는 빼고 월세만 넣어 주세요.',
+        opts: [30, 40, 50, 60, 70, 80].map(m => ({ v: m * 10000, t: m + '만 원' }))
+      }
+    },
+    { key: 'job', q: '최근 5년 안에 이직이나 퇴사를 했나요?', h: '연말정산이 중간에 끊기면 환급액이 남아 있는 경우가 많아요.',
+      opts: [{ v: 'yes', t: '네, 있었어요' }, { v: 'no', t: '아니요' }] },
+    { key: 'fee', q: '한 달 휴대폰 요금은 얼마쯤인가요?', h: '선택약정 25% 할인이 끊긴 채로 내고 있으면 매달 1~2만 원이 새요.',
+      opts: [30000, 50000, 65000, 80000, 95000].map(v => ({ v, t: won(v) + '원' })) },
+    { key: 'contract', q: '선택약정 25% 할인을 받고 있나요?', h: '모르면 통신사 앱에서 "선택약정 만료일"을 확인해 보세요.',
+      opts: [{ v: 'yes', t: '받고 있어요' }, { v: 'no', t: '안 받아요' }, { v: 'unknown', t: '모르겠어요' }] },
+    { key: 'subs', q: '안 쓰는데 결제되는 구독이 있나요?', h: '넷플릭스·유튜브·쿠팡 와우처럼 매달 자동결제되는 서비스요.',
+      opts: [{ v: 'yes', t: '네, 있어요' }, { v: 'no', t: '없어요' }, { v: 'unknown', t: '모르겠어요' }] },
+    { key: 'cards', q: '지금까지 써 본 은행·카드가 몇 개인가요?', h: '잊고 있던 계좌와 카드 포인트가 남아 있을 수 있어요.',
+      opts: [{ v: '1', t: '1~2개' }, { v: '3', t: '3~4개' }, { v: '5', t: '5개 이상' }] },
+    { key: 'ins', q: '가입한 보험이 있나요?', h: '만기·중도 보험금을 안 찾아간 경우가 생각보다 많아요.',
+      opts: [{ v: 'yes', t: '있다' }, { v: 'no', t: '없다' }, { v: 'unknown', t: '모르겠다' }] }
+  ];
+}
+
+function startWizard() { WQ = buildSteps(); WI = 0; WANS = {}; go('wiz'); renderWiz(); }
+
+function renderWiz() {
+  const step = WQ[WI];
+  $('#wizBar').innerHTML = Array.from({ length: 8 }, (_, i) => '<i class="' + (i <= WI ? 'on' : '') + '"></i>').join('');
+  $('#wizBody').innerHTML =
+    '<div class="wiz-q">' + hl(step.q) + '</div>' +
+    '<div class="wiz-h">' + hl(step.h || '') + '</div>' +
+    '<div class="wiz-opts">' + step.opts.map(o =>
+      '<button class="opt ' + (String(WANS[step.key]) === String(o.v) ? 'on' : '') + '" data-opt="' + esc(o.v) + '">' +
+      '<span>' + esc(o.t) + '</span><span style="opacity:.35">›</span></button>').join('') +
+    '</div>' + (WI > 0 ? '<button class="wiz-back" data-back="1">← 이전 질문</button>' : '');
+}
+
+function answerWiz(v) {
+  const step = WQ[WI];
+  WANS[step.key] = v;
+  if (step.follow && String(step.follow.when) === String(v)) {
+    if (!WQ[WI + 1] || WQ[WI + 1].key !== step.follow.key) {
+      WQ.splice(WI + 1, 0, { key: step.follow.key, q: step.follow.q, h: step.follow.h, opts: step.follow.opts });
+    }
+  }
+  if (step.key === 'rent' && String(v) !== 'yes') WQ = WQ.filter((q2, i2) => !(q2.key === 'rentAmount' && i2 === WI + 1));
+  if (WI < WQ.length - 1) { WI++; renderWiz(); } else finishWizard();
+}
+
+function finishWizard() {
+  S.answers = Object.assign({}, WANS);
+  if (WANS.fee) S.fee = String(WANS.fee);
+  if (WANS.contract) S.sim.contract = WANS.contract;
+  if (WANS.cards) { S.sim.cards = String(WANS.cards); S.sim.banks = String(WANS.cards); }
+  if (WANS.ins) S.sim.ins = WANS.ins;
+  if (WANS.subs === 'yes' && !Object.keys(S.subs).length) S.subs = { netflix: true, youtube: true };
+  S.done = true; save();
+
+  go('wiz');
+  const lines = ['결제·이체 내역 확인 중…', '월세·세금 공제 계산 중…', '통신·구독 누수 계산 중…', '청구 가이드 정리 중…'];
+  $('#wizBar').innerHTML = '';
+  $('#wizBody').innerHTML = '<div class="scan"><div class="radar"><i></i><i></i><i></i><div class="core">🔎</div></div>' +
+    '<div class="t">숨은 돈을 찾고 있어요</div><div class="s" id="scanLine">' + lines[0] + '</div></div>';
+  let li = 0;
+  const iv = setInterval(() => { li++; const el = $('#scanLine'); if (el && lines[li]) el.textContent = lines[li]; }, 420);
+  setTimeout(() => { clearInterval(iv); renderAll(); go('result'); }, 1750);
+}
+
+/* =====================================================================
+   결제 / 잠금
+   ===================================================================== */
+function openUnlock() {
+  if (S.unlocked) { toast('이미 전체 열려 있어요'); go('result'); return; }
+  openSheet(
+    '<h3>전체 청구 가이드 열기</h3>' +
+    '<p>발견한 항목마다 <b>신청 순서 · 필요 서류 · 청구 체크리스트 · 문의 멘트</b>를 그대로 따라 하면 끝나요.</p>' +
+    '<div class="price num">' + won(CONFIG.PRICE) + '원<small>' + won(4900) + '원</small></div>' +
+    '<p style="font-size:12px;color:#8B95A1">1회 결제 · 한 번 열면 이 브라우저에서 계속 열려 있어요.</p>' +
+    '<div class="hint term-hint" style="padding:2px 0 0"><span class="q">?</span><span>가이드 안의 어려운 말은 <b>눌러서</b> 바로 뜻을 볼 수 있어요.</span></div>' +
+    '<div style="margin:14px 0 4px">' +
+    '<div class="perk"><i>✓</i><span>항목별 신청 순서 (그대로 따라 하면 끝)</span></div>' +
+    '<div class="perk"><i>✓</i><span>필요 서류 체크리스트</span></div>' +
+    '<div class="perk"><i>✓</i><span>세무서·고객센터에 그대로 붙여넣는 멘트</span></div>' +
+    '<div class="perk"><i>✓</i><span>공식 조회 창구 바로가기</span></div>' +
+    '</div>' +
+    '<div style="background:#F7F8FA;border-radius:14px;padding:12px 14px;margin:4px 0 2px">' +
+    '<div class="hint" style="padding:5px 0"><span class="q">1</span><span>아래 버튼으로 <b>신청서(구글폼)</b>를 열어 <b>' + won(CONFIG.PRICE) + '원</b>을 계좌이체하고 입금자명·이메일을 적어 내요.</span></div>' +
+    '<div class="hint" style="padding:5px 0"><span class="q">2</span><span>입금이 확인되면 <b>해제 코드</b>가 메일로 와요.</span></div>' +
+    '<div class="hint" style="padding:5px 0"><span class="q">3</span><span>아래 <b>해제 코드 입력</b>에 그 코드를 넣으면 전체 가이드가 열려요.</span></div>' +
+    '</div>' +
+    '<button class="btn btn-pri mt12" id="payBtn">' + won(CONFIG.PRICE) + '원 계좌이체 신청서 작성</button>' +
+    '<button class="btn btn-gray btn-sm mt8" id="paidBtn">해제 코드 입력</button>' +
+    '<p style="font-size:11.5px;color:#AEB6BF;margin-top:14px;line-height:1.6">입금 계좌는 신청서 안에 안내돼요(우리은행). ' + won(CONFIG.PRICE) + '원 계좌이체 신청서 작성 후 받은 해제 코드를 입력해 주세요. 알림 분류는 <b>기기 안에서만</b> 처리됩니다.</p>' +
+    '<p style="font-size:11px;color:#C0C8D2;margin-top:10px">어? 내돈! · 정보 안내 서비스</p>'
+  );
+  $('#payBtn').onclick = () => {
+    const url = CONFIG.PAYMENT_URL;
+    if (!url || url.indexOf('example.com') >= 0) {
+      openSheet('<h3>신청서 준비 중</h3><p>판매 페이지 주소가 아직 연결되지 않았어요.</p>' +
+        '<div class="script" style="background:#F7F8FA;border:1px solid #E5E8EB;border-radius:12px;padding:12px;margin-top:10px">코드 상단 <b>CONFIG.PAYMENT_URL</b> 에 판매 링크를 넣으면 이 버튼이 바로 그 링크로 연결됩니다.</div>' +
+        '<button class="btn btn-gray btn-sm mt16" id="soonClose">닫기</button>');
+      $('#soonClose').onclick = () => closeSheet();
+      return;
+    }
+    window.open(url, '_blank', 'noopener');
+    toast('신청서를 내고, 해제 코드를 받으면 다시 와 주세요');
+  };
+  $('#paidBtn').onclick = () => {
+    openSheet('<h3>해제 코드 입력</h3><p>신청서를 내고 입금을 확인한 뒤 <b>메일로 받으신 해제 코드</b>를 입력해 주세요.</p>' +
+      '<div class="field mt16"><input class="inp" id="codeInput" placeholder="해제 코드"></div>' +
+      '<button class="btn btn-pri mt8" id="codeOk">확인</button>' +
+      '<p style="font-size:11.5px;color:#AEB6BF;margin-top:12px">코드가 아직 없다면 신청하신 메일의 스팸함을 확인해 보세요.</p>');
+    $('#codeOk').onclick = async () => {
+      const v = ($('#codeInput').value || '').trim().toUpperCase();
+      if (!v) { toast('코드를 입력해 주세요'); return; }
+      if (await codeMatches(v)) { unlockDemo(); }
+      else toast('코드가 맞지 않아요');
+    };
+  };
+}
+
+function toggleTerms() {
+  S.termsOn = !S.termsOn;
+  save();
+  renderAll();
+  toast(S.termsOn ? '용어 풀이 표시를 켰어요' : '용어 풀이 표시를 껐어요');
+}
+
+
+/* SHA-256 — 해제 코드 검증용 (외부 라이브러리 없이, 어디서나 같은 결과) */
+function sha256Hex(str) {
+  const K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  const H0 = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const rr = (v, n) => (v >>> n) | (v << (32 - n));
+  const b = [];
+  for (let i = 0; i < str.length; i++) {
+    const c = str.charCodeAt(i);
+    if (c < 0x80) b.push(c);
+    else if (c < 0x800) { b.push(0xc0 | (c >> 6), 0x80 | (c & 63)); }
+    else if (c < 0x10000) { b.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63)); }
+    else { b.push(0xf0 | (c >> 18), 0x80 | ((c >> 12) & 63), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63)); }
+  }
+  const bits = b.length * 8;
+  b.push(0x80);
+  while (b.length % 64 !== 56) b.push(0);
+  for (let i = 7; i >= 0; i--) b.push(i >= 4 ? 0 : (bits >>> (i * 8)) & 255);
+  const H = H0.slice(), w = new Array(64);
+  for (let i = 0; i < b.length; i += 64) {
+    for (let j = 0; j < 16; j++) w[j] = (b[i + j * 4] << 24) | (b[i + j * 4 + 1] << 16) | (b[i + j * 4 + 2] << 8) | b[i + j * 4 + 3];
+    for (let j = 16; j < 64; j++) {
+      const s0 = rr(w[j - 15], 7) ^ rr(w[j - 15], 18) ^ (w[j - 15] >>> 3);
+      const s1 = rr(w[j - 2], 17) ^ rr(w[j - 2], 19) ^ (w[j - 2] >>> 10);
+      w[j] = (w[j - 16] + s0 + w[j - 7] + s1) | 0;
+    }
+    let a = H[0], bb = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+    for (let j = 0; j < 64; j++) {
+      const S1 = rr(e, 6) ^ rr(e, 11) ^ rr(e, 25);
+      const ch = (e & f) ^ (~e & g);
+      const t1 = (h + S1 + ch + K[j] + w[j]) | 0;
+      const S0 = rr(a, 2) ^ rr(a, 13) ^ rr(a, 22);
+      const mj = (a & bb) ^ (a & c) ^ (bb & c);
+      const t2 = (S0 + mj) | 0;
+      h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = bb; bb = a; a = (t1 + t2) | 0;
+    }
+    H[0] = (H[0] + a) | 0; H[1] = (H[1] + bb) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+    H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+  }
+  return H.map(x => (x >>> 0).toString(16).padStart(8, '0')).join('');
+}
+
+/* 해제 코드 검증 — 브라우저 WebCrypto(SHA-256)를 우선 쓰고, 없을 때만 내장 구현 */
+async function codeMatches(v) {
+  if (window.crypto && crypto.subtle && crypto.subtle.digest) {
+    try {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v));
+      const hex = Array.from(new Uint8Array(buf)).map(x => x.toString(16).padStart(2, '0')).join('');
+      return hex === CONFIG.UNLOCK_HASH;
+    } catch (e) { /* file:// 등에서는 내장 구현으로 */ }
+  }
+  return sha256Hex(v) === CONFIG.UNLOCK_HASH;
+}
+
+function unlockDemo() {
+  S.unlocked = true;
+  try { localStorage.setItem(CONFIG.UNLOCK_KEY, '1'); } catch (e) {}
+  save(); closeSheet(); renderAll();
+  toast('전체 가이드가 열렸어요');
+}
+
+/* =====================================================================
+   시트
+   ===================================================================== */
+function openSheet(html) {
+  const w = $('#sheetWrap');
+  $('#sheet').innerHTML = '<div class="grip"></div>' + html;
+  w.classList.remove('hidden');
+  w.setAttribute('aria-hidden', 'false');
+  requestAnimationFrame(() => w.classList.add('in'));
+}
+function closeSheet() {
+  const w = $('#sheetWrap');
+  w.classList.remove('in');
+  setTimeout(() => { w.classList.add('hidden'); w.setAttribute('aria-hidden', 'true'); }, 220);
+}
+
+function openSettings() {
+  openSheet('<h3>설정</h3>' +
+    '<p>결제 내역·진단 입력값은 <b>이 기기 브라우저에만</b> 저장돼요. 서버로 보내지 않습니다.</p>' +
+    '<div class="mt16"></div>' +
+    '<button class="btn btn-gray btn-sm mt8" id="stReset">모든 입력·알림 초기화</button>' +
+    '<button class="btn btn-gray btn-sm mt8" id="stPrice">가격·결제 정보</button>' +
+    '<div class="set-row mt16"><div class="grow"><div class="n">용어 풀이 표시</div>' +
+      '<div class="d">본문의 어려운 말에 점선 밑줄과 설명을 붙여요</div></div>' +
+      '<button class="switch" id="stTermsSwitch" role="switch" aria-label="용어 풀이 표시"><i></i></button></div>' +
+    '<button class="btn btn-gray btn-sm mt8" id="stTerms">쉬운 용어 풀이 전체 보기</button>' +
+    '<p style="font-size:11.5px;color:#AEB6BF;margin-top:16px">어? 내돈! v1.0 · 정보 안내 서비스</p>');
+  $('#stReset').onclick = () => {
+    S.answers = {}; S.sim = { banks: null, cards: null, ins: null, contract: null, steps: null };
+    S.fee = ''; S.cardFee = ''; S.med = ''; S.subs = {}; S.feed = []; S.checks = {}; S.done = false;
+    save(); closeSheet(); renderAll(); go('home'); toast('모두 지웠어요');
+  };
+  $('#stTerms').onclick = () => { closeSheet(); setTimeout(() => go('terms'), 180); };
+  const stSwitch = $('#stTermsSwitch');
+  if (stSwitch) {
+    stSwitch.classList.toggle('on', !!S.termsOn);
+    stSwitch.setAttribute('aria-checked', String(!!S.termsOn));
+    stSwitch.onclick = () => { toggleTerms(); stSwitch.classList.toggle('on', !!S.termsOn); stSwitch.setAttribute('aria-checked', String(!!S.termsOn)); };
+  }
+  $('#stPrice').onclick = () => {
+    openSheet('<h3>가격·결제 정보</h3>' +
+      '<p>전체 청구 가이드 <b>' + won(CONFIG.PRICE) + '원</b> (1회 결제)</p>' +
+      '<p style="font-size:12.5px">결제 수단: <b>우리은행 계좌이체 (구글폼 신청서)</b></p>' +
+      '<p style="font-size:12.5px">신청서: <b>' + (CONFIG.PAYMENT_URL.indexOf('example.com') >= 0 ? '아직 연결 안 됨' : '연결됨') + '</b></p>' +
+      '<p style="font-size:12px;color:#8B95A1">환불: 결제 후 7일 이내, 가이드를 열어보지 않았다면 전액 환불해 드려요. 문의는 판매 페이지에 적힌 연락처로 주세요.</p>' +
+      '<button class="btn btn-gray btn-sm mt16" data-close="1">닫기</button>');
+  };
+}
+
+/* =====================================================================
+   이벤트
+   ===================================================================== */
+function bind() {
+  document.addEventListener('click', e => {
+    const tm = e.target.closest('[data-term]');
+    if (tm) {
+      if (!S.termsOn) return;
+      e.preventDefault(); e.stopPropagation(); openTerm(tm.dataset.term); return;
+    }
+    if (e.target.closest('#termsLink')) { go('terms'); return; }
+    if (e.target.closest('#footTerms') || e.target.closest('#termsSwitch')) { toggleTerms(); return; }
+
+    const goEl = e.target.closest('[data-go]');
+    if (goEl) { e.preventDefault(); go(goEl.dataset.go); return; }
+
+    if (e.target.closest('[data-close]')) { closeSheet(); return; }
+
+    const cp = e.target.closest('[data-copy]');
+    if (cp) { copyText(cp.dataset.copy); return; }
+
+    const ck = e.target.closest('[data-chk]');
+    if (ck) {
+      const [id, idx] = ck.dataset.chk.split(':');
+      if (!S.checks[id]) S.checks[id] = {};
+      S.checks[id][idx] = !S.checks[id][idx];
+      save();
+      ck.classList.toggle('on', !!S.checks[id][idx]);
+      renderAll();
+      return;
+    }
+
+    if (e.target.closest('.lockbar') || e.target.closest('.guide.lock')) { openUnlock(); return; }
+
+    const sub = e.target.closest('[data-sub]');
+    if (sub) {
+      S.subs[sub.dataset.sub] = !S.subs[sub.dataset.sub];
+      save(); renderAll(); return;
+    }
+
+    const seg = e.target.closest('.seg button[data-v]');
+    if (seg) {
+      const box = seg.closest('.seg');
+      $$('button', box).forEach(b => b.classList.remove('on'));
+      seg.classList.add('on');
+      S.sim[box.dataset.seg] = seg.dataset.v;
+      save(); renderAll(); return;
+    }
+
+    const smp = e.target.closest('[data-sample]');
+    if (smp) {
+      const k = smp.dataset.sample;
+      if (k === 'all') {
+        Object.keys(SAMPLE).forEach((key, i) => setTimeout(() => addFromText(SAMPLE[key], true), i * 260));
+        setTimeout(() => { renderAll(); toast('샘플 4건을 픽업했어요'); }, 1100);
+      } else addFromText(SAMPLE[k]);
+      return;
+    }
+
+    const fi = e.target.closest('[data-feed]');
+    if (fi) {
+      const idx = Number(fi.dataset.feed);
+      const item = S.feed[idx];
+      if (!item) return;
+      const g = item.type ? G[item.type] : null;
+      if (g) go(g.cat); else { go('feed'); toast('분류하지 못한 알림이에요'); }
+      return;
+    }
+
+    const opt = e.target.closest('[data-opt]');
+    if (opt) { answerWiz(opt.dataset.opt); return; }
+    if (e.target.closest('[data-back]')) { if (WI > 0) { WI--; renderWiz(); } return; }
+
+    if (e.target.closest('#startBtn')) { startWizard(); return; }
+    if (e.target.closest('#resUnlock')) { openUnlock(); return; }
+    if (e.target.closest('#feedAllBtn')) { go('feed'); return; }
+    if (e.target.closest('#setBtn')) { openSettings(); return; }
+  });
+
+  // 붙여넣기 → 엔터 없이 버튼/자동 감지
+  ['#pasteBox', '#pasteBox2'].forEach(sel => {
+    const el = $(sel); if (!el) return;
+    let tmo = null;
+    el.addEventListener('input', () => {
+      clearTimeout(tmo);
+      const v = el.value.trim();
+      if (v.length < 6) return;
+      tmo = setTimeout(() => {
+        const r = addFromText(v, true);
+        el.value = '';
+        if (r && r.type) toast('픽업! ' + (r.amount > 0 ? '+' + wonTxt(r.amount) : r.title));
+        else toast('결제처를 못 읽었어요');
+      }, 900);
+    });
+  });
+
+  $('#feeInput').addEventListener('input', e => {
+    const v = e.target.value.replace(/[^0-9]/g, '');
+    e.target.value = v; S.fee = v; save(); renderAll();
+  });
+  $('#feeCardInput').addEventListener('input', e => {
+    const v = e.target.value.replace(/[^0-9]/g, '');
+    e.target.value = v; S.cardFee = v; save(); renderAll();
+  });
+  $('#medInput').addEventListener('input', e => {
+    const v = e.target.value.replace(/[^0-9]/g, '');
+    e.target.value = v; S.med = v; save(); renderAll();
+  });
+
+  document.addEventListener('input', e => {
+    const t = e.target;
+    if (t.dataset && t.dataset.subp) {
+      const item = SUBS.find(s => s.id === t.dataset.subp);
+      if (item) { item.p = n(t.value); save(); renderAll(); }
+    }
+  });
+
+  $('#sheetWrap').addEventListener('click', e => { if (e.target.dataset.close) closeSheet(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+}
+
+/* =====================================================================
+   시작
+   ===================================================================== */
+load();
+
+renderAll();
+bind();
+const TABS = ['home', 'blind', 'unknown', 'leak', 'coin'];
+let startView = TABS.indexOf(S.view) >= 0 ? S.view : 'home';
+if (S.view === 'result') startView = S.done ? 'result' : 'home';
+go(startView);
+if (S.view === 'feed') go('feed');
+</script>
+</body>
+</html>
