@@ -408,12 +408,19 @@
   function stripEnd(s) {
     return String(s || "").replace(/[.!?。！？\s]+$/, "");
   }
-  var STOP = ("그리고 하지만 그래서 그런데 그러나 정말 너무 많이 조금 이런 저런 그런 것이 것을 있습니다 있습니다 있어요 합니다 해요 하는 되는 위해 때문에 대한 에서 으로 부터 까지 보다 처럼 입니다 있으면 없는 같은 같아요 같습니다 우리 여러분 오늘 이번 지금 바로 다시 한번 제가 저는 나도 그냥 아주 매우 또한 역시 이제 어떤 무엇 그것 저것 합니다 했습니다 합니다 이렇게 저렇게 그렇게 있습니다 없습니다 입니다 습니다 드립니다 보세요 합니다 해봤습니다 생각합니다 같아요 같습니다 하는데 하면 해서 하고 이고 이며 라고 라는 다면 지만 면서").split(/\s+/);
+  var STOP = ("그리고 하지만 그래서 그런데 그러나 정말 너무 많이 조금 이런 저런 그런 것이 것을 있습니다 있어요 합니다 해요 하는 되는 위해 때문에 대한 에서 으로 부터 까지 보다 처럼 입니다 있으면 없는 같은 같아요 같습니다 우리 여러분 오늘 이번 지금 바로 다시 한번 제가 저는 나도 그냥 아주 매우 또한 역시 이제 어떤 무엇 그것 저것 했습니다 이렇게 저렇게 그렇게 없습니다 드립니다 보세요 해봤습니다 생각합니다 하는데 하면 해서 하고 이고 이며 라고 라는 다면 지만 면서 요즘 금방 약간 특히 사실 아마 물론 다만 함께 먼저 나중 정도 경우 부분 내용 이야기").split(/\s+/);
+  var VERB_END = /(습니다|합니다|입니다|됩니다|해요|어요|아요|에요|예요|세요|나요|가요|러요|네요|군요|죠|니까|니다|는데|지만|면서|으면|하면|해서|하게|하지|되는|였|았|었|겠|더라|는지|듯이|만큼|부터|까지|처럼|보다|마다|조차|밖에|도록|려고|라고|다고|냐고|쯤|씩)$/;
+  function looksVerb(w) {
+    if (VERB_END.test(w)) return true;
+    if (w.length <= 3 && /[고니며서든던져워려러켜]$/.test(w)) return true;
+    if (/(하는|되는|있는|없는|같은|싶은|보는|주는|받는|먹는|가는|오는|사는|않는)$/.test(w)) return true;
+    return false;
+  }
   function isStop(w) {
     for (var i = 0; i < STOP.length; i++) if (STOP[i] === w) return true;
     return false;
   }
-  var JOSA = ["으로서","으로써","에서는","에게서","이라고","라고","에서","에게","부터","까지","보다","처럼","으로","하고","이랑","랑","은","는","이","가","을","를","의","에","도","와","과","로","만","께"];
+  var JOSA = ["으로서","으로써","에서는","에게서","이라고","라고","에서","에게","부터","까지","보다","처럼","으로","하고","이랑","랑","한테","에선","에겐","은","는","이","가","을","를","의","에","도","와","과","로","만","께","엔"];
   function trimJosa(w) {
     if (w.length < 3) return w;
     for (var i = 0; i < JOSA.length; i++) {
@@ -431,6 +438,7 @@
       if (w.length < 2) continue;
       if (/^[0-9]+$/.test(w)) continue;
       if (isStop(w)) continue;
+      if (looksVerb(w)) continue;
       if (!count[w]) { count[w] = 0; order.push(w); }
       count[w] += w.length >= 4 ? 2 : 1;
     }
@@ -654,7 +662,8 @@
   }
 
   function metaDesc(ctx) {
-    var base = stripEnd(ctx.first || ctx.k1);
+    var base = String(ctx.first || ctx.k1).trim();
+    if (!/[.!?。！？]$/.test(base)) base = base + ".";
     var s = base + " " + ctx.target + "이 참고할 핵심과 주의할 점을 정리했습니다.";
     s = s.replace(/\s+/g, " ");
     if (s.length < 80) s = s + " " + ctx.k2 + "부터 차근차근 확인해 보세요.";
@@ -666,7 +675,8 @@
   }
   function tagsLine(ctx, max) {
     var tags = [], i;
-    for (i = 0; i < ctx.kw.length && tags.length < max - 3; i++) {
+    var cap = Math.min(ctx.kw.length, 4, max - 3);
+    for (i = 0; i < ctx.kw.length && tags.length < cap; i++) {
       var w = ctx.kw[i].replace(/[^0-9A-Za-z가-힣]/g, "");
       if (w.length >= 2) tags.push("#" + w);
     }
