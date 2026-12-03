@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="글 하나를 붙여넣고 톤과 타깃만 고르면 네이버 블로그·티스토리(SEO)·인스타그램·스레드·페이스북 5종 초안과 해시태그·제목 후보를 바로 만들어 드립니다. 설치 없이 브라우저에서, 입력한 글은 서버로 보내지 않습니다.">
+<meta name="theme-color" content="#123c52">
+<meta property="og:title" content="글 1개 → 블로그·SNS 5종 변환기">
+<meta property="og:description" content="한 번 쓴 글, 다섯 채널에 맞게 다시 배치해 드립니다. 네이버·티스토리·인스타·스레드·페이스북 초안 30초 완성.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23123c52'/%3E%3Ctext x='50' y='68' font-size='48' font-family='-apple-system,sans-serif' font-weight='700' fill='%23fff' text-anchor='middle'%3E5%3C/text%3E%3C/svg%3E">
+<title>글 1개 → 블로그·SNS 5종 변환기 · 굿 Bin</title>
+<style>
+  #mpApp, #mpApp *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  #mpApp{
+    --ink:#141d24; --sub:#5d6b78; --line:#e2e8ee; --bg:#f3f6f9; --card:#fff;
+    --brand:#123c52; --brand2:#1c5f7d; --accent:#0d8f6f; --soft:#e6f3ef;
+    --amber:#a86600; --amber-soft:#fff3dd; --red:#b5342a;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    color:var(--ink); background:var(--bg); line-height:1.55;
+    -webkit-text-size-adjust:100%; word-break:keep-all; overflow-wrap:anywhere;
+    margin:0; padding:0; min-height:100vh;
+  }
+  #mpApp p,#mpApp h1,#mpApp h2,#mpApp h3{margin:0}
+  #mpApp a{color:var(--brand2)}
+  #mpApp button{font-family:inherit;font-size:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  #mpApp .wrap{max-width:640px;margin:0 auto;padding:0 16px 46px}
+
+  /* header */
+  #mpApp .hd{position:sticky;top:0;z-index:40;background:rgba(18,60,82,.97);color:#fff;backdrop-filter:blur(6px)}
+  #mpApp .hd-in{max-width:640px;margin:0 auto;padding:11px 16px;display:flex;align-items:center;gap:10px}
+  #mpApp .hd-t{font-size:15px;font-weight:800;letter-spacing:-.3px;flex:1;line-height:1.2}
+  #mpApp .hd-t small{display:block;font-size:10.5px;font-weight:500;opacity:.72;letter-spacing:0;margin-top:2px}
+  #mpApp .badge-st{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 10px;font-size:11px;font-weight:700;background:rgba(255,255,255,.1);white-space:nowrap}
+  #mpApp .badge-st.on{background:#8ff0c8;border-color:#8ff0c8;color:#0b3b2c}
+
+  /* hero */
+  #mpApp .hero{padding:22px 0 4px}
+  #mpApp .kicker{display:inline-block;font-size:11px;font-weight:800;color:var(--accent);background:var(--soft);border-radius:999px;padding:4px 10px;margin-bottom:10px}
+  #mpApp .hero h1{font-size:25px;line-height:1.3;letter-spacing:-1.1px;font-weight:800;color:var(--brand)}
+  #mpApp .hero h1 em{font-style:normal;color:var(--accent)}
+  #mpApp .hero .lead{margin-top:9px;font-size:13.5px;color:var(--sub)}
+  #mpApp .flow{display:flex;align-items:center;gap:6px;margin-top:13px;font-size:11.5px;color:var(--brand);flex-wrap:wrap}
+  #mpApp .flow i{font-style:normal;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-weight:700}
+  #mpApp .flow b{color:#9aabb8;font-weight:600}
+
+  /* cards */
+  #mpApp .card{margin-top:13px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+  #mpApp .card-h{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  #mpApp .card-h .no{width:20px;height:20px;border-radius:7px;background:var(--brand);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  #mpApp .card-h h2{font-size:14.5px;font-weight:800;letter-spacing:-.3px;color:var(--brand);flex:1}
+  #mpApp .card-h .opt{font-size:10.5px;color:#95a3b0;font-weight:600}
+  #mpApp textarea,#mpApp input[type=text]{
+    width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 12px;font-size:13.5px;
+    font-family:inherit;color:var(--ink);background:#fbfcfd;line-height:1.6;resize:vertical;
+  }
+  #mpApp textarea{min-height:132px}
+  #mpApp textarea:focus,#mpApp input[type=text]:focus{outline:2px solid #bfe3d8;border-color:#9fd3c2;background:#fff}
+  #mpApp .row2{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+  #mpApp .row2>*{flex:1 1 140px;min-width:0}
+  #mpApp .mini{font-size:11px;color:var(--sub);margin-top:6px;line-height:1.5}
+  #mpApp .linkbtn{font-size:11.5px;font-weight:800;color:var(--brand2);text-decoration:underline;text-underline-offset:2px;padding:2px 0}
+  #mpApp .chips{display:flex;flex-wrap:wrap;gap:7px}
+  #mpApp .chip{border:1px solid var(--line);background:#fbfcfd;border-radius:11px;padding:8px 11px;font-size:12.5px;font-weight:700;color:#33424f}
+  #mpApp .chip[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 3px 10px rgba(18,60,82,.22)}
+  #mpApp .lbl{font-size:11.5px;font-weight:800;color:#8b98a5;letter-spacing:.3px;margin:12px 0 6px}
+  #mpApp .lbl:first-child{margin-top:0}
+
+  /* CTA */
+  #mpApp .cta{display:block;width:100%;margin-top:14px;background:var(--accent);color:#fff;font-weight:800;font-size:16px;border-radius:14px;padding:16px;text-align:center;box-shadow:0 7px 18px rgba(13,143,111,.3)}
+  #mpApp .cta:active{transform:translateY(1px)}
+  #mpApp .cta[disabled]{background:#b9c6cf;box-shadow:none}
+  #mpApp .under{display:flex;gap:6px;justify-content:center;margin-top:9px;font-size:11px;color:var(--sub);flex-wrap:wrap;text-align:center}
+  #mpApp .under span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+
+  /* results */
+  #mpApp #out{margin-top:20px;scroll-margin-top:70px}
+  #mpApp .out-h{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 9px}
+  #mpApp .out-h h2{font-size:15.5px;font-weight:800;color:var(--brand);letter-spacing:-.3px}
+  #mpApp .out-h span{font-size:11.5px;color:var(--sub)}
+  #mpApp .tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:3px;-webkit-overflow-scrolling:touch}
+  #mpApp .tab{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:11px;padding:8px 11px;font-size:12.5px;font-weight:700;color:#44525f;display:flex;align-items:center;gap:5px}
+  #mpApp .tab[aria-selected=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+  #mpApp .tab .lk{font-size:10px;opacity:.9}
+
+  #mpApp .panel{margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+  #mpApp .p-h{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  #mpApp .p-h .ico{font-size:17px}
+  #mpApp .p-h h3{font-size:14.5px;font-weight:800;color:var(--brand);letter-spacing:-.3px;flex:1}
+  #mpApp .p-h .cnt{font-size:11px;color:#8b98a5;font-weight:700}
+  #mpApp .meta{border:1px solid #d9e7f0;background:#f4fafd;border-radius:11px;padding:10px 11px;margin-bottom:10px;font-size:12px;line-height:1.6;color:#2b4250}
+  #mpApp .meta .m{display:flex;gap:6px;margin:3px 0}
+  #mpApp .meta .m b{color:var(--brand);flex:0 0 62px;font-size:11px;padding-top:2px}
+  #mpApp .meta .m span{flex:1;min-width:0}
+  #mpApp .pre{
+    white-space:pre-wrap;font-family:inherit;font-size:13px;line-height:1.72;color:#1c2a33;
+    background:#fbfcfd;border:1px solid var(--line);border-radius:11px;padding:12px;max-height:420px;overflow:auto;
+  }
+  #mpApp .pre.blur{filter:blur(4.5px);user-select:none;pointer-events:none;max-height:170px;overflow:hidden}
+  #mpApp .lockwrap{position:relative;margin-top:-64px;text-align:center;padding:0 4px}
+  #mpApp .lockwrap .lk-t{font-size:12.5px;font-weight:800;color:var(--brand);margin-bottom:8px}
+  #mpApp .lockwrap .lk-s{font-size:11.5px;color:var(--sub);margin-bottom:10px}
+  #mpApp .btn-lock{display:inline-block;background:var(--brand);color:#fff;font-weight:800;font-size:13px;border-radius:11px;padding:11px 16px}
+  #mpApp .btn-copy{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:10px;background:#eef4f8;border:1px solid #d5e2ea;color:var(--brand);border-radius:11px;padding:11px;font-size:13px;font-weight:800}
+  #mpApp .btn-copy.ok{background:var(--soft);border-color:#b7e2d2;color:#0a6b52}
+  #mpApp .btn-row{display:flex;gap:7px;margin-top:10px}
+  #mpApp .btn-row .btn-copy{margin-top:0}
+  #mpApp .btn-copy.ghost{background:#fff}
+
+  /* seo */
+  #mpApp .seo{margin-top:12px}
+  #mpApp .seo .li{display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-top:1px dashed var(--line);font-size:12.5px;line-height:1.6}
+  #mpApp .seo .li:first-of-type{border-top:0}
+  #mpApp .seo .li .n{flex:0 0 18px;height:18px;border-radius:6px;background:#e6f3ef;color:#0a6b52;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:2px}
+  #mpApp .seo .li .t{flex:1;min-width:0}
+  #mpApp .seo .li .t b{display:block;font-size:10.5px;color:#8b98a5;font-weight:700;margin-bottom:1px}
+
+  /* pay */
+  #mpApp .pay{margin-top:18px;background:linear-gradient(160deg,#123c52,#1c5f7d);border-radius:18px;padding:18px 16px;color:#fff}
+  #mpApp .pay h3{font-size:16.5px;font-weight:800;letter-spacing:-.4px}
+  #mpApp .pay .ps{font-size:12px;opacity:.8;margin-top:5px;line-height:1.55}
+  #mpApp .pay .price-row{display:flex;align-items:baseline;gap:8px;margin-top:12px}
+  #mpApp .pay .price{font-size:24px;font-weight:800;letter-spacing:-.6px}
+  #mpApp .pay .once{font-size:11.5px;opacity:.78}
+  #mpApp .pay ul{list-style:none;padding:0;margin:12px 0 0;font-size:12.5px}
+  #mpApp .pay li{display:flex;gap:7px;padding:4px 0;opacity:.94}
+  #mpApp .pay li i{font-style:normal;color:#8ff0c8;font-weight:800}
+  #mpApp .acct{margin-top:13px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:13px;padding:11px 12px}
+  #mpApp .acct .bk{font-size:11px;opacity:.75}
+  #mpApp .acct .no{font-size:17px;font-weight:800;letter-spacing:.4px;margin-top:2px}
+  #mpApp .acct .ho{font-size:11.5px;opacity:.82;margin-top:2px}
+  #mpApp .pay .btn-w{display:block;width:100%;margin-top:12px;background:#fff;color:var(--brand);font-weight:800;font-size:14px;border-radius:12px;padding:13px;text-align:center;text-decoration:none}
+  #mpApp .pay .btn-cp{display:block;width:100%;margin-top:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;font-weight:700;font-size:12.5px;border-radius:11px;padding:10px;text-align:center}
+  #mpApp .pay .tip{font-size:10.5px;opacity:.72;margin-top:9px;line-height:1.5}
+
+  /* code */
+  #mpApp .code{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+  #mpApp .code label{display:block;font-size:12.5px;font-weight:800;color:var(--brand);margin-bottom:7px}
+  #mpApp .code-in{display:flex;gap:7px}
+  #mpApp .code-in input{flex:1;text-transform:uppercase;letter-spacing:.5px;font-weight:700}
+  #mpApp .code-in button{flex:0 0 auto;background:var(--brand);color:#fff;font-weight:800;font-size:13px;border-radius:11px;padding:0 16px}
+  #mpApp .msg{font-size:11.5px;margin-top:7px;color:var(--red);min-height:16px;line-height:1.5}
+  #mpApp .msg.ok{color:#0a6b52;font-weight:700}
+
+  #mpApp .note{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px;font-size:11.5px;color:var(--sub);line-height:1.65}
+  #mpApp .note b{color:#33424f}
+  #mpApp footer{text-align:center;font-size:11px;color:#96a3af;margin-top:20px;line-height:1.7}
+  #mpApp footer b{color:#5d6b78}
+
+  #mpApp .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:rgba(16,32,42,.94);color:#fff;font-size:12.5px;font-weight:700;padding:11px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.22s;z-index:90;max-width:88vw;text-align:center}
+  #mpApp .toast.on{opacity:1;transform:translate(-50%,0)}
+  #mpApp .hid{display:none!important}
+</style>
+</head>
+<body>
+<div id="mpApp">
+  <header class="hd">
+    <div class="hd-in">
+      <div class="hd-t">글 1개 → 5종 변환기<small>굿 Bin · 블로그·SNS 초안 정리 도구</small></div>
+      <span class="badge-st" id="stBadge">체험판</span>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <section class="hero">
+      <span class="kicker">2,900원 · 1회 결제 · 정기결제 아님</span>
+      <h1>한 번 쓴 글,<br><em>다섯 채널</em>에 맞게 다시 배치</h1>
+      <p class="lead">네이버 블로그 · 티스토리(SEO) · 인스타그램 · 스레드 · 페이스북. 톤과 타깃만 고르면 채널 형식에 맞춘 초안과 해시태그·제목 후보가 바로 나옵니다.</p>
+      <div class="flow"><i>① 글 붙여넣기</i><b>→</b><i>② 톤·타깃 선택</i><b>→</b><i>③ 복사해서 붙이기</i></div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><span class="no">1</span><h2>가지고 있는 글을 붙여넣으세요</h2><span class="opt">필수</span></div>
+      <textarea id="srcText" placeholder="블로그 글, 메모, 제품 설명, 후기 등 아무 글이나 괜찮습니다. 2~3문장만 있어도 5종 초안이 나옵니다." aria-label="원본 글"></textarea>
+      <div class="row2">
+        <input type="text" id="srcTitle" placeholder="제목 (선택 · 비우면 자동 생성)" aria-label="제목">
+        <input type="text" id="srcKw" placeholder="핵심 키워드 (선택 · 쉼표로 구분)" aria-label="핵심 키워드">
+      </div>
+      <p class="mini">예시 글로 먼저 눌러보셔도 됩니다. <button class="linkbtn" id="btnSample" type="button">예시 글 채우기</button></p>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><span class="no">2</span><h2>말투와 읽는 사람을 골라주세요</h2></div>
+      <p class="lbl">말투</p>
+      <div class="chips" id="toneChips"></div>
+      <p class="lbl">읽는 사람</p>
+      <div class="chips" id="targetChips"></div>
+    </section>
+
+    <button class="cta" id="btnGen" type="button">5종 초안 만들기</button>
+    <div class="under">
+      <span>무료: 인스타그램·스레드 2종</span><span id="freeCnt">오늘 무료 0/5회</span><span>서버 전송 없음</span>
+    </div>
+
+    <section id="out" class="hid">
+      <div class="out-h">
+        <h2>완성된 초안</h2>
+        <span id="outInfo">탭을 눌러 채널별로 확인하세요</span>
+      </div>
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <div id="panels"></div>
+
+      <section class="card seo" id="seoCard">
+        <div class="card-h"><span class="no">3</span><h2>제목 후보 · SEO 태그</h2><span class="opt" id="seoOpt">이용권</span></div>
+        <div id="seoBody"></div>
+      </section>
+    </section>
+
+    <section class="code" id="codeCard">
+      <label for="codeInput">이미 결제했어요 · 해제 코드 입력</label>
+      <div class="code-in">
+        <input id="codeInput" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="메일로 받은 코드" aria-label="해제 코드">
+        <button id="btnUnlock" type="button">열기</button>
+      </div>
+      <div class="msg" id="codeMsg"></div>
+    </section>
+
+    <section class="pay" id="payCard">
+      <h3>5종 전체 · 무제한으로 열기</h3>
+      <p class="ps">무료 체험은 인스타그램·스레드 2종, 하루 5회까지입니다. 이용권을 열면 네이버 블로그·티스토리(SEO)·페이스북과 제목 후보 5개, 해시태그 세트, 무제한 변환이 모두 열립니다.</p>
+      <div class="price-row"><span class="price">2,900원</span><span class="once">1회 결제 · 기기 1대</span></div>
+      <ul>
+        <li><i>✓</i>블로그·SNS 5종 전체 초안</li>
+        <li><i>✓</i>제목 후보 5개 + 검색 설명·이미지 alt</li>
+        <li><i>✓</i>핵심 키워드 해시태그 세트</li>
+        <li><i>✓</i>변환 횟수 제한 없음</li>
+      </ul>
+      <div class="acct">
+        <div class="bk">입금 계좌 · 우리은행</div>
+        <div class="no" id="acctNo">1005-504-942325</div>
+        <div class="ho">예금주: 굿 Bin</div>
+      </div>
+      <a class="btn-w" id="btnForm" href="#" target="_blank" rel="noopener">입금 후 주문서 작성하기 →</a>
+      <button class="btn-cp" id="btnCopyAcct" type="button">계좌번호 복사</button>
+      <p class="tip">입금자명이 다르면 확인이 늦어질 수 있습니다. 입금 확인 후 해제 코드를 주문서에 적은 이메일로 보내 드립니다. 코드는 주문서에 적혀 있지 않습니다.</p>
+    </section>
+
+    <div class="note">
+      <b>이용 안내</b><br>
+      입력한 글과 선택한 값은 <b>이 브라우저에만</b> 저장되며 서버로 보내지 않습니다. 브라우저 기록을 지우면 입력 내용과 잠금 해제 상태도 함께 사라지므로 코드를 다시 넣어 주세요.<br>
+      이 도구는 문장을 채널 형식에 맞게 <b>다시 배치하고 다듬는</b> 방식이며, 없던 사실이나 수치를 새로 만들어 넣지 않습니다. 게시 전에 한 번 읽어 보시고, 광고·제휴 표시나 사실 확인이 필요한 부분은 직접 보완해 주세요.
+    </div>
+
+    <footer>
+      <b>굿 Bin</b> · 글 1개 → 블로그·SNS 5종 변환기<br>© 2026 굿 Bin
+    </footer>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ============ 설정 ============ */
+  var CONFIG = {
+    PRICE: 2900,
+    BANK: "우리은행",
+    ACCOUNT: "1005-504-942325",
+    HOLDER: "굿 Bin",
+    FORM_URL: "https://docs.google.com/forms/d/e/1FAIpQLSc1T08n1o193D1VFX0iZs42mSCT21dP_iwnzmmaRhWxA79CMg/viewform",
+    /* 해제 코드는 SHA-256 해시로만 비교합니다. 코드 원문은 결제 확인 후 메일로 발급합니다. */
+    UNLOCK_SHA256: "77d9c8d48c5524f6d818cd5e0eba3a2ffde00e2470836edce03dfadd3cb1db0b",
+    FREE_LIMIT: 5,
+    K_UNLOCK: "multiPost.unlocked.v1",
+    K_USE: "multiPost.use.v1",
+    K_DRAFT: "multiPost.draft.v1"
+  };
+
+  var TONES = [
+    { id: "friendly", label: "친근하게" },
+    { id: "expert",   label: "전문가처럼" },
+    { id: "review",   label: "솔직 후기" },
+    { id: "info",     label: "정보 정리" }
+  ];
+  var TARGETS = ["20~30 직장인", "주부·육아맘", "사장님·자영업", "학생·취준생", "시니어", "관심 있는 누구나"];
+
+  var SAMPLE = {
+    text: "요즘 아침에 30분씩 걷고 있어요. 처음엔 힘들었는데 2주쯤 지나니 다리가 가벼워졌습니다. 걸으면서 들을 팟캐스트를 정해두면 시간이 금방 가요. 혈압도 조금 내려간 것 같습니다. 다만 무리하면 무릎이 아프니 하루 5분씩 늘리는 게 좋습니다.",
+    title: "",
+    kw: "아침 걷기, 유산소, 습관"
+  };
+
+  var state = {
+    unlocked: false,
+    used: 0,
+    usedDate: "",
+    tone: "friendly",
+    target: "20~30 직장인",
+    res: null
+  };
+
+  /* ============ 유틸 ============ */
+  function $(s) { return document.querySelector(s); }
+  function el(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt != null) e.textContent = txt;
+    return e;
+  }
+  function toast(msg) {
+    var t = $("#toast");
+    t.textContent = msg;
+    t.classList.add("on");
+    window.clearTimeout(toast._t);
+    toast._t = window.setTimeout(function () { t.classList.remove("on"); }, 1900);
+  }
+  function todayKey() {
+    var d = new Date();
+    return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+  }
+  function LSget(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function LSset(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+
+  /* ============ SHA-256 ============ */
+  function sha256Hex(str) {
+    var K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+      0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+      0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+      0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+      0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+      0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+      0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+      0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+    var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    var bytes = [], i, c, c2, cp;
+    for (i = 0; i < str.length; i++) {
+      c = str.charCodeAt(i);
+      if (c < 0x80) bytes.push(c);
+      else if (c < 0x800) bytes.push(0xc0 | (c >> 6), 0x80 | (c & 63));
+      else if (c < 0xd800 || c >= 0xe000) bytes.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+      else {
+        i++; c2 = str.charCodeAt(i);
+        cp = 0x10000 + (((c & 0x3ff) << 10) | (c2 & 0x3ff));
+        bytes.push(0xf0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+      }
+    }
+    var bits = bytes.length * 8;
+    bytes.push(0x80);
+    while (bytes.length % 64 !== 56) bytes.push(0);
+    bytes.push(0, 0, 0, 0);
+    bytes.push((bits >>> 24) & 255, (bits >>> 16) & 255, (bits >>> 8) & 255, bits & 255);
+
+    function rr(x, n) { return (x >>> n) | (x << (32 - n)); }
+    for (var off = 0; off < bytes.length; off += 64) {
+      var w = new Array(64);
+      for (i = 0; i < 16; i++) {
+        w[i] = (bytes[off + i * 4] << 24) | (bytes[off + i * 4 + 1] << 16) | (bytes[off + i * 4 + 2] << 8) | bytes[off + i * 4 + 3];
+      }
+      for (i = 16; i < 64; i++) {
+        var s0 = rr(w[i - 15], 7) ^ rr(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+        var s1 = rr(w[i - 2], 17) ^ rr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+      }
+      var a = H[0], b = H[1], cc = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (i = 0; i < 64; i++) {
+        var S1 = rr(e, 6) ^ rr(e, 11) ^ rr(e, 25);
+        var ch = (e & f) ^ (~e & g);
+        var t1 = (h + S1 + ch + K[i] + w[i]) | 0;
+        var S0 = rr(a, 2) ^ rr(a, 13) ^ rr(a, 22);
+        var maj = (a & b) ^ (a & cc) ^ (b & cc);
+        var t2 = (S0 + maj) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0; d = cc; cc = b; b = a; a = (t1 + t2) | 0;
+      }
+      H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + cc) | 0; H[3] = (H[3] + d) | 0;
+      H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+    }
+    var out = "";
+    for (i = 0; i < 8; i++) out += ("00000000" + (H[i] >>> 0).toString(16)).slice(-8);
+    return out;
+  }
+
+  /* ============ 문장 처리 ============ */
+  function clean(t) {
+    return String(t || "").replace(/\r\n?/g, "\n").replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
+  }
+  function splitParas(t) {
+    return clean(t).split(/\n{2,}/).map(function (p) {
+      return p.split("\n").map(function (l) { return l.trim(); }).filter(Boolean).join(" ");
+    }).filter(Boolean0);
+  }
+  function Boolean0(x) { return !!x; }
+  function splitSentences(t) {
+    var text = clean(t).replace(/\n+/g, " ");
+    var out = [], buf = "", enders = ".!?。！？";
+    for (var i = 0; i < text.length; i++) {
+      var ch = text.charAt(i);
+      buf += ch;
+      if (enders.indexOf(ch) > -1) {
+        var nx = text.charAt(i + 1);
+        if (nx && /[0-9]/.test(nx)) continue;
+        if (buf.trim().length > 1) { out.push(buf.trim()); buf = ""; }
+      }
+    }
+    if (buf.trim().length > 1) out.push(buf.trim());
+    if (!out.length) out = [text.trim()];
+    return out.filter(function (s) { return s.length > 1; });
+  }
+  function cut(s, n) {
+    s = String(s || "").replace(/\s+/g, " ").trim();
+    if (s.length <= n) return s;
+    var t = s.slice(0, n);
+    var sp = t.lastIndexOf(" ");
+    if (sp > n * 0.6) t = t.slice(0, sp);
+    return t.replace(/[.,·]$/, "") + "…";
+  }
+  function stripEnd(s) {
+    return String(s || "").replace(/[.!?。！？\s]+$/, "");
+  }
+  var STOP = ("그리고 하지만 그래서 그런데 그러나 정말 너무 많이 조금 이런 저런 그런 것이 것을 있습니다 있습니다 있어요 합니다 해요 하는 되는 위해 때문에 대한 에서 으로 부터 까지 보다 처럼 입니다 있으면 없는 같은 같아요 같습니다 우리 여러분 오늘 이번 지금 바로 다시 한번 제가 저는 나도 그냥 아주 매우 또한 역시 이제 어떤 무엇 그것 저것 합니다 했습니다 합니다 이렇게 저렇게 그렇게 있습니다 없습니다 입니다 습니다 드립니다 보세요 합니다 해봤습니다 생각합니다 같아요 같습니다 하는데 하면 해서 하고 이고 이며 라고 라는 다면 지만 면서").split(/\s+/);
+  function isStop(w) {
+    for (var i = 0; i < STOP.length; i++) if (STOP[i] === w) return true;
+    return false;
+  }
+  var JOSA = ["으로서","으로써","에서는","에게서","이라고","라고","에서","에게","부터","까지","보다","처럼","으로","하고","이랑","랑","은","는","이","가","을","를","의","에","도","와","과","로","만","께"];
+  function trimJosa(w) {
+    if (w.length < 3) return w;
+    for (var i = 0; i < JOSA.length; i++) {
+      var j = JOSA[i];
+      if (w.length - j.length >= 2 && w.slice(-j.length) === j) return w.slice(0, -j.length);
+    }
+    return w;
+  }
+  function extractKeywords(text, extra) {
+    var given = String(extra || "").split(/[,\n\/]/).map(function (s) { return s.trim(); }).filter(Boolean);
+    var count = {}, order = [], i;
+    var tokens = String(text || "").split(/[^0-9A-Za-z가-힣]+/);
+    for (i = 0; i < tokens.length; i++) {
+      var w = trimJosa(tokens[i]);
+      if (w.length < 2) continue;
+      if (/^[0-9]+$/.test(w)) continue;
+      if (isStop(w)) continue;
+      if (!count[w]) { count[w] = 0; order.push(w); }
+      count[w] += w.length >= 4 ? 2 : 1;
+    }
+    order.sort(function (a, b) { return count[b] - count[a]; });
+    var out = [], seen = {};
+    given.concat(order).forEach(function (w) {
+      if (out.length >= 10) return;
+      var k = w.toLowerCase();
+      if (seen[k]) return;
+      for (var s in seen) { if (s.indexOf(k) === 0 || k.indexOf(s) === 0) return; }
+      seen[k] = 1; out.push(w);
+    });
+    return out;
+  }
+  function groups(arr, n) {
+    var out = [], per = Math.ceil(arr.length / n);
+    for (var i = 0; i < n; i++) {
+      var g = arr.slice(i * per, (i + 1) * per);
+      if (g.length) out.push(g);
+    }
+    return out.length ? out : [[]];
+  }
+  function joinLines(arr) { return arr.join(" "); }
+
+  /* ============ 톤 ============ */
+  function toneCfg(id) {
+    var map = {
+      friendly: {
+        label: "친근하게",
+        greet: function (k) { return "안녕하세요, 오늘은 " + k + " 이야기를 편하게 나눠볼게요."; },
+        close: function () { return "읽어주셔서 고마워요. 궁금한 점이나 다른 방법이 있으면 댓글로 알려주세요 :)"; },
+        targetLine: function (t) { return t + "이라면 바쁜 하루 중 10분만 내서 한 번 해보셔도 좋겠습니다."; },
+        heads: ["이렇게 시작했어요", "해보니 달라진 점", "꾸준히 하려면 이게 중요해요", "정리하면"],
+        tagline: "저장해두고 하나씩 해보세요 🙂",
+        cta: "도움이 됐다면 저장·공유 부탁드려요!"
+      },
+      expert: {
+        label: "전문가처럼",
+        greet: function (k) { return k + "에 대해 일반적으로 통용되는 기준으로 정리했습니다."; },
+        close: function () { return "내용은 일반적인 기준이며 개인 상황에 따라 조정이 필요합니다. 판단이 어려운 부분은 전문가 상담을 권합니다."; },
+        targetLine: function (t) { return t + " 기준으로는 이 순서대로 적용해 보시는 편이 안전합니다."; },
+        heads: ["핵심 요약", "왜 이게 중요한가", "실행 기준", "주의할 점", "정리"],
+        tagline: "필요할 때 다시 보시라고 정리해 두었습니다.",
+        cta: "실무에 적용하실 때 기준으로 참고하세요."
+      },
+      review: {
+        label: "솔직 후기",
+        greet: function (k) { return k + ", 직접 겪어보고 느낀 그대로 적어봤습니다."; },
+        close: function () { return "결론은 사람마다 다를 수 있습니다. 저와 비슷한 상황이라면 참고가 되었으면 좋겠습니다."; },
+        targetLine: function (t) { return t + " 입장에서 궁금할 만한 부분 위주로 적었습니다."; },
+        heads: ["알게 된 계기", "직접 해보니", "좋았던 점", "아쉬웠던 점과 팁", "총평"],
+        tagline: "비슷한 고민 중이었다면 참고만 하세요 🙌",
+        cta: "여러분 경험은 어떠셨나요? 댓글로 편하게 알려주세요."
+      },
+      info: {
+        label: "정보 정리",
+        greet: function (k) { return k + " 핵심만 빠르게 정리했습니다."; },
+        close: function (k1) { return "한 줄 요약: " + (k1 || "핵심") + "부터 확인하고, 무리하지 않는 선에서 조금씩 늘리면 됩니다."; },
+        targetLine: function (t) { return t + "께 필요한 부분만 골라 읽으셔도 됩니다."; },
+        heads: ["한눈에 정리", "자세히 보기", "놓치기 쉬운 포인트", "요약"],
+        tagline: "필요한 사람에게 공유해 주세요.",
+        cta: "더 궁금한 항목이 있으면 댓글로 적어주세요."
+      }
+    };
+    return map[id] || map.friendly;
+  }
+
+  /* ============ 생성 ============ */
+  function build(input) {
+    var text = clean(input.text);
+    var sents = splitSentences(text);
+    var paras = splitParas(text);
+    var kw = extractKeywords(text, input.kw);
+    var k1 = kw[0] || "이 이야기";
+    var k2 = kw[1] || k1;
+    var k3 = kw[2] || k2;
+    var target = input.target || TARGETS[0];
+    var tone = toneCfg(input.tone);
+    var baseTitle = (input.title || "").trim();
+    var first = sents[0] || "";
+    var rest = sents.slice(1);
+
+    var ctx = {
+      text: text, sents: sents, paras: paras, kw: kw, k1: k1, k2: k2, k3: k3,
+      target: target, tone: tone, toneId: input.tone, first: first, rest: rest,
+      baseTitle: baseTitle
+    };
+
+    return {
+      naver: naverPost(ctx),
+      tistory: tistoryPost(ctx),
+      insta: instaPost(ctx),
+      thread: threadPost(ctx),
+      fb: fbPost(ctx),
+      seo: seoBlock(ctx)
+    };
+  }
+
+  function titleFor(ctx) {
+    if (ctx.baseTitle) return ctx.baseTitle;
+    var t = {
+      friendly: ctx.k1 + ", 이렇게 해보니 달라졌어요",
+      expert: ctx.k1 + " 실행 전에 확인할 기준",
+      review: ctx.k1 + " 직접 해보고 남은 솔직 후기",
+      info: ctx.k1 + " 핵심 정리 — " + ctx.k2 + "까지"
+    }[ctx.toneId] || ctx.k1 + " 이야기";
+    return cut(t, 42);
+  }
+
+  function naverPost(ctx) {
+    var t = ctx.tone;
+    var heads = t.heads;
+    var bodySents = ctx.rest.length ? ctx.rest : ctx.sents;
+    var gs = groups(bodySents, Math.min(heads.length - 1, Math.max(1, Math.ceil(bodySents.length / 2))));
+    var out = [];
+    out.push("[" + titleFor(ctx) + "]");
+    out.push("");
+    out.push(t.greet(ctx.k1));
+    out.push("");
+    if (ctx.first) out.push(ctx.first);
+    out.push("");
+    for (var i = 0; i < gs.length; i++) {
+      out.push("■ " + heads[i]);
+      out.push(joinLines(gs[i]));
+      out.push("");
+    }
+    out.push(t.targetLine(ctx.target));
+    out.push("");
+    out.push(t.close(ctx.k1));
+    out.push("");
+    out.push(tagsLine(ctx, 8));
+    return { title: titleFor(ctx), meta: "네이버 블로그", body: out.join("\n") };
+  }
+
+  function tistoryPost(ctx) {
+    var t = ctx.tone;
+    var heads = ["들어가며", "핵심 내용", "정리", "참고"];
+    var bodySents = ctx.rest.length ? ctx.rest : ctx.sents;
+    var gs = groups(bodySents, 2);
+    var out = [];
+    out.push("[제목] " + cut(titleFor(ctx), 46));
+    out.push("[검색 설명] " + metaDesc(ctx));
+    out.push("");
+    out.push("## " + heads[0]);
+    if (ctx.first) out.push(ctx.first);
+    out.push("");
+    if (gs[0] && gs[0].length) {
+      out.push("## " + heads[1] + " — " + ctx.k1);
+      for (var i = 0; i < gs[0].length; i++) {
+        out.push("- " + stripEnd(gs[0][i]));
+      }
+      out.push("");
+    }
+    if (gs[1] && gs[1].length) {
+      out.push("## " + heads[2]);
+      out.push(joinLines(gs[1]));
+      out.push("");
+    }
+    out.push("## " + heads[3]);
+    out.push(t.close(ctx.k1));
+    out.push("");
+    out.push("이미지 alt 예시: " + altText(ctx, 1) + " / " + altText(ctx, 2));
+    return { title: cut(titleFor(ctx), 46), meta: metaDesc(ctx), body: out.join("\n") };
+  }
+
+  function instaPost(ctx) {
+    var hook = cut(stripEnd(ctx.first || ctx.k1), 60);
+    var lines = [];
+    lines.push(hook);
+    lines.push("");
+    var pool = (ctx.rest.length ? ctx.rest : ctx.sents).slice(0, 6);
+    for (var i = 0; i < pool.length; i++) {
+      lines.push("• " + cut(stripEnd(pool[i]), 70));
+    }
+    lines.push("");
+    lines.push("📌 " + ctx.tone.tagline);
+    lines.push("");
+    lines.push(tagsLine(ctx, 12));
+    return { title: "인스타그램", meta: "줄바꿈 + 해시태그", body: lines.join("\n") };
+  }
+
+  function threadPost(ctx) {
+    var sents = ctx.sents;
+    var hooks = [
+      cut(stripEnd(sents[0] || ctx.k1), 80) + " — " + cut(ctx.k2, 20) + "까지 함께 봤습니다.",
+      stripEnd(sents[1] || "처음엔 어려웠던 부분이 있었습니다."),
+      stripEnd(sents[2] || "2주쯤 지나니 달라진 게 보였습니다."),
+      stripEnd(sents[3] || "꾸준히 하려면 방법을 줄이는 게 중요합니다."),
+      "정리: " + ctx.k1 + "은 오늘 한 번, 내일 한 번이면 충분합니다."
+    ];
+    var out = [];
+    for (var i = 0; i < hooks.length; i++) {
+      var body = cut(hooks[i], 210);
+      out.push("(" + (i + 1) + "/" + hooks.length + ") " + body);
+      if (i === 0) out.push("");
+    }
+    out.push("");
+    out.push(tagsLine(ctx, 5));
+    return { title: "스레드", meta: "짧은 연타 5개", body: out.join("\n") };
+  }
+
+  function fbPost(ctx) {
+    var t = ctx.tone;
+    var bodySents = ctx.sents;
+    var gs = groups(bodySents, 3);
+    var out = [];
+    out.push(cut(stripEnd(bodySents[0] || ctx.k1), 90));
+    out.push("");
+    for (var i = 1; i < gs.length; i++) {
+      if (gs[i].length) {
+        out.push(joinLines(gs[i]));
+        out.push("");
+      }
+    }
+    out.push(t.targetLine(ctx.target));
+    out.push("");
+    out.push(t.cta);
+    out.push("");
+    out.push("자세한 내용은 블로그에 정리해 두었습니다. (링크)");
+    return { title: "페이스북", meta: "대화형 문단", body: cut(out.join("\n"), 1200) };
+  }
+
+  function metaDesc(ctx) {
+    var base = stripEnd(ctx.first || ctx.k1);
+    var s = base + " " + ctx.target + "이 참고할 핵심과 주의할 점을 정리했습니다.";
+    s = s.replace(/\s+/g, " ");
+    if (s.length < 80) s = s + " " + ctx.k2 + "부터 차근차근 확인해 보세요.";
+    return cut(s, 138);
+  }
+  function altText(ctx, n) {
+    if (n === 1) return "[" + ctx.k1 + " 관련 사진] " + cut(stripEnd(ctx.first || ""), 40);
+    return "[" + ctx.k1 + " " + ctx.k2 + " 설명 이미지] " + cut(stripEnd(ctx.rest[0] || ctx.first || ""), 40);
+  }
+  function tagsLine(ctx, max) {
+    var tags = [], i;
+    for (i = 0; i < ctx.kw.length && tags.length < max - 3; i++) {
+      var w = ctx.kw[i].replace(/[^0-9A-Za-z가-힣]/g, "");
+      if (w.length >= 2) tags.push("#" + w);
+    }
+    var extra = { friendly: ["#일상", "#기록", "#꿀팁"], expert: ["#정보", "#정리", "#가이드"], review: ["#후기", "#내돈내산", "#경험담"], info: ["#정보공유", "#정리", "#체크리스트"] };
+    var ex = extra[ctx.toneId] || extra.info;
+    for (i = 0; i < ex.length && tags.length < max; i++) tags.push(ex[i]);
+    return tags.join(" ");
+  }
+
+  function seoBlock(ctx) {
+    var patterns = [
+      ctx.k1 + " " + ctx.k2 + " 핵심 정리 (" + new Date().getFullYear() + ")",
+      ctx.k1 + " 하는 방법 — " + ctx.k2 + "부터 확인하세요",
+      ctx.target + "이 꼭 알아야 할 " + ctx.k1 + " 정리",
+      ctx.k1 + " 직접 해보고 정리한 장단점",
+      ctx.k1 + " 시작 전 체크리스트 " + ctx.k3
+    ];
+    var titles = [];
+    var seen = {};
+    patterns.forEach(function (p) {
+      var v = cut(p.replace(/\s+/g, " "), 48);
+      if (!seen[v]) { seen[v] = 1; titles.push(v); }
+    });
+    return {
+      titles: titles.slice(0, 5),
+      meta: metaDesc(ctx),
+      alts: [altText(ctx, 1), altText(ctx, 2)],
+      tags: tagsLine(ctx, 12),
+      kw: ctx.kw.slice(0, 8)
+    };
+  }
+
+  /* ============ 화면 ============ */
+  var CH = [
+    { id: "naver", name: "네이버 블로그", ico: "🟢", free: false },
+    { id: "tistory", name: "티스토리", ico: "🅃", free: false },
+    { id: "insta", name: "인스타그램", ico: "📷", free: true },
+    { id: "thread", name: "스레드", ico: "🧵", free: true },
+    { id: "fb", name: "페이스북", ico: "🔵", free: false }
+  ];
+  var activeTab = "insta";
+
+  function renderChips() {
+    var tc = $("#toneChips"), gc = $("#targetChips");
+    tc.innerHTML = ""; gc.innerHTML = "";
+    TONES.forEach(function (t) {
+      var b = el("button", "chip", t.label);
+      b.type = "button";
+      b.setAttribute("aria-pressed", state.tone === t.id ? "true" : "false");
+      b.addEventListener("click", function () {
+        state.tone = t.id; renderChips(); saveDraft();
+      });
+      tc.appendChild(b);
+    });
+    TARGETS.forEach(function (t) {
+      var b = el("button", "chip", t);
+      b.type = "button";
+      b.setAttribute("aria-pressed", state.target === t ? "true" : "false");
+      b.addEventListener("click", function () {
+        state.target = t; renderChips(); saveDraft();
+      });
+      gc.appendChild(b);
+    });
+  }
+
+  function loadState() {
+    state.unlocked = LSget(CONFIG.K_UNLOCK) === "1";
+    try {
+      var u = JSON.parse(LSget(CONFIG.K_USE) || "null");
+      if (u && u.d === todayKey()) { state.used = u.n || 0; state.usedDate = u.d; }
+    } catch (e) {}
+    try {
+      var d = JSON.parse(LSget(CONFIG.K_DRAFT) || "null");
+      if (d) {
+        if (d.text) $("#srcText").value = d.text;
+        if (d.title) $("#srcTitle").value = d.title;
+        if (d.kw) $("#srcKw").value = d.kw;
+        if (d.tone) state.tone = d.tone;
+        if (d.target) state.target = d.target;
+      }
+    } catch (e) {}
+  }
+  function saveDraft() {
+    LSset(CONFIG.K_DRAFT, JSON.stringify({
+      text: $("#srcText").value, title: $("#srcTitle").value, kw: $("#srcKw").value,
+      tone: state.tone, target: state.target
+    }));
+  }
+
+  function refreshBadge() {
+    var b = $("#stBadge");
+    var cnt = $("#freeCnt");
+    if (state.unlocked) {
+      b.textContent = "이용권 사용 중";
+      b.classList.add("on");
+      cnt.textContent = "무제한";
+    } else {
+      b.textContent = "체험판";
+      b.classList.remove("on");
+      cnt.textContent = "오늘 무료 " + state.used + "/" + CONFIG.FREE_LIMIT + "회";
+    }
+    $("#seoOpt").textContent = state.unlocked ? "전체" : "이용권";
+    $("#codeCard").classList.toggle("hid", state.unlocked);
+  }
+
+  function renderTabs() {
+    var tb = $("#tabs");
+    tb.innerHTML = "";
+    CH.forEach(function (c) {
+      var locked = !c.free && !state.unlocked;
+      var b = el("button", "tab");
+      b.type = "button";
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", activeTab === c.id ? "true" : "false");
+      var s = el("span", null, c.ico + " " + c.name);
+      b.appendChild(s);
+      if (locked) b.appendChild(el("span", "lk", "🔒"));
+      b.addEventListener("click", function () {
+        activeTab = c.id;
+        renderTabs();
+        renderPanels();
+      });
+      tb.appendChild(b);
+    });
+  }
+
+  function renderPanels() {
+    var box = $("#panels");
+    box.innerHTML = "";
+    var ch = null;
+    for (var i = 0; i < CH.length; i++) if (CH[i].id === activeTab) ch = CH[i];
+    if (!ch || !state.res) return;
+    var data = state.res[ch.id];
+    var locked = !ch.free && !state.unlocked;
+    var wrap = el("div", "panel");
+
+    var head = el("div", "p-h");
+    head.appendChild(el("span", "ico", ch.ico));
+    head.appendChild(el("h3", null, ch.name));
+    head.appendChild(el("span", "cnt", data.body.length + "자"));
+    wrap.appendChild(head);
+
+    if (ch.id === "tistory") {
+      var meta = el("div", "meta");
+      var m1 = el("div", "m"); m1.appendChild(el("b", null, "제목")); m1.appendChild(el("span", null, data.title)); meta.appendChild(m1);
+      var m2 = el("div", "m"); m2.appendChild(el("b", null, "검색 설명")); m2.appendChild(el("span", null, data.meta)); meta.appendChild(m2);
+      wrap.appendChild(meta);
+    }
+
+    var pre = el("pre", "pre" + (locked ? " blur" : ""), locked ? data.body.slice(0, 260) : data.body);
+    wrap.appendChild(pre);
+
+    if (locked) {
+      var lw = el("div", "lockwrap");
+      lw.appendChild(el("div", "lk-t", ch.name + " 초안은 이용권을 열면 전체가 나옵니다"));
+      lw.appendChild(el("div", "lk-s", "5종 전체 + 제목 후보 + 해시태그 세트 · 2,900원"));
+      var bl = el("button", "btn-lock", "이용권 열기 · 2,900원");
+      bl.type = "button";
+      bl.addEventListener("click", function () { openPay(); });
+      lw.appendChild(bl);
+      wrap.appendChild(lw);
+    } else {
+      var cb = el("button", "btn-copy", "📋 이 초안 복사하기");
+      cb.type = "button";
+      var toCopy = data.body;
+      cb.addEventListener("click", function () { copyText(toCopy, ch.name + " 초안을 복사했습니다"); flash(cb); });
+      wrap.appendChild(cb);
+      if (ch.id === "tistory") {
+        var cb2 = el("button", "btn-copy ghost", "제목 + 검색 설명만 복사");
+        cb2.type = "button";
+        cb2.style.marginTop = "7px";
+        cb2.addEventListener("click", function () {
+          copyText("제목: " + data.title + "\n설명: " + data.meta, "제목과 설명을 복사했습니다");
+          flash(cb2);
+        });
+        wrap.appendChild(cb2);
+      }
+    }
+    box.appendChild(wrap);
+    renderSeo();
+  }
+
+  function renderSeo() {
+    var box = $("#seoBody");
+    box.innerHTML = "";
+    if (!state.res) return;
+    var seo = state.res.seo;
+    var locked = !state.unlocked;
+
+    var items = [];
+    seo.titles.forEach(function (t, i) {
+      if (locked && i > 0) return;
+      items.push({ b: "제목 후보 " + (i + 1), t: t });
+    });
+    items.push({ b: "검색 설명(meta)", t: seo.meta });
+    if (!locked) {
+      items.push({ b: "이미지 alt 1", t: seo.alts[0] });
+      items.push({ b: "이미지 alt 2", t: seo.alts[1] });
+      items.push({ b: "해시태그 세트", t: seo.tags });
+    }
+    items.forEach(function (it) {
+      var d = el("div", "li");
+      d.appendChild(el("span", "n", "·"));
+      var tt = el("div", "t");
+      tt.appendChild(el("b", null, it.b));
+      tt.appendChild(document.createTextNode(it.t));
+      var cp = el("button", "linkbtn", "복사");
+      cp.type = "button";
+      cp.style.flex = "0 0 auto";
+      cp.addEventListener("click", function () { copyText(it.t, it.b + " 복사 완료"); });
+      tt.appendChild(document.createTextNode(" "));
+      tt.appendChild(cp);
+      d.appendChild(tt);
+      box.appendChild(d);
+    });
+    if (locked) {
+      var note = el("div", "li");
+      var nt = el("div", "t");
+      nt.appendChild(el("b", null, "이용권"));
+      nt.appendChild(document.createTextNode("제목 후보 5개 · 이미지 alt · 해시태그 세트 전체는 이용권을 열면 나옵니다."));
+      note.appendChild(el("span", "n", "🔒"));
+      note.appendChild(nt);
+      box.appendChild(note);
+    }
+  }
+
+  function flash(btn) {
+    var old = btn.textContent;
+    btn.textContent = "✅ 복사했습니다";
+    btn.classList.add("ok");
+    window.setTimeout(function () { btn.textContent = old; btn.classList.remove("ok"); }, 1500);
+  }
+
+  function copyText(text, okMsg) {
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      toast(okMsg);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(okMsg); }, fallback);
+    } else fallback();
+  }
+
+  function bumpUsed() {
+    if (state.unlocked) return;
+    state.used += 1;
+    state.usedDate = todayKey();
+    LSset(CONFIG.K_USE, JSON.stringify({ d: state.usedDate, n: state.used }));
+    refreshBadge();
+  }
+
+  function generate() {
+    var text = clean($("#srcText").value);
+    var msg = $("#codeMsg");
+    if (text.length < 20) {
+      toast("글이 너무 짧습니다. 두세 문장만 붙여넣어 주세요.");
+      $("#srcText").focus();
+      return;
+    }
+    if (!state.unlocked && state.used >= CONFIG.FREE_LIMIT) {
+      openPay();
+      toast("오늘 무료 체험 5회를 다 썼습니다. 이용권을 열면 무제한입니다.");
+      return;
+    }
+    state.res = build({
+      text: text,
+      title: $("#srcTitle").value,
+      kw: $("#srcKw").value,
+      tone: state.tone,
+      target: state.target
+    });
+    if (!state.unlocked) activeTab = "insta";
+    $("#out").classList.remove("hid");
+    renderTabs();
+    renderPanels();
+    bumpUsed();
+    saveDraft();
+    $("#outInfo").textContent = "5종 중 " + (state.unlocked ? "5종 전체" : "2종 무료") + " 열림";
+    var y = $("#out").getBoundingClientRect().top + window.pageYOffset - 62;
+    window.scrollTo({ top: y, behavior: "smooth" });
+  }
+
+  function openPay() {
+    var y = $("#payCard").getBoundingClientRect().top + window.pageYOffset - 66;
+    window.scrollTo({ top: y, behavior: "smooth" });
+    $("#codeMsg").textContent = "";
+    $("#codeMsg").className = "msg";
+  }
+
+  function tryUnlock() {
+    var v = ($("#codeInput").value || "").trim().toUpperCase().replace(/\s+/g, "");
+    var msg = $("#codeMsg");
+    if (!v) {
+      msg.className = "msg";
+      msg.textContent = "해제 코드를 입력해 주세요.";
+      return;
+    }
+    if (sha256Hex(v) === CONFIG.UNLOCK_SHA256) {
+      state.unlocked = true;
+      LSset(CONFIG.K_UNLOCK, "1");
+      msg.className = "msg ok";
+      msg.textContent = "잠금이 열렸습니다. 5종 전체와 무제한 변환이 열립니다.";
+      refreshBadge();
+      if (state.res) { renderTabs(); renderPanels(); }
+      $("#outInfo").textContent = "5종 전체 열림";
+      toast("잠금이 열렸습니다");
+      window.setTimeout(function () { $("#codeCard").classList.add("hid"); }, 1400);
+    } else {
+      msg.className = "msg";
+      msg.textContent = "코드가 맞지 않습니다. 메일로 받은 코드를 그대로 입력해 주세요.";
+    }
+  }
+
+  /* ============ 초기화 ============ */
+  function init() {
+    loadState();
+    renderChips();
+    refreshBadge();
+    $("#acctNo").textContent = CONFIG.ACCOUNT;
+    $("#btnForm").href = CONFIG.FORM_URL;
+
+    $("#btnGen").addEventListener("click", generate);
+    $("#btnUnlock").addEventListener("click", tryUnlock);
+    $("#codeInput").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); tryUnlock(); }
+    });
+    $("#btnCopyAcct").addEventListener("click", function () {
+      copyText(CONFIG.ACCOUNT, "계좌번호를 복사했습니다");
+    });
+    $("#btnSample").addEventListener("click", function () {
+      $("#srcText").value = SAMPLE.text;
+      $("#srcKw").value = SAMPLE.kw;
+      saveDraft();
+      toast("예시 글을 채웠습니다. 아래 버튼을 눌러보세요.");
+    });
+    ["#srcText", "#srcTitle", "#srcKw"].forEach(function (s) {
+      $(s).addEventListener("blur", saveDraft);
+    });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+</body>
+</html>
