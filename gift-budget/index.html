@@ -329,7 +329,7 @@ input:focus,select:focus{outline:2px solid var(--brand-soft);border-color:var(--
 
     var overPill = document.getElementById("overPill");
     var overEl = document.getElementById("over");
-    if (over > 0) { overPill.classList.add("warn"); overEl.textContent = "-" + won(over); overEl.className = "v neg"; }
+    if (over > 0) { overPill.classList.add("warn"); overEl.textContent = won(over); overEl.className = "v neg"; }
     else { overPill.classList.remove("warn"); overEl.textContent = "0원"; overEl.className = "v"; }
 
     var warn = document.getElementById("planWarn");
