@@ -1,6 +1,6 @@
 # 굿 Bin — 생활·금융 웹앱 모음
 
-설치도 회원가입도 없이 브라우저에서 바로 쓰는 생활·금융·글쓰기 웹앱 7종입니다.
+설치도 회원가입도 없이 브라우저에서 바로 쓰는 생활·금융·글쓰기 웹앱 8종입니다.
 모든 앱은 각 폴더의 `index.html` 한 파일로 동작하며, 외부 라이브러리 없이 돌아갑니다.
 
 **바로 열기 → https://han3845-maker.github.io/-bin/**
@@ -10,12 +10,13 @@
 | # | 앱 | 하는 일 | 경로 |
 |---|----|---------|------|
 | 1 | 🔎 **어? 내돈!** | 결제·이체 내역에서 까먹은 숨은 돈·환급금을 찾고 청구 순서를 안내 | [`/donchajum/`](https://han3845-maker.github.io/-bin/donchajum/) |
-| 2 | 🚨 **조심!** | 이상한 문자·링크·전화번호의 사기 위험도를 1초 만에 판별 | [`/josim/`](https://han3845-maker.github.io/-bin/josim/) |
-| 3 | 🧮 **스마트 금융 계산기** | 대출 이자·예적금 만기·할부 수수료 계산 | [`/calculator/`](https://han3845-maker.github.io/-bin/calculator/) |
-| 4 | 🧾 **13월의 월급** | 연말정산 예상 환급액 + 지난 5년 월세 세액공제 경정청구액 계산 | [`/tax-refund/`](https://han3845-maker.github.io/-bin/tax-refund/) |
-| 5 | 🏪 **지원금 10초 매칭기** | 사업자 조건 5가지만으로 소상공인·1인사업자 지원금 매칭 | [`/biz-grant/`](https://han3845-maker.github.io/-bin/biz-grant/) |
-| 6 | 💳 **월급날까지 쓸 돈** | 잔액·고정지출로 오늘 안전하게 써도 되는 금액 계산 | [`/safe-to-spend/`](https://han3845-maker.github.io/-bin/safe-to-spend/) |
-| 7 | ✍️ **글 1개 → 5종 변환기** | 글 하나를 네이버·티스토리·인스타·스레드·페이스북 초안으로 재배치 | [`/multi-post/`](https://han3845-maker.github.io/-bin/multi-post/) |
+| 2 | 📅 **월급날 기준 예산 계산기** | 월급일 기준으로 다음 월급날까지 쓸 돈·하루 허용액·1년 저축 예상액 계산 | [`/paycheck-budget/`](https://han3845-maker.github.io/-bin/paycheck-budget/) |
+| 3 | 🚨 **조심!** | 이상한 문자·링크·전화번호의 사기 위험도를 1초 만에 판별 | [`/josim/`](https://han3845-maker.github.io/-bin/josim/) |
+| 4 | 🧮 **스마트 금융 계산기** | 대출 이자·예적금 만기·할부 수수료 계산 | [`/calculator/`](https://han3845-maker.github.io/-bin/calculator/) |
+| 5 | 🧾 **13월의 월급** | 연말정산 예상 환급액 + 지난 5년 월세 세액공제 경정청구액 계산 | [`/tax-refund/`](https://han3845-maker.github.io/-bin/tax-refund/) |
+| 6 | 🏪 **지원금 10초 매칭기** | 사업자 조건 5가지만으로 소상공인·1인사업자 지원금 매칭 | [`/biz-grant/`](https://han3845-maker.github.io/-bin/biz-grant/) |
+| 7 | 💳 **월급날까지 쓸 돈** | 잔액·고정지출로 오늘 안전하게 써도 되는 금액 계산 | [`/safe-to-spend/`](https://han3845-maker.github.io/-bin/safe-to-spend/) |
+| 8 | ✍️ **글 1개 → 5종 변환기** | 글 하나를 네이버·티스토리·인스타·스레드·페이스북 초안으로 재배치 | [`/multi-post/`](https://han3845-maker.github.io/-bin/multi-post/) |
 
 ## 특징
 
@@ -31,6 +32,7 @@
 ├── donchajum/index.html  # 어? 내돈!
 ├── josim/index.html      # 조심!
 ├── calculator/index.html # 스마트 금융 계산기
+├── paycheck-budget/index.html # 월급날 기준 예산 계산기
 ├── tax-refund/index.html # 13월의 월급
 ├── biz-grant/index.html  # 지원금 10초 매칭기
 ├── safe-to-spend/index.html # 월급날까지 쓸 돈
