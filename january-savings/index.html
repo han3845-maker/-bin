@@ -79,7 +79,7 @@ input[type=number]:focus{outline:2px solid #99d5cf;border-color:var(--brand)}
 .cutrow input[type=checkbox]{width:20px;height:20px;accent-color:var(--brand)}
 .slider{width:100%;accent-color:var(--brand);height:32px}
 .btnrow{display:flex;gap:8px;margin-top:12px}
-.btn{border:1px solid #cbd5e1;background:#fff;color:var(--ink);border-radius:12px;padding:12px 14px;font-size:14px;font-weight:800;cursor:pointer;text-decoration:none;text-align:center;display:inline-block}
+.btn{border:1px solid #cbd5e1;background:#fff;color:var(--ink);border-radius:12px;padding:12px 14px;font-size:14px;font-weight:800;cursor:pointer;text-decoration:none;text-align:center;display:inline-block;white-space:nowrap}
 .btn:active{transform:translateY(1px)}
 .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
 .btn.primary:active{background:var(--brand-dark)}
@@ -87,7 +87,7 @@ input[type=number]:focus{outline:2px solid #99d5cf;border-color:var(--brand)}
 .btn.small{width:auto;padding:8px 10px;font-size:12px;font-weight:700}
 .btn.soon{background:#eef1f5;border-color:#e2e6ec;color:#6b7280;cursor:default}
 .soonnote{font-size:11.5px;color:var(--sub);margin:8px 0 0;line-height:1.5}
-.calhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.calhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
 .calhead .t{font-size:13px;font-weight:800}
 .calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
 .dow{text-align:center;font-size:11px;color:var(--sub);font-weight:700;padding:2px 0}
@@ -101,7 +101,9 @@ input[type=number]:focus{outline:2px solid #99d5cf;border-color:var(--brand)}
 .day.kept{background:var(--ok-soft);border-color:#86d3a8;color:#0b6b3a}
 .day.kept .mk{color:var(--ok)}
 .day.empty{border:0;background:transparent;cursor:default}
-.legend{display:flex;gap:12px;font-size:11.5px;color:var(--sub);margin-top:8px;align-items:center}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:11.5px;color:var(--sub);margin-top:8px;align-items:center}
+.legend span{display:inline-flex;align-items:center;white-space:nowrap}
+.legend span:last-child{display:inline;white-space:normal;flex:1 1 220px;min-width:0}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 .progress{height:10px;background:#e8edf1;border-radius:999px;overflow:hidden;margin-top:10px}
 .progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#0f766e,#2dd4bf);transition:width .2s}
